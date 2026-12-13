@@ -13135,8 +13135,8 @@ function livePersonalityPreviewPose() {
   return pose;
 }
 
-// body_v7 (face with OLED eyes, VL53L5CX, MG90S antennas, speaker, new top
-// plate) exported from the Fusion "body_v7" assembly into meshes/v7/: every
+// body_v7 (face with OLED eyes, VL53L5CX, MG90S antennas, speaker; the plain v6
+// top plate) exported from the Fusion assembly into meshes/v7/: every
 // visible body except the legs, plus manifest.json (Fusion appearance per
 // body). The files share base_link's frame, so they load in place under
 // cadRoot. On LIVE / EMOTES this whole body replaces base_link (the body_v6

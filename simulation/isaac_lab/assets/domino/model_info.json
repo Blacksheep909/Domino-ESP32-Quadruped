@@ -1,45 +1,45 @@
 {
-  "source": "Fusion body_v6 / leg_v9 meshes posed on Studio's measured pins; masses from real materials (MATERIALS)",
+  "source": "Fusion body_v8 (leg_v10) meshes posed on Studio's measured pins; masses from real materials (MATERIALS)",
   "base_mass_kg": 1.0065,
   "electronics_kg": 0.19,
   "leg_part_masses_kg": {
     "FL": {
-      "thigh": 0.0254,
+      "thigh": 0.0253,
       "shank": 0.0374,
-      "rod": 0.0169,
-      "crank": 0.0022,
-      "pushrod": 0.0027,
+      "rod": 0.0168,
+      "crank": 0.0019,
+      "pushrod": 0.0023,
       "arm": 0.0081,
-      "hip": 0.2224
+      "hip": 0.2205
     },
     "FR": {
-      "thigh": 0.0254,
+      "thigh": 0.0253,
       "shank": 0.0374,
-      "rod": 0.0169,
-      "crank": 0.0022,
-      "pushrod": 0.0027,
+      "rod": 0.0168,
+      "crank": 0.0019,
+      "pushrod": 0.0023,
       "arm": 0.0081,
-      "hip": 0.2224
+      "hip": 0.2205
     },
     "BL": {
-      "thigh": 0.0254,
+      "thigh": 0.0253,
       "shank": 0.0374,
-      "rod": 0.0169,
-      "crank": 0.0022,
-      "pushrod": 0.0027,
+      "rod": 0.0168,
+      "crank": 0.0019,
+      "pushrod": 0.0023,
       "arm": 0.0081,
-      "hip": 0.2224
+      "hip": 0.2205
     },
     "BR": {
-      "thigh": 0.0254,
+      "thigh": 0.0253,
       "shank": 0.0374,
-      "rod": 0.0169,
-      "crank": 0.0022,
-      "pushrod": 0.0027,
+      "rod": 0.0168,
+      "crank": 0.0019,
+      "pushrod": 0.0023,
       "arm": 0.0081,
-      "hip": 0.2224
+      "hip": 0.2205
     }
   },
-  "total_mass_kg": 2.2749,
+  "total_mass_kg": 2.2637,
   "loops": 8
 }

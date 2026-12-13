@@ -46,9 +46,9 @@
       <geometry><box size="0.12986 0.014 0.016"/></geometry>
     </collision>
     <inertial>
-      <origin xyz="-0.0472456 0.00763584 -0.041784" rpy="0 0 0"/>
-      <mass value="0.0253774"/>
-      <inertia ixx="3.48126e-05" ixy="2.07455e-06" ixz="-3.89748e-05" iyy="7.97034e-05" iyz="1.94642e-06" izz="4.59583e-05"/>
+      <origin xyz="-0.0472831 0.00762866 -0.0418017" rpy="0 0 0"/>
+      <mass value="0.0253265"/>
+      <inertia ixx="3.47521e-05" ixy="2.0794e-06" ixz="-3.89032e-05" iyy="7.95486e-05" iyz="1.94915e-06" izz="4.58602e-05"/>
     </inertial>
   </link>
   <link name="FL_shank">
@@ -84,9 +84,9 @@
       <material name="print"><color rgba="0.90 0.90 0.88 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.0606383 0.00250956 -0.0522193" rpy="0 0 0"/>
-      <mass value="0.0168677"/>
-      <inertia ixx="2.33473e-05" ixy="-8.68595e-09" ixz="-2.61697e-05" iyy="5.32277e-05" iyz="-7.89785e-09" izz="3.03045e-05"/>
+      <origin xyz="-0.0608317 0.00250962 -0.0524131" rpy="0 0 0"/>
+      <mass value="0.0167895"/>
+      <inertia ixx="2.3151e-05" ixy="-8.85263e-09" ixz="-2.59681e-05" iyy="5.28155e-05" iyz="-8.02353e-09" izz="3.00801e-05"/>
     </inertial>
   </link>
   <link name="FL_crank">
@@ -95,9 +95,9 @@
       <material name="print"><color rgba="0.90 0.90 0.88 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.00343342 0.00216316 0.0256527" rpy="0 0 0"/>
-      <mass value="0.0021702"/>
-      <inertia ixx="3.71413e-07" ixy="-6.05069e-10" ixz="1.07528e-07" iyy="4.93073e-07" iyz="1.75153e-09" izz="1.30099e-07"/>
+      <origin xyz="-0.00357494 0.00217008 0.0252275" rpy="0 0 0"/>
+      <mass value="0.00192154"/>
+      <inertia ixx="3.56664e-07" ixy="-6.19022e-10" ixz="1.07185e-07" iyy="4.771e-07" iyz="1.61416e-09" izz="1.27793e-07"/>
     </inertial>
   </link>
   <link name="FL_pushrod">
@@ -106,9 +106,9 @@
       <material name="carbon"><color rgba="0.06 0.06 0.065 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.0155122 0.00269989 -0.00653903" rpy="0 0 0"/>
-      <mass value="0.0027065"/>
-      <inertia ixx="2.40681e-07" ixy="-2.87284e-13" ixz="-1.52057e-07" iyy="4.01353e-07" iyz="-2.23252e-13" izz="2.81514e-07"/>
+      <origin xyz="-0.0151744 0.00269989 -0.0069252" rpy="0 0 0"/>
+      <mass value="0.00227856"/>
+      <inertia ixx="2.32045e-07" ixy="-2.81691e-13" ixz="-1.49344e-07" iyy="3.85727e-07" iyz="-2.17062e-13" izz="2.72149e-07"/>
     </inertial>
   </link>
   <link name="FL_arm">
@@ -117,9 +117,9 @@
       <material name="horn"><color rgba="0.72 0.73 0.76 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="0.00120722 0.00425774 0.00523772" rpy="0 0 0"/>
-      <mass value="0.00810915"/>
-      <inertia ixx="9.83145e-07" ixy="2.22443e-08" ixz="5.18311e-08" iyy="9.32458e-07" iyz="-1.75789e-07" izz="1.47934e-07"/>
+      <origin xyz="0.00121484 0.00422114 0.00507201" rpy="0 0 0"/>
+      <mass value="0.00805901"/>
+      <inertia ixx="9.45197e-07" ixy="2.18811e-08" ixz="5.01868e-08" iyy="8.95244e-07" iyz="-1.67901e-07" izz="1.44976e-07"/>
     </inertial>
   </link>
   <link name="FL_hip">
@@ -132,13 +132,13 @@
       <material name="servo"><color rgba="0.10 0.10 0.11 1"/></material>
     </visual>
     <collision>
-      <origin xyz="0.05125 0.00474984 -0.00845008" rpy="0 0 0"/>
-      <geometry><box size="0.087125 0.039525 0.054485"/></geometry>
+      <origin xyz="0.05125 0.00474984 -0.0100001" rpy="0 0 0"/>
+      <geometry><box size="0.087125 0.039525 0.05185"/></geometry>
     </collision>
     <inertial>
-      <origin xyz="0.054618 0.00144479 -0.0101226" rpy="0 0 0"/>
-      <mass value="0.222355"/>
-      <inertia ixx="6.35399e-05" ixy="-4.57024e-06" ixz="3.06071e-09" iyy="0.000176236" iyz="3.49095e-07" izz="0.000157212"/>
+      <origin xyz="0.0547511 0.00149484 -0.0104178" rpy="0 0 0"/>
+      <mass value="0.220509"/>
+      <inertia ixx="6.12223e-05" ixy="-4.48832e-06" ixz="-5.37854e-08" iyy="0.000174771" iyz="-1.17442e-08" izz="0.000157773"/>
     </inertial>
   </link>
   <link name="FL_foot">
@@ -173,9 +173,9 @@
       <geometry><box size="0.129861 0.014 0.016"/></geometry>
     </collision>
     <inertial>
-      <origin xyz="-0.0440699 -0.00686328 -0.0451479" rpy="0 0 0"/>
-      <mass value="0.0253775"/>
-      <inertia ixx="4.07641e-05" ixy="-2.83206e-06" ixz="-3.93386e-05" iyy="7.9641e-05" iyz="-2.97536e-06" izz="4.05138e-05"/>
+      <origin xyz="-0.0441067 -0.00685459 -0.0451692" rpy="0 0 0"/>
+      <mass value="0.0253269"/>
+      <inertia ixx="4.06938e-05" ixy="-2.83745e-06" ixz="-3.9266e-05" iyy="7.94882e-05" iyz="-2.9789e-06" izz="4.04268e-05"/>
     </inertial>
   </link>
   <link name="FR_shank">
@@ -211,9 +211,9 @@
       <material name="print"><color rgba="0.90 0.90 0.88 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.0566663 -0.00250912 -0.0565042" rpy="0 0 0"/>
-      <mass value="0.0168678"/>
-      <inertia ixx="2.71931e-05" ixy="8.55526e-09" ixz="-2.63975e-05" iyy="5.32279e-05" iyz="9.0192e-09" izz="2.6459e-05"/>
+      <origin xyz="-0.0568447 -0.00250912 -0.0567113" rpy="0 0 0"/>
+      <mass value="0.0167897"/>
+      <inertia ixx="2.69676e-05" ixy="8.66436e-09" ixz="-2.61962e-05" iyy="5.28163e-05" iyz="9.10154e-09" izz="2.62642e-05"/>
     </inertial>
   </link>
   <link name="FR_crank">
@@ -222,9 +222,9 @@
       <material name="print"><color rgba="0.90 0.90 0.88 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.00340882 -0.00216343 0.0256499" rpy="0 0 0"/>
-      <mass value="0.00216718"/>
-      <inertia ixx="3.70677e-07" ixy="6.0243e-10" ixz="1.07124e-07" iyy="4.91315e-07" iyz="-1.75186e-09" izz="1.29064e-07"/>
+      <origin xyz="-0.00354669 -0.00217096 0.0252168" rpy="0 0 0"/>
+      <mass value="0.00191901"/>
+      <inertia ixx="3.56271e-07" ixy="6.18825e-10" ixz="1.06798e-07" iyy="4.75708e-07" iyz="-1.64526e-09" izz="1.26787e-07"/>
     </inertial>
   </link>
   <link name="FR_pushrod">
@@ -233,9 +233,9 @@
       <material name="carbon"><color rgba="0.06 0.06 0.065 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.0155241 -0.0027 -0.00652529" rpy="0 0 0"/>
-      <mass value="0.00269863"/>
-      <inertia ixx="2.39273e-07" ixy="-3.55615e-15" ixz="-1.51131e-07" iyy="3.98728e-07" iyz="-2.54496e-15" izz="2.79857e-07"/>
+      <origin xyz="-0.0151898 -0.0027 -0.00690742" rpy="0 0 0"/>
+      <mass value="0.00227269"/>
+      <inertia ixx="2.30755e-07" ixy="-3.52631e-15" ixz="-1.48444e-07" iyy="3.8333e-07" iyz="-2.57908e-15" izz="2.70617e-07"/>
     </inertial>
   </link>
   <link name="FR_arm">
@@ -244,9 +244,9 @@
       <material name="horn"><color rgba="0.72 0.73 0.76 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="0.00120807 -0.00183432 0.00521757" rpy="0 0 0"/>
-      <mass value="0.00810391"/>
-      <inertia ixx="1.09747e-06" ixy="-3.7764e-08" ixz="5.16271e-08" iyy="9.27297e-07" iyz="2.77567e-07" izz="2.67287e-07"/>
+      <origin xyz="0.00121558 -0.00178354 0.00505329" rpy="0 0 0"/>
+      <mass value="0.00805449"/>
+      <inertia ixx="1.05808e-06" ixy="-3.72602e-08" ixz="4.99976e-08" iyy="8.90312e-07" iyz="2.66552e-07" izz="2.62684e-07"/>
     </inertial>
   </link>
   <link name="FR_hip">
@@ -259,13 +259,13 @@
       <material name="servo"><color rgba="0.10 0.10 0.11 1"/></material>
     </visual>
     <collision>
-      <origin xyz="0.05125 -0.00475 -0.00845" rpy="0 0 0"/>
-      <geometry><box size="0.087125 0.039525 0.054485"/></geometry>
+      <origin xyz="0.05125 -0.00475 -0.01" rpy="0 0 0"/>
+      <geometry><box size="0.087125 0.039525 0.05185"/></geometry>
     </collision>
     <inertial>
-      <origin xyz="0.054618 -0.00144494 -0.0101225" rpy="0 0 0"/>
-      <mass value="0.222355"/>
-      <inertia ixx="6.35399e-05" ixy="4.57024e-06" ixz="3.0487e-09" iyy="0.000176236" iyz="-3.4912e-07" izz="0.000157212"/>
+      <origin xyz="0.054751 -0.001495 -0.0104176" rpy="0 0 0"/>
+      <mass value="0.22051"/>
+      <inertia ixx="6.12231e-05" ixy="4.48829e-06" ixz="-5.33623e-08" iyy="0.000174773" iyz="1.17707e-08" izz="0.000157773"/>
     </inertial>
   </link>
   <link name="FR_foot">
@@ -300,9 +300,9 @@
       <geometry><box size="0.12986 0.014 0.016"/></geometry>
     </collision>
     <inertial>
-      <origin xyz="-0.0472456 0.00763584 -0.041784" rpy="0 0 0"/>
-      <mass value="0.0253774"/>
-      <inertia ixx="3.48126e-05" ixy="2.07455e-06" ixz="-3.89748e-05" iyy="7.97034e-05" iyz="1.94642e-06" izz="4.59583e-05"/>
+      <origin xyz="-0.0472831 0.00762866 -0.0418017" rpy="0 0 0"/>
+      <mass value="0.0253265"/>
+      <inertia ixx="3.47521e-05" ixy="2.0794e-06" ixz="-3.89032e-05" iyy="7.95486e-05" iyz="1.94915e-06" izz="4.58602e-05"/>
     </inertial>
   </link>
   <link name="BL_shank">
@@ -338,9 +338,9 @@
       <material name="print"><color rgba="0.90 0.90 0.88 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.0606383 0.00250956 -0.0522193" rpy="0 0 0"/>
-      <mass value="0.0168677"/>
-      <inertia ixx="2.33473e-05" ixy="-8.68595e-09" ixz="-2.61697e-05" iyy="5.32277e-05" iyz="-7.89785e-09" izz="3.03045e-05"/>
+      <origin xyz="-0.0608317 0.00250962 -0.0524131" rpy="0 0 0"/>
+      <mass value="0.0167895"/>
+      <inertia ixx="2.3151e-05" ixy="-8.85263e-09" ixz="-2.59681e-05" iyy="5.28155e-05" iyz="-8.02353e-09" izz="3.00801e-05"/>
     </inertial>
   </link>
   <link name="BL_crank">
@@ -349,9 +349,9 @@
       <material name="print"><color rgba="0.90 0.90 0.88 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.00343342 0.00216316 0.0256527" rpy="0 0 0"/>
-      <mass value="0.0021702"/>
-      <inertia ixx="3.71413e-07" ixy="-6.05069e-10" ixz="1.07528e-07" iyy="4.93073e-07" iyz="1.75153e-09" izz="1.30099e-07"/>
+      <origin xyz="-0.00357494 0.00217008 0.0252275" rpy="0 0 0"/>
+      <mass value="0.00192154"/>
+      <inertia ixx="3.56664e-07" ixy="-6.19022e-10" ixz="1.07185e-07" iyy="4.771e-07" iyz="1.61416e-09" izz="1.27793e-07"/>
     </inertial>
   </link>
   <link name="BL_pushrod">
@@ -360,9 +360,9 @@
       <material name="carbon"><color rgba="0.06 0.06 0.065 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.0155122 0.00269989 -0.00653903" rpy="0 0 0"/>
-      <mass value="0.0027065"/>
-      <inertia ixx="2.40681e-07" ixy="-2.87284e-13" ixz="-1.52057e-07" iyy="4.01353e-07" iyz="-2.23252e-13" izz="2.81514e-07"/>
+      <origin xyz="-0.0151744 0.00269989 -0.0069252" rpy="0 0 0"/>
+      <mass value="0.00227856"/>
+      <inertia ixx="2.32045e-07" ixy="-2.81691e-13" ixz="-1.49344e-07" iyy="3.85727e-07" iyz="-2.17062e-13" izz="2.72149e-07"/>
     </inertial>
   </link>
   <link name="BL_arm">
@@ -371,9 +371,9 @@
       <material name="horn"><color rgba="0.72 0.73 0.76 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="0.00120722 0.00425774 0.00523772" rpy="0 0 0"/>
-      <mass value="0.00810915"/>
-      <inertia ixx="9.83145e-07" ixy="2.22443e-08" ixz="5.18311e-08" iyy="9.32458e-07" iyz="-1.75789e-07" izz="1.47934e-07"/>
+      <origin xyz="0.00121484 0.00422114 0.00507201" rpy="0 0 0"/>
+      <mass value="0.00805901"/>
+      <inertia ixx="9.45197e-07" ixy="2.18811e-08" ixz="5.01868e-08" iyy="8.95244e-07" iyz="-1.67901e-07" izz="1.44976e-07"/>
     </inertial>
   </link>
   <link name="BL_hip">
@@ -386,13 +386,13 @@
       <material name="servo"><color rgba="0.10 0.10 0.11 1"/></material>
     </visual>
     <collision>
-      <origin xyz="0.05125 0.00474984 -0.00845008" rpy="0 0 0"/>
-      <geometry><box size="0.087125 0.039525 0.054485"/></geometry>
+      <origin xyz="0.05125 0.00474984 -0.0100001" rpy="0 0 0"/>
+      <geometry><box size="0.087125 0.039525 0.05185"/></geometry>
     </collision>
     <inertial>
-      <origin xyz="0.054618 0.00144479 -0.0101226" rpy="0 0 0"/>
-      <mass value="0.222355"/>
-      <inertia ixx="6.35399e-05" ixy="-4.57024e-06" ixz="3.06071e-09" iyy="0.000176236" iyz="3.49095e-07" izz="0.000157212"/>
+      <origin xyz="0.0547511 0.00149484 -0.0104178" rpy="0 0 0"/>
+      <mass value="0.220509"/>
+      <inertia ixx="6.12223e-05" ixy="-4.48832e-06" ixz="-5.37854e-08" iyy="0.000174771" iyz="-1.17442e-08" izz="0.000157773"/>
     </inertial>
   </link>
   <link name="BL_foot">
@@ -427,9 +427,9 @@
       <geometry><box size="0.129861 0.014 0.016"/></geometry>
     </collision>
     <inertial>
-      <origin xyz="-0.0440699 -0.00686328 -0.0451479" rpy="0 0 0"/>
-      <mass value="0.0253775"/>
-      <inertia ixx="4.07641e-05" ixy="-2.83206e-06" ixz="-3.93386e-05" iyy="7.9641e-05" iyz="-2.97536e-06" izz="4.05138e-05"/>
+      <origin xyz="-0.0441067 -0.00685459 -0.0451692" rpy="0 0 0"/>
+      <mass value="0.0253269"/>
+      <inertia ixx="4.06938e-05" ixy="-2.83745e-06" ixz="-3.9266e-05" iyy="7.94882e-05" iyz="-2.9789e-06" izz="4.04268e-05"/>
     </inertial>
   </link>
   <link name="BR_shank">
@@ -465,9 +465,9 @@
       <material name="print"><color rgba="0.90 0.90 0.88 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.0566663 -0.00250912 -0.0565042" rpy="0 0 0"/>
-      <mass value="0.0168678"/>
-      <inertia ixx="2.71931e-05" ixy="8.55526e-09" ixz="-2.63975e-05" iyy="5.32279e-05" iyz="9.0192e-09" izz="2.6459e-05"/>
+      <origin xyz="-0.0568447 -0.00250912 -0.0567113" rpy="0 0 0"/>
+      <mass value="0.0167897"/>
+      <inertia ixx="2.69676e-05" ixy="8.66436e-09" ixz="-2.61962e-05" iyy="5.28163e-05" iyz="9.10154e-09" izz="2.62642e-05"/>
     </inertial>
   </link>
   <link name="BR_crank">
@@ -476,9 +476,9 @@
       <material name="print"><color rgba="0.90 0.90 0.88 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.00340882 -0.00216343 0.0256499" rpy="0 0 0"/>
-      <mass value="0.00216718"/>
-      <inertia ixx="3.70677e-07" ixy="6.0243e-10" ixz="1.07124e-07" iyy="4.91315e-07" iyz="-1.75186e-09" izz="1.29064e-07"/>
+      <origin xyz="-0.00354669 -0.00217096 0.0252168" rpy="0 0 0"/>
+      <mass value="0.00191901"/>
+      <inertia ixx="3.56271e-07" ixy="6.18825e-10" ixz="1.06798e-07" iyy="4.75708e-07" iyz="-1.64526e-09" izz="1.26787e-07"/>
     </inertial>
   </link>
   <link name="BR_pushrod">
@@ -487,9 +487,9 @@
       <material name="carbon"><color rgba="0.06 0.06 0.065 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="-0.0155241 -0.0027 -0.00652529" rpy="0 0 0"/>
-      <mass value="0.00269863"/>
-      <inertia ixx="2.39273e-07" ixy="-3.55615e-15" ixz="-1.51131e-07" iyy="3.98728e-07" iyz="-2.54496e-15" izz="2.79857e-07"/>
+      <origin xyz="-0.0151898 -0.0027 -0.00690742" rpy="0 0 0"/>
+      <mass value="0.00227269"/>
+      <inertia ixx="2.30755e-07" ixy="-3.52631e-15" ixz="-1.48444e-07" iyy="3.8333e-07" iyz="-2.57908e-15" izz="2.70617e-07"/>
     </inertial>
   </link>
   <link name="BR_arm">
@@ -498,9 +498,9 @@
       <material name="horn"><color rgba="0.72 0.73 0.76 1"/></material>
     </visual>
     <inertial>
-      <origin xyz="0.00120807 -0.00183432 0.00521757" rpy="0 0 0"/>
-      <mass value="0.00810391"/>
-      <inertia ixx="1.09747e-06" ixy="-3.7764e-08" ixz="5.16271e-08" iyy="9.27297e-07" iyz="2.77567e-07" izz="2.67287e-07"/>
+      <origin xyz="0.00121558 -0.00178354 0.00505329" rpy="0 0 0"/>
+      <mass value="0.00805449"/>
+      <inertia ixx="1.05808e-06" ixy="-3.72602e-08" ixz="4.99976e-08" iyy="8.90312e-07" iyz="2.66552e-07" izz="2.62684e-07"/>
     </inertial>
   </link>
   <link name="BR_hip">
@@ -513,13 +513,13 @@
       <material name="servo"><color rgba="0.10 0.10 0.11 1"/></material>
     </visual>
     <collision>
-      <origin xyz="0.05125 -0.00475 -0.00845" rpy="0 0 0"/>
-      <geometry><box size="0.087125 0.039525 0.054485"/></geometry>
+      <origin xyz="0.05125 -0.00475 -0.01" rpy="0 0 0"/>
+      <geometry><box size="0.087125 0.039525 0.05185"/></geometry>
     </collision>
     <inertial>
-      <origin xyz="0.054618 -0.00144494 -0.0101225" rpy="0 0 0"/>
-      <mass value="0.222355"/>
-      <inertia ixx="6.35399e-05" ixy="4.57024e-06" ixz="3.0487e-09" iyy="0.000176236" iyz="-3.4912e-07" izz="0.000157212"/>
+      <origin xyz="0.054751 -0.001495 -0.0104176" rpy="0 0 0"/>
+      <mass value="0.22051"/>
+      <inertia ixx="6.12231e-05" ixy="4.48829e-06" ixz="-5.33623e-08" iyy="0.000174773" iyz="1.17707e-08" izz="0.000157773"/>
     </inertial>
   </link>
   <link name="BR_foot">

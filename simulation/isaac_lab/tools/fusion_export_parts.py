@@ -1,13 +1,15 @@
 """Fusion 360 script: export Domino's CAD bodies for the Isaac Lab model.
 
-Open `Robot Dog V2 / 01 Master Assembly / body_v6` in Fusion and run this
+Open `Robot Dog V2 / 01 Master Assembly / body_v8` in Fusion and run this
 (Utilities > Scripts, or through the Fusion MCP). It only reads the design: it
 writes one STL per body in assembly coordinates (mm, Z up) plus manifest.json
 with each body's Fusion mass and centre of mass, grouped into the rigid pieces
 the simulator uses. Then run tools/build_urdf.py.
 
-Only one front leg per side is exported (leg_v9:1 = front-left,
-leg_v9_mirror:1 = front-right); the rear legs are identical translations.
+Only the v6 base frame and one leg per side are exported (leg_v10:1 = back-right,
+leg_v10_mirror:1 = back-left); the front legs are identical translations. The
+sensor face (v7_* components) is left out, so the base mass the policy was
+trained on does not change.
 """
 
 import json
@@ -17,6 +19,8 @@ import struct
 import adsk.core
 import adsk.fusion
 
+# Low is plenty for the simulator; tools/build_studio_legs.py wants "NormalQuality".
+QUALITY = "LowQuality"
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "cad_export", "parts")
 
 GROUPS = {
@@ -36,7 +40,7 @@ def group_of(name):
 
 def write_body(body, filename):
     calc = body.meshManager.createMeshCalculator()
-    calc.setQuality(adsk.fusion.TriangleMeshQualityOptions.LowQualityTriangleMesh)
+    calc.setQuality(getattr(adsk.fusion.TriangleMeshQualityOptions, QUALITY + "TriangleMesh"))
     mesh = calc.calculate()
     coords = mesh.nodeCoordinatesAsDouble
     idx = mesh.nodeIndices
@@ -83,8 +87,8 @@ def run(_context: str):
         if top.name.startswith("body_frame_v6"):
             for child in top.childOccurrences:
                 walk(child, "body", "body")
-        elif top.name in ("leg_v9:1", "leg_v9_mirror:1"):
-            label = "legA" if top.name == "leg_v9:1" else "legB"
+        elif top.name in ("leg_v10:1", "leg_v10_mirror:1"):
+            label = "legA" if top.name == "leg_v10:1" else "legB"
             for child in top.childOccurrences:
                 group = group_of(child.name)
                 if group is None:
@@ -93,5 +97,5 @@ def run(_context: str):
                 walk(child, label, group)
     with open(os.path.join(OUT, "manifest.json"), "w") as f:
         json.dump({"units": "mm", "frame": "Fusion assembly (Z up)",
-                   "document": "Robot Dog V2/01 Master Assembly/body_v6", "parts": manifest}, f, indent=1)
+                   "document": "Robot Dog V2/01 Master Assembly/body_v8", "parts": manifest}, f, indent=1)
     print("exported", len(manifest), "bodies, mass", round(sum(e["mass"] for e in manifest), 3), "kg")

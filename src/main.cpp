@@ -46,6 +46,12 @@
 #include "motion_smoothing.h"
 #include "i2c_bus.h"
 #include "imu.h"
+#include "droid_reactions.h"
+#include "droid_voice.h"
+#include "personality.h"
+#include <string.h>
+#include "face.h"
+#include "power_monitor.h"
 #include "policy_runner.h"
 #ifndef DOMINO_SIL
 #include "live_robot_endpoint.h"
@@ -1467,6 +1473,9 @@ bool updateSdCommand(bool sdActive, bool controlsEnabled, uint32_t now) {
   return applySwitchDebounce(sdActive, desiredState, now, &sdDebounce, kSwitchDebounceDefaultMs);
 }
 
+// Last tilt-mode body pose (degrees); zero outside tilt mode.
+float tiltPoseRollDeg = 0.0f, tiltPosePitchDeg = 0.0f, tiltPoseYawDeg = 0.0f;
+
 void applyTiltPose(Adafruit_PWMServoDriver &driver) {
   // Tilt mode: interpret stick inputs as a small body pose (roll, pitch, yaw)
   // about the body center while the feet stay approximately in the nominal
@@ -1511,6 +1520,9 @@ void applyTiltPose(Adafruit_PWMServoDriver &driver) {
   silBodyPitchDeg = pitchDeg;
   silBodyYawDeg = yawDeg;
 #endif
+  tiltPoseRollDeg = rollDeg;   // the ears and eyes react to the pose
+  tiltPosePitchDeg = pitchDeg;
+  tiltPoseYawDeg = yawDeg;
 
   const float bodyX = 0.0f;
   const float bodyY = 0.0f;
@@ -1759,6 +1771,16 @@ void updatePolicyMode(BodyMode previousMode, const MenuInputs &inputs, bool stan
 // policyHeightSlewMmPerSec() (the CH3 stick can jump; the trainer never saw
 // instant height steps).
 float policyHeightMm = kRideHeightMaxMm;
+// Likewise the stick velocity command: the trainer ramped it (policyLinSlewMps2,
+// policyYawSlewRadps2) instead of jumping, so the sticks ramp here too.
+PolicyCommand policySlewedCmd{};
+
+// Move `cur` toward `target` by at most rate * dt (rate <= 0: jump).
+float slewToward(float cur, float target, float rate, float dt) {
+  if (rate <= 0.0f) return target;
+  const float step = rate * dt;
+  return cur + fminf(step, fmaxf(-step, target - cur));
+}
 
 void applyPolicyStep(Adafruit_PWMServoDriver &driver, float heightMm, uint32_t now) {
   const PolicyImu imu = readPolicyImu(now);
@@ -1766,11 +1788,18 @@ void applyPolicyStep(Adafruit_PWMServoDriver &driver, float heightMm, uint32_t n
     policyReset(imu);
     policyInferMaxUs = 0;
     policyHeightMm = heightMm;  // entered from a stand at this height
+    policySlewedCmd = PolicyCommand{};  // and from a standstill
   }
   const float maxStep = policyHeightSlewMmPerSec() * static_cast<float>(kControlIntervalMs) / 1000.0f;
   policyHeightMm += fminf(maxStep, fmaxf(-maxStep, heightMm - policyHeightMm));
   heightMm = policyHeightMm;
-  const PolicyCommand cmd = readPolicyCommand(heightMm);
+  const PolicyCommand raw = readPolicyCommand(heightMm);
+  const float cdt = static_cast<float>(kControlIntervalMs) / 1000.0f;
+  policySlewedCmd.vxMps = slewToward(policySlewedCmd.vxMps, raw.vxMps, policyLinSlewMps2(), cdt);
+  policySlewedCmd.vyMps = slewToward(policySlewedCmd.vyMps, raw.vyMps, policyLinSlewMps2(), cdt);
+  policySlewedCmd.wzRadps = slewToward(policySlewedCmd.wzRadps, raw.wzRadps, policyYawSlewRadps2(), cdt);
+  policySlewedCmd.heightMm = raw.heightMm;
+  const PolicyCommand cmd = policySlewedCmd;
   PolicyFeet feet{};
   const uint32_t t0 = micros();
   const bool ok = policyStep(cmd, imu, static_cast<float>(kControlIntervalMs) / 1000.0f, &feet);
@@ -1845,6 +1874,14 @@ void setup() {
   liveRobotEndpointBegin(pca);
 #endif
 
+  // Droid voice (no-op unless built with -DDOMINO_AUDIO_ENABLED=1), then the
+  // personality settings saved on the robot (Studio LIVE / EMOTES). With
+  // emotes & sounds turned off the robot stays silent from boot.
+  droidVoiceBegin();
+  personalityBegin(pca);
+  faceBegin();  // OLED eyes (no-op unless built with -DDOMINO_FACE_ENABLED=1)
+  if (personalitySoundAllowed()) droidVoicePlay(DROID_EMOTE_STARTUP);
+
   const MotionSmoothingSettings &smoothing = motionSmoothingSettings();
   zRamp.setSpeed(smoothing.heightRateMmPerSec);
   zRamp.go(kCloserPoseZ);
@@ -1865,6 +1902,57 @@ void setup() {
   Serial.println("All legs initialized at stow pose (waiting for CRSF link).");
   Serial.println("Debug logging ready.");
   logDebugState(millis(), false, false, false, false, false, false, tiltModeActive);
+}
+
+// Telemetry mode for the OLED face: left screen power and link, right screen
+// motion. 21 characters a line, first line drawn twice the size.
+const char *faceModeName(BodyMode mode) {
+  switch (mode) {
+    case BODY_STOW: return "STOW";
+    case BODY_STAND: return "STAND";
+    case BODY_TILT: return "TILT";
+    case BODY_BALANCE: return "BALANCE";
+    case BODY_GAIT: return "TROT";
+    case BODY_CAREFUL: return "CAREFUL";
+    case BODY_TRANSITION: return "MOVING";
+    case BODY_POLICY: return "POLICY";
+  }
+  return "?";
+}
+
+void buildFaceTelemetry(char (*out)[kFaceTextLines][kFaceTextChars + 1], uint32_t now, int8_t battery) {
+  memset(out, 0, sizeof(char) * 2 * kFaceTextLines * (kFaceTextChars + 1));
+#ifdef DOMINO_SIL
+  PowerMonitorSample power{};
+#else
+  const PowerMonitorSample power = powerMonitorSample(now);
+#endif
+  if (battery >= 0 && power.voltageValid) {
+    snprintf(out[0][0], kFaceTextChars + 1, "%.1fV %d%%", power.voltageV, battery);
+  } else {
+    snprintf(out[0][0], kFaceTextChars + 1, "BATT --");
+  }
+  const CrsfLinkStatistics link = crsfLinkStatistics();
+  snprintf(out[0][1], kFaceTextChars + 1, "LINK %s", crsfLinkAlive(now) ? "OK" : "LOST");
+  if (link.valid) {
+    snprintf(out[0][2], kFaceTextChars + 1, "LQ %d%% RSSI %d", link.linkQualityPercent, link.rssi1Dbm);
+  }
+  if (power.currentValid) snprintf(out[0][3], kFaceTextChars + 1, "%.2fA %.1fW", power.currentA, power.powerW);
+  snprintf(out[0][4], kFaceTextChars + 1, "UP %lu:%02lu", static_cast<unsigned long>(now / 60000),
+           static_cast<unsigned long>((now / 1000) % 60));
+
+  snprintf(out[1][0], kFaceTextChars + 1, "%s", faceModeName(menuState.mode));
+  snprintf(out[1][1], kFaceTextChars + 1, "HEIGHT %d MM", static_cast<int>(lroundf(menuState.rideHeightMm)));
+#if DOMINO_IMU_ENABLED
+  if (gImuState.online && gImuState.has_sample) {
+    snprintf(out[1][2], kFaceTextChars + 1, "IMU UP %.2fG", -gImuState.ax_g_filt);
+  } else {
+    snprintf(out[1][2], kFaceTextChars + 1, "IMU OFFLINE");
+  }
+#endif
+  snprintf(out[1][3], kFaceTextChars + 1, "STICK F%+.1f T%+.1f", (ch_us[1] - 1500) / 500.0f,
+           (ch_us[3] - 1500) / 500.0f);
+  if (menuState.mode == BODY_POLICY) snprintf(out[1][4], kFaceTextChars + 1, "POLICY ON");
 }
 
 void loop() {
@@ -1907,6 +1995,8 @@ void loop() {
     (void)imuReadSample();
   }
 #endif
+  // Voice reactions to a shove or a fall (no-op without the IMU or the amplifier).
+  droidReactionsUpdate(millis());
   // A delayed UART or I2C read must not make the remainder of this pass use
   // a timestamp captured before the delay.
   now = millis();
@@ -1998,11 +2088,60 @@ void loop() {
   }
   menuState.rideHeightMm = currentRideHeightMm;
 
+  // Emotes (Boxer emote switch / Studio preview), idle sounds and antennas.
+  // An emote only nudges the ride height here; the legs stay with whichever
+  // controller is active (stand, Studio gait or the learned policy).
+  {
+    auto centred = [](int index) { return abs(ch_us[index] - 1500) < 60; };
+    PersonalityContext personality{};
+    personality.linkFresh = inputs.motionCommandsFresh;
+    personality.robotUpright = menuState.mode != BODY_STOW && menuState.mode != BODY_TRANSITION;
+    personality.sticksIdle = centred(0) && centred(1) && centred(3);
+    personality.walking = !personality.sticksIdle &&
+        (menuState.mode == BODY_GAIT || menuState.mode == BODY_CAREFUL || menuState.mode == BODY_POLICY);
+    personality.tiltActive = menuState.mode == BODY_TILT;
+    if (!personality.tiltActive) tiltPoseRollDeg = tiltPosePitchDeg = tiltPoseYawDeg = 0.0f;
+    personality.rollDeg = tiltPoseRollDeg;
+    personality.pitchDeg = tiltPosePitchDeg;
+    personality.yawDeg = tiltPoseYawDeg;
+    personalityUpdate(pca, now, personality);
+
+    // OLED eyes: sleep when lying, look where the sticks steer, play emote
+    // tracks, react to shoves, battery alerts. Telemetry text twice a second.
+    static char faceTelemetry[2][kFaceTextLines][kFaceTextChars + 1];
+    static uint32_t faceTelemetryAtMs = 0;
+    const int8_t battery = faceBatteryPercent(now);
+    if (faceSettings().mode == FaceMode::Telemetry && now - faceTelemetryAtMs >= 500) {
+      faceTelemetryAtMs = now;
+      buildFaceTelemetry(faceTelemetry, now, battery);
+    }
+    FaceInputs face{};
+    face.nowMs = now;
+    face.lying = menuState.mode == BODY_STOW;
+    face.sticksIdle = personality.sticksIdle;
+    face.turn = -(ch_us[3] - 1500) / 500.0f;
+    face.strafe = -(ch_us[0] - 1500) / 500.0f;
+    face.forward = (ch_us[1] - 1500) / 500.0f;
+    face.tilt = personality.tiltActive;
+    face.rollDeg = tiltPoseRollDeg;
+    face.pitchDeg = tiltPosePitchDeg;
+    face.yawDeg = tiltPoseYawDeg;
+    face.batteryPercent = battery;
+    face.emote = static_cast<int8_t>(personalityActiveEmote());
+    face.emoteElapsedMs = personalityActiveEmoteElapsedMs(now);
+    const DroidReaction reaction = droidReactionsTakeEvent();
+    face.reaction = reaction == DroidReaction::Pushed ? FaceReaction::Pushed
+                  : reaction == DroidReaction::Fallen ? FaceReaction::Fallen : FaceReaction::None;
+    face.telemetry[0] = faceTelemetry[0];
+    face.telemetry[1] = faceTelemetry[1];
+    faceUpdate(now, face);
+  }
+
   // 4) Compute the current Z target from the menu state.
   if (menuState.mode == BODY_STOW) {
     currentTargetZ = kCloserPoseZ;
   } else {
-    currentTargetZ = computeStandTargetZ(menuState.rideHeightMm);
+    currentTargetZ = computeStandTargetZ(menuState.rideHeightMm + personalityHeightOffsetMm());
   }
   zRamp.move(currentTargetZ);
 

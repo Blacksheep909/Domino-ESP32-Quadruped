@@ -2,6 +2,9 @@ export const assemblyOrigin = [0.099, 0.062375, 0.0];
 
 const translatedFront = [0.335, 0, 0];
 
+// Leg meshes are the leg_v10 parts placed on these same pins by
+// simulation/isaac_lab/tools/build_studio_legs.py; the DOM_P files are the
+// original URDF export, whose pin holes the numbers below were measured from.
 // P1-P6 below are cylindrical centres measured from both mating STL meshes.
 // The active q2/q3 axes retain their coincident CAD/URDF centres.
 
@@ -60,13 +63,13 @@ export const legs = [
     channels: { shoulder: 3, upper: 4, lower: 15 },
     directions: { shoulder: 1, upper: 1, lower: 1 },
     meshes: {
-      ground: "DOM_P__21__1",
-      lower_driver: "DOM_P__18__1",
-      coupler: "DOM_P__24__1",
-      lower_diagonal: "DOM_P__23__1",
-      lower_closure: "DOM_P__22__1",
-      upper_driver: "DOM_P__19__1",
-      upper_closure: "DOM_P__20__1",
+      ground: "v10/right_ground",
+      lower_driver: "v10/right_lower_driver",
+      coupler: "v10/right_coupler",
+      lower_diagonal: "v10/right_lower_diagonal",
+      lower_closure: "v10/right_lower_closure",
+      upper_driver: "v10/right_upper_driver",
+      upper_closure: "v10/right_upper_closure",
     },
     points: {
       hip_origin: [0.2665, 0, 0.0105],
@@ -96,13 +99,13 @@ export const legs = [
     channels: { shoulder: 0, upper: 1, lower: 2 },
     directions: { shoulder: 1, upper: -1, lower: -1 },
     meshes: {
-      ground: "DOM_P__25__1",
-      lower_driver: "DOM_P__16__1",
-      coupler: "DOM_P__15__1",
-      lower_diagonal: "DOM_P__14__1",
-      lower_closure: "DOM_P__26__1",
-      upper_driver: "DOM_P__17__1",
-      upper_closure: "DOM_P__27__1",
+      ground: "v10/left_ground",
+      lower_driver: "v10/left_lower_driver",
+      coupler: "v10/left_coupler",
+      lower_diagonal: "v10/left_lower_diagonal",
+      lower_closure: "v10/left_lower_closure",
+      upper_driver: "v10/left_upper_driver",
+      upper_closure: "v10/left_upper_closure",
     },
     points: {
       hip_origin: [0.2665, 0.12475, 0.0105],
@@ -128,13 +131,13 @@ export const legs = [
     channels: { shoulder: 14, upper: 7, lower: 8 },
     directions: { shoulder: 1, upper: -1, lower: -1 },
     meshes: {
-      ground: "DOM_P__25__1",
-      lower_driver: "DOM_P__16__1",
-      coupler: "DOM_P__15__1",
-      lower_diagonal: "DOM_P__14__1",
-      lower_closure: "DOM_P__26__1",
-      upper_driver: "DOM_P__17__1",
-      upper_closure: "DOM_P__27__1",
+      ground: "v10/left_ground",
+      lower_driver: "v10/left_lower_driver",
+      coupler: "v10/left_coupler",
+      lower_diagonal: "v10/left_lower_diagonal",
+      lower_closure: "v10/left_lower_closure",
+      upper_driver: "v10/left_upper_driver",
+      upper_closure: "v10/left_upper_closure",
     },
     points: {
       hip_origin: [-0.0685, 0.12475, 0.0105],
@@ -159,13 +162,13 @@ export const legs = [
     channels: { shoulder: 9, upper: 10, lower: 11 },
     directions: { shoulder: 1, upper: 1, lower: 1 },
     meshes: {
-      ground: "DOM_P__21__1",
-      lower_driver: "DOM_P__18__1",
-      coupler: "DOM_P__24__1",
-      lower_diagonal: "DOM_P__23__1",
-      lower_closure: "DOM_P__22__1",
-      upper_driver: "DOM_P__19__1",
-      upper_closure: "DOM_P__20__1",
+      ground: "v10/right_ground",
+      lower_driver: "v10/right_lower_driver",
+      coupler: "v10/right_coupler",
+      lower_diagonal: "v10/right_lower_diagonal",
+      lower_closure: "v10/right_lower_closure",
+      upper_driver: "v10/right_upper_driver",
+      upper_closure: "v10/right_upper_closure",
     },
     points: {
       hip_origin: [-0.0685, 0, 0.0105],

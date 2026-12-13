@@ -11,7 +11,7 @@ linkage pin as a 29-body closed loop and trained at about 56 samples/s. This
 model trains at **~80,000 samples/s** on the RTX 3080 Ti with 4096 robots.
 
 ```
-Fusion body_v6 (leg_v9) ──tools/build_urdf.py──> assets/domino/domino.urdf
+Fusion body_v8 (leg_v10) ──tools/build_urdf.py──> assets/domino/domino.urdf
                                                      │
 config/training.json ──> domino_lab (Isaac Lab task, domain randomisation)
                                                      │  scripts/train.py (RSL-RL PPO)
@@ -28,7 +28,7 @@ check the ESP32 budget, install into the firmware build and upload.
 
 ## The model
 
-The v9 leg is a parallelogram: the thigh (L2) and the push rod stay parallel,
+The leg is a parallelogram: the thigh (L2) and the push rod stay parallel,
 so the shank angle is set by the lower servo through the rod. For the foot
 that is exactly a serial **hip / thigh / knee** chain, which is what the sim
 uses. It needs no closed-loop constraints, so thousands of robots run on the
@@ -36,8 +36,8 @@ GPU.
 
 | Piece | Source |
 |---|---|
-| Hip layout 335 x 124.75 mm, leg plane 38.1 mm out, thigh pivot 21 mm down | `body_v6` joints. These match firmware `BODY_HALF_*`, `kRy`, `kRz`. |
-| Thigh 179.8 mm, shank 150.5 mm, 12 mm foot ball | `leg_v9` joint origins |
+| Hip layout 335 x 124.75 mm, leg plane 38.1 mm out, thigh pivot 21 mm down | `body_v8` joints. These match firmware `BODY_HALF_*`, `kRy`, `kRz`. |
+| Thigh 179.8 mm, shank 150.5 mm, 12 mm foot ball | `leg_v10` joint origins (same as v9) |
 | Masses: frame 0.81 kg, hip block 0.376 kg, thigh 0.052 kg, shank 0.051 kg | Fusion physical properties |
 | Battery and electronics | `robot.extra_body_mass_kg` (default 0.55 kg, not in CAD). Weigh the dog and set it. |
 | Servos | 40 kg·cm hips (3.9 N·m), 35 kg·cm legs (3.4 N·m), position servo with armature, 7 rad/s |
@@ -46,10 +46,16 @@ The ~80 CAD bodies are merged into 4 visual pieces per side (body, hip
 block, thigh, shank), about 13 k triangles in total. Collisions are boxes plus a
 foot sphere. Re-export after CAD changes:
 
-1. In Fusion, open `Robot Dog V2 / 01 Master Assembly / body_v6` and run
+1. In Fusion, open `Robot Dog V2 / 01 Master Assembly / body_v8` and run
    `tools/fusion_export_parts.py`. It is read-only and writes
    `assets/cad_export/parts`.
 2. Run `python tools/build_urdf.py [extra_body_mass_kg]`.
+3. Update the USD the sim loads. If no joint moved, run
+   `python tools/refresh_usd.py` (needs `numpy` and `usd-core`); it stops if one
+   did, and `--check` tells you whether the USD is out of date. For moved joints
+   use `tools/make_usd.py`. Isaac Sim 6.2 writes that to `usd/domino/`, which
+   `assets.py` does not load yet.
+4. For the leg meshes in Quadruped Studio, run `tools/build_studio_legs.py`.
 
 `scripts/stand_check.py` holds the neutral stand and compares each simulated
 foot with the firmware geometry. Today they agree to about 3 mm, and the dog

@@ -19,6 +19,7 @@ import {
 } from "./live-float-state.js";
 import {
   createGaitLab,
+  standServoAnglesForHeight,
   defaultGaitLabSettings,
   GAIT_LAB_STORAGE_KEY,
   gaitLabControls,
@@ -313,11 +314,34 @@ import {
   LIVE_VIEW_COMPARE,
   LIVE_VIEW_DATA,
   LIVE_VIEW_DIAGNOSTICS,
+  LIVE_VIEW_EMOTES,
   LIVE_VIEW_GAITS,
+  LIVE_VIEW_SCREENS,
   LIVE_VIEW_SENSORS,
   LIVE_VIEW_SESSIONS,
   selectLiveView,
 } from "./live-view-state.js";
+import faceFontSource from "../../../../src/face_font.h?raw";
+import faceEmotesSource from "../../../../src/face_emotes.h?raw";
+import { createFaceRenderer, faceGetPixel, parseFaceFont } from "./face-renderer.js";
+import {
+  createFaceEngine,
+  DEFAULT_FACE_SETTINGS,
+  FACE_STYLES,
+  parseFaceEmoteTracks,
+  sanitizeFaceSettings,
+} from "./face-engine.js";
+import { createLiveFaceCommand, describeFaceSettings, validLiveFaceAcknowledgement } from "./live-face-protocol.js";
+import {
+  createLivePersonalityCommand,
+  DEFAULT_PERSONALITY_SETTINGS,
+  describePersonalitySettings,
+  PERSONALITY_EMOTES,
+  sanitizePersonalitySettings,
+  validLivePersonalityAcknowledgement,
+} from "./live-personality-protocol.js";
+import { ANTENNA_REST_DEG, emotePose, playEmoteSound } from "./emote-preview.js";
+import { createEarSpring, earTargets, stepEarSpring } from "./ear-dynamics.js";
 import {
   captureLiveSensorLevel,
   createLiveSensorAttitudeFilterState,
@@ -923,6 +947,8 @@ const LIVE_VIEW_SHORTCUTS = [
   LIVE_VIEW_SENSORS,
   LIVE_VIEW_CALIBRATION,
   LIVE_VIEW_GAITS,
+  LIVE_VIEW_EMOTES,
+  LIVE_VIEW_SCREENS,
   LIVE_VIEW_DIAGNOSTICS,
   LIVE_VIEW_SESSIONS,
 ];
@@ -932,6 +958,8 @@ const LIVE_VIEW_LABELS = {
   [LIVE_VIEW_SENSORS]: "GPS / LIDAR",
   [LIVE_VIEW_CALIBRATION]: "CALIBRATION",
   [LIVE_VIEW_GAITS]: "GAITS",
+  [LIVE_VIEW_EMOTES]: "EMOTES",
+  [LIVE_VIEW_SCREENS]: "SCREENS",
   [LIVE_VIEW_DIAGNOSTICS]: "DIAGNOSTICS",
   [LIVE_VIEW_SESSIONS]: "SESSIONS",
 };
@@ -1348,6 +1376,7 @@ function persistPresentationPreferences() {
 }
 
 function applyWorkspace(workspace) {
+  if (workspace === WORKSPACE_REAL_ROBOT && [LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS].includes(liveViewState.selected)) emoteCameraPending = true;
   if (workspace !== WORKSPACE_REAL_ROBOT &&
       (liveCalibrationState.benchModeAcknowledged || calibrationPendingAction === "enter")) {
     releaseCalibrationBench("Leaving LIVE ended the jog session. Unsaved calibration changes were kept.");
@@ -1397,6 +1426,9 @@ function applyLiveView(view) {
   const enteringCalibration = liveViewState.selected !== LIVE_VIEW_CALIBRATION && view === LIVE_VIEW_CALIBRATION;
   const leavingGaits = liveViewState.selected === LIVE_VIEW_GAITS && view !== LIVE_VIEW_GAITS;
   const enteringGaits = liveViewState.selected !== LIVE_VIEW_GAITS && view === LIVE_VIEW_GAITS;
+  const enteringEmotes = liveViewState.selected !== LIVE_VIEW_EMOTES && view === LIVE_VIEW_EMOTES;
+  if (view === LIVE_VIEW_EMOTES || view === LIVE_VIEW_SCREENS) emoteCameraPending = true;
+  if (view !== LIVE_VIEW_EMOTES && view !== LIVE_VIEW_SCREENS) hideEmoteAntennas();
   const enteringSensors = liveViewState.selected !== LIVE_VIEW_SENSORS && view === LIVE_VIEW_SENSORS;
   if (!selectLiveView(liveViewState, view)) return false;
   if (view !== LIVE_VIEW_SENSORS && document.body.dataset.livePlannerFocus === "true") {
@@ -1449,6 +1481,8 @@ function applyLiveView(view) {
   document.querySelector("#live-view-sensors").hidden = liveViewState.selected !== LIVE_VIEW_SENSORS;
   document.querySelector("#live-view-calibration").hidden = liveViewState.selected !== LIVE_VIEW_CALIBRATION;
   document.querySelector("#live-view-gaits").hidden = liveViewState.selected !== LIVE_VIEW_GAITS;
+  document.querySelector("#live-view-emotes").hidden = liveViewState.selected !== LIVE_VIEW_EMOTES;
+  document.querySelector("#live-view-screens").hidden = liveViewState.selected !== LIVE_VIEW_SCREENS;
   document.querySelector("#live-view-diagnostics").hidden = liveViewState.selected !== LIVE_VIEW_DIAGNOSTICS;
   document.querySelector("#live-view-sessions").hidden = liveViewState.selected !== LIVE_VIEW_SESSIONS;
   updateJointOverlay();
@@ -1464,9 +1498,17 @@ function applyLiveView(view) {
   if (liveViewState.selected === LIVE_VIEW_GAITS) renderLiveGaitUi();
   if (liveViewState.selected === LIVE_VIEW_DIAGNOSTICS) updateLiveComparisonUi();
   if (liveViewState.selected === LIVE_VIEW_SESSIONS) renderLiveSessionArchive();
+  if (liveViewState.selected === LIVE_VIEW_SCREENS) {
+    if (!liveFaceState.robot && !liveFaceState.pendingRequestId) sendLiveFaceCommand("request-settings");
+    renderLiveFaceUi();
+  }
+  if (liveViewState.selected === LIVE_VIEW_EMOTES) {
+    if (!livePersonalityState.robot && !livePersonalityState.pendingRequestId) sendLivePersonalityCommand("request-settings");
+    renderLivePersonalityUi();
+  }
   requestAnimationFrame(() => {
     resize();
-    if (enteringCalibration || enteringGaits || enteringSensors) {
+    if (enteringCalibration || enteringGaits || enteringEmotes || enteringSensors) {
       resetCameraForActiveView();
       if (enteringCalibration) focusCalibrationJoint();
     }
@@ -1505,6 +1547,16 @@ const LIVE_PREVIEW_LANES = Object.freeze({
     header: ":scope > .live-page-heading",
     column: ".live-gaits-layout",
     caption: ".live-gait-preview-caption",
+  },
+  emotes: {
+    header: ":scope > .live-page-heading",
+    column: ".live-gaits-layout",
+    caption: "#live-emotes-preview-caption",
+  },
+  screens: {
+    header: ":scope > .live-page-heading",
+    column: ".live-gaits-layout",
+    caption: "#live-screens-preview-caption",
   },
 });
 let livePreviewLaneFrame = 0;
@@ -1992,7 +2044,8 @@ document.querySelector("#live-manual-estop").addEventListener("click", () => {
 const demoSelection = new URLSearchParams(window.location.search).get("demo");
 const cadResponsePreview = ["yaw-left", "yaw-left-fault", "pitch-back", "pitch-back-fault", "roll-fault"].includes(demoSelection);
 const crossReversedResponsePreview = cadResponsePreview && demoSelection.endsWith("-fault");
-const demoMode = cadResponsePreview || ["1", "tilt", "roll", "roll-negative", "gait", "gait-reverse"].includes(demoSelection);
+const playfulTiltDemo = demoSelection === "playful-tilt";
+const demoMode = cadResponsePreview || playfulTiltDemo || ["1", "tilt", "roll", "roll-negative", "gait", "gait-reverse"].includes(demoSelection);
 if (cadResponsePreview) {
   const previewLabel = document.createElement("div");
   const commandLabel = demoSelection.startsWith("yaw") ? "CH4 1000 / YAW LEFT"
@@ -2525,25 +2578,27 @@ environmentBallSpecs.forEach((spec) => {
   courseVisuals.add(mesh);
 });
 
+// Colours of the built robot: white printed frame and plates, black legs,
+// servos, carbon tubes and feet.
 const frameMaterial = new THREE.MeshStandardMaterial({
-  color: 0x20282d,
-  roughness: 0.42,
-  metalness: 0.3,
+  color: 0xe8e7e2,
+  roughness: 0.62,
+  metalness: 0.0,
 });
 const legMaterial = new THREE.MeshStandardMaterial({
-  color: 0x303a40,
-  roughness: 0.55,
-  metalness: 0.16,
+  color: 0x1c1e21,
+  roughness: 0.5,
+  metalness: 0.12,
 });
 const drivenLinkMaterial = new THREE.MeshStandardMaterial({
-  color: 0x414c52,
-  roughness: 0.48,
-  metalness: 0.22,
+  color: 0x222428,
+  roughness: 0.55,
+  metalness: 0.08,
 });
 const passiveLinkMaterial = new THREE.MeshStandardMaterial({
-  color: 0x525d62,
-  roughness: 0.58,
-  metalness: 0.1,
+  color: 0x2a2c30,
+  roughness: 0.6,
+  metalness: 0.06,
 });
 const tpuMaterial = new THREE.MeshStandardMaterial({
   color: 0x090d0f,
@@ -4073,6 +4128,12 @@ function connectControlBridge() {
       }
       if (message.type === "live-gait-ack") {
         acceptLiveGaitAcknowledgement(message);
+      }
+      if (message.type === "live-personality-ack") {
+        acceptLivePersonalityAcknowledgement(message);
+      }
+      if (message.type === "live-face-ack") {
+        acceptLiveFaceAcknowledgement(message);
       }
       if (message.type === "live-navigation-ack") {
         acceptLiveNavigationAcknowledgement(message);
@@ -11081,22 +11142,38 @@ function resetCameraView() {
 function resetCameraForActiveView() {
   resetCameraView();
   if (applicationState.workspace !== WORKSPACE_REAL_ROBOT) return;
-  const compactView = [LIVE_VIEW_CALIBRATION, LIVE_VIEW_GAITS, LIVE_VIEW_SENSORS].includes(liveViewState.selected);
+  const compactView = [LIVE_VIEW_CALIBRATION, LIVE_VIEW_GAITS, LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS, LIVE_VIEW_SENSORS].includes(liveViewState.selected);
   if (!compactView) return;
   perspectiveCamera.position.copy(robotCameraAnchor).addScaledVector(defaultCameraOffset, 0.58);
   perspectiveCamera.zoom = liveViewState.selected === LIVE_VIEW_SENSORS
     ? 1.2
-    : liveViewState.selected === LIVE_VIEW_GAITS ? 1.35 : 1;
-  if (liveViewState.selected === LIVE_VIEW_GAITS) {
+    : [LIVE_VIEW_GAITS, LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS].includes(liveViewState.selected) ? 1.35 : 1;
+  if ([LIVE_VIEW_GAITS, LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS].includes(liveViewState.selected)) {
     // Aim at the robot itself (found from its feet), half way up its body, so
     // the taller preview lane does not leave it clipped at the bottom.
     const frame = robotFloorFrame();
     if (frame) {
       const aim = frame.centre.clone();
-      aim.y = (liveGaitState.draft.settings.bodyHeightMm || 260) / 1000 * 0.45;
+      aim.y = ([LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS].includes(liveViewState.selected) ? EMOTE_PREVIEW_HEIGHT_MM
+        : liveGaitState.draft.settings.bodyHeightMm || 260) / 1000 * 0.45;
       const shift = aim.sub(controls.target);
       controls.target.add(shift);
       perspectiveCamera.position.add(shift);
+      if ([LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS].includes(liveViewState.selected)) {
+        // Emotes and eyes happen at the face: look at the nose from the front quarter,
+        // a little above, so the antennas and the ride-height dip both read.
+        const forward = new THREE.Vector3(Math.cos(frame.heading), 0, -Math.sin(frame.heading));
+        const left = new THREE.Vector3(-forward.z, 0, forward.x);
+        controls.target.copy(frame.centre).addScaledVector(forward, 0.2);
+        controls.target.y = EMOTE_PREVIEW_HEIGHT_MM / 1000 * 0.95;
+        perspectiveCamera.position.copy(controls.target)
+          .addScaledVector(forward, 0.78).addScaledVector(left, 0.36).add(new THREE.Vector3(0, 0.2, 0));
+        perspectiveCamera.zoom = 1.3;
+        // The frame loop eases the target back to robotCameraAnchor +
+        // cameraTargetOffset; store the nose aim as that offset so it sticks.
+        robotCameraAnchor.set(robotWorld.position.x, cameraAnchorY(), robotWorld.position.z);
+        cameraTargetOffset.copy(controls.target).sub(robotCameraAnchor);
+      }
     }
   }
   perspectiveCamera.updateProjectionMatrix();
@@ -11743,7 +11820,19 @@ function updateInput() {
   const gamepad = activeGamepad();
   renderGamepadSignalTrace(gamepad);
 
-  if (demoMode) {
+  if (playfulTiltDemo) {
+    boxerHeartbeat = { connected: false, name: "", updatedAt: 0 };
+    const routine = playfulTiltRoutine(performance.now() / 1000);
+    standRequested = routine.stand;
+    tiltRequested = routine.tilt;
+    walkModeRequested = 0;
+    const ready = firmwareState?.mode === "TILT" && firmwareState?.motion_input_armed !== false;
+    rollInput = ready ? routine.roll : 0;
+    forwardInput = ready ? routine.pitch : 0;
+    turnInput = ready ? routine.yaw : 0;
+    document.querySelector("#gamepad-name").textContent = "PLAYFUL TILT DEMO";
+    clientInputSnapshot = { source: "diagnostic", name: "PLAYFUL TILT DEMO", axes: [] };
+  } else if (demoMode) {
     boxerHeartbeat = { connected: false, name: "", updatedAt: 0 };
     const tiltDiagnostic = demoSelection === "tilt";
     const rollDiagnostic = demoSelection === "roll" || demoSelection === "roll-negative" || demoSelection === "roll-fault";
@@ -12216,6 +12305,25 @@ function updateLiveTwinPose(delta) {
     if (!calibrationFloatEnabled) groundLivePreviewFromFeet();
     if (measuredRobotWorld) measuredRobotWorld.visible = false;
     canvas.dataset.liveExpectedPose = "calibration-preview";
+    canvas.dataset.liveMeasuredPose = "unavailable";
+    return;
+  }
+  if ([LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS].includes(liveViewState.selected) && linkageRuntimesReady()) {
+    const pose = liveViewState.selected === LIVE_VIEW_SCREENS ? faceSimBodyPose() : livePersonalityPreviewPose();
+    const height = EMOTE_PREVIEW_HEIGHT_MM + pose.height;
+    liveExpectedServoAngles = smoothLiveServoAngles(liveExpectedServoAngles, standServoAnglesForHeight(height), delta);
+    applyServoAnglesToRuntimes(linkageRuntimes, liveExpectedServoAngles);
+    applyLiveBodyPose(robotWorld, livePreviewBodyPose({ rollDeg: 0, pitchDeg: 0, yawDeg: 0, heightMm: height },
+      floatModeEnabled, floatAnchorPosition.y * 1_000));
+    if (!floatModeEnabled) groundLivePreviewFromFeet();
+    if (measuredRobotWorld) measuredRobotWorld.visible = false;
+    updateEmoteAntennas(pose);
+    // Frame the face once per visit, as soon as the robot model is ready.
+    if (emoteCameraPending && robotFloorFrame()) {
+      emoteCameraPending = false;
+      resetCameraForActiveView();
+    }
+    canvas.dataset.liveExpectedPose = "emote-preview";
     canvas.dataset.liveMeasuredPose = "unavailable";
     return;
   }
@@ -12756,6 +12864,7 @@ function animate(now) {
   // hide them every frame so they never linger in SIM or other LIVE pages.
   gaitTreadmillPivot.visible = false;
   if (applicationState.workspace !== WORKSPACE_SIMULATION) {
+    if (![LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS].includes(liveViewState.selected)) hideEmoteAntennas();
     updateLiveTwinPose(delta);
     // Keep the same glowing foot trails used by the Simulation gait-tune
     // inspector available in LIVE Compare, GPS/LiDAR, and Gaits views.
@@ -12783,6 +12892,7 @@ function animate(now) {
   updateInput();
   updateGaitLabState(delta);
   updateRobot(delta);
+  updateSimFace(delta);
   if (linkageRuntimesReady()) scene.updateMatrixWorld(true);
   updatePinClosureHealth();
   updateFootSymmetryHealth();
@@ -12816,6 +12926,7 @@ function animate(now) {
     cameraGizmoElapsed = 0;
     updateCameraGizmo();
   }
+  if (showcaseCapture) applyShowcaseCamera(now);
   renderer.render(scene, camera);
 
   requestAnimationFrame(animate);
@@ -12879,3 +12990,834 @@ createDominoPhysics()
   });
 pollFirmware();
 requestAnimationFrame(animate);
+
+// LIVE / EMOTES ------------------------------------------------------------
+// Personality settings live on the robot (src/personality.*). Studio reads
+// them, edits a local draft, saves it back and previews emotes.
+const livePersonalityState = {
+  draft: { ...DEFAULT_PERSONALITY_SETTINGS },
+  robot: null,           // settings last confirmed by the robot
+  storedOnRobot: null,   // robot has a saved record (else it runs defaults)
+  audio: null,
+  antennas: null,
+  pendingRequestId: "",
+  pendingAction: "",
+  status: "Connect a robot with emote support to read its settings.",
+};
+let livePersonalityPendingTimeout = null;
+
+function livePersonalitySupported() {
+  const adapter = liveConnectionState.adapters[liveConnectionState.selectedAdapterId];
+  return liveConnectionIsReady(liveConnectionState) && adapter?.capabilities?.personality === true;
+}
+
+function sendLivePersonalityCommand(action, extra = {}) {
+  const connection = liveConnectionEnvelope(liveConnectionState);
+  if (socket?.readyState !== WebSocket.OPEN || !connection || !livePersonalitySupported() ||
+      livePersonalityState.pendingRequestId) return false;
+  const requestId = crypto.randomUUID();
+  const command = createLivePersonalityCommand(action, requestId, extra);
+  if (!command) return false;
+  Object.assign(command, connection);
+  livePersonalityState.pendingRequestId = requestId;
+  livePersonalityState.pendingAction = action;
+  livePersonalityState.status = action === "apply-settings" ? "Saving to the robot..."
+    : action === "preview-emote" ? "Asking the robot to play the emote..." : "Reading the robot's settings...";
+  socket.send(JSON.stringify(command));
+  clearTimeout(livePersonalityPendingTimeout);
+  livePersonalityPendingTimeout = setTimeout(() => {
+    if (livePersonalityState.pendingRequestId !== requestId) return;
+    livePersonalityState.pendingRequestId = "";
+    livePersonalityState.pendingAction = "";
+    livePersonalityState.status = action === "apply-settings"
+      ? "No reply from the robot. Read its settings to see whether they were saved."
+      : "No reply from the robot.";
+    renderLivePersonalityUi();
+  }, action === "apply-settings" ? 8_000 : 4_000);
+  renderLivePersonalityUi();
+  return true;
+}
+
+function acceptLivePersonalityAcknowledgement(message) {
+  const connection = liveConnectionEnvelope(liveConnectionState);
+  if (!validLivePersonalityAcknowledgement(message) || !connection ||
+      message.adapterId !== connection.adapterId || message.sessionId !== connection.sessionId ||
+      message.requestId !== livePersonalityState.pendingRequestId) return false;
+  clearTimeout(livePersonalityPendingTimeout);
+  const action = livePersonalityState.pendingAction;
+  livePersonalityState.pendingRequestId = "";
+  livePersonalityState.pendingAction = "";
+  if (message.settings) {
+    livePersonalityState.robot = sanitizePersonalitySettings(message.settings);
+    if (action !== "preview-emote") livePersonalityState.draft = { ...livePersonalityState.robot };
+  }
+  if (typeof message.storedOnRobot === "boolean") livePersonalityState.storedOnRobot = message.storedOnRobot;
+  if (typeof message.audio === "boolean") livePersonalityState.audio = message.audio;
+  if (typeof message.antennas === "boolean") livePersonalityState.antennas = message.antennas;
+  if (!message.accepted) {
+    livePersonalityState.status = `Robot refused: ${message.reason || "no reason given."}`;
+  } else if (action === "apply-settings") {
+    livePersonalityState.status = message.persisted === true
+      ? "Saved on the robot. It keeps these settings after a restart."
+      : "Applied, but the robot did not confirm saving them.";
+  } else if (action === "preview-emote") {
+    livePersonalityState.status = "Playing on the robot.";
+  } else {
+    livePersonalityState.status = livePersonalityState.storedOnRobot
+      ? "Read the robot's saved settings."
+      : "Read the robot's settings (built-in defaults; nothing saved yet).";
+  }
+  renderLivePersonalityUi();
+  return true;
+}
+
+function readLivePersonalityForm() {
+  return sanitizePersonalitySettings({
+    enabled: document.querySelector("#live-emotes-enabled").checked,
+    soundEnabled: document.querySelector("#live-emotes-sound").checked,
+    volumePercent: Number(document.querySelector("#live-emotes-volume").value),
+    idleChatter: document.querySelector("#live-emotes-chatter").value,
+    emoteChannel: Number(document.querySelector("#live-emotes-channel").value),
+    fixedEmote: document.querySelector("#live-emotes-fixed").value,
+  });
+}
+
+function renderLivePersonalityUi() {
+  const page = document.querySelector("#live-view-emotes");
+  if (!page) return;
+  const s = livePersonalityState.draft;
+  const supported = livePersonalitySupported();
+  const busy = Boolean(livePersonalityState.pendingRequestId);
+  document.querySelector("#live-emotes-enabled").checked = s.enabled;
+  document.querySelector("#live-emotes-sound").checked = s.soundEnabled;
+  document.querySelector("#live-emotes-volume").value = String(s.volumePercent);
+  document.querySelector("#live-emotes-volume-value").textContent = `${s.volumePercent}%`;
+  document.querySelector("#live-emotes-chatter").value = s.idleChatter;
+  document.querySelector("#live-emotes-channel").value = String(s.emoteChannel);
+  document.querySelector("#live-emotes-fixed").value = s.fixedEmote;
+  document.querySelector(".live-emotes-settings").dataset.disabled = String(!s.enabled);
+  document.querySelector("#live-emotes-summary").textContent = describePersonalitySettings(s);
+  const changed = livePersonalityState.robot &&
+    JSON.stringify(livePersonalityState.robot) !== JSON.stringify(s);
+  const linkState = document.querySelector("#live-emotes-link-state");
+  linkState.dataset.state = supported ? "online" : "offline";
+  linkState.textContent = !liveConnectionIsReady(liveConnectionState) ? "NO ROBOT CONNECTED"
+    : supported ? "ROBOT SUPPORTS EMOTES" : "FIRMWARE HAS NO EMOTES";
+  document.querySelector("#live-emotes-saved-state").textContent = !livePersonalityState.robot ? "NOT READ"
+    : changed ? "UNSAVED CHANGES" : livePersonalityState.storedOnRobot ? "SAVED ON ROBOT" : "ROBOT DEFAULTS";
+  document.querySelector("#live-emotes-read").disabled = !supported || busy;
+  document.querySelector("#live-emotes-save").disabled = !supported || busy;
+  const hardware = [];
+  if (livePersonalityState.audio !== null) hardware.push(`speaker ${livePersonalityState.audio ? "built in" : "not in this firmware build"}`);
+  if (livePersonalityState.antennas !== null) hardware.push(`antennas ${livePersonalityState.antennas ? "built in" : "not in this firmware build"}`);
+  document.querySelector("#live-emotes-hardware").textContent = hardware.length ? hardware.join(" / ") : "Antennas and speaker: unknown";
+  page.querySelectorAll("[data-emote-preview]").forEach((button) => {
+    button.disabled = !supported || busy || !s.enabled;
+  });
+  document.querySelector("#live-emotes-status").textContent = livePersonalityState.status;
+}
+
+// 3D preview: the stand height the emote nudges, the emote playing, and the
+// two antennas (not on the robot model yet) attached to the body at the nose.
+const EMOTE_PREVIEW_HEIGHT_MM = 260;
+let livePersonalityPreviewEmote = null;
+let emoteCameraPending = false;
+let emoteAntennas = null;
+
+function livePersonalityPreviewPose() {
+  if (!livePersonalityPreviewEmote) return { left: ANTENNA_REST_DEG, right: ANTENNA_REST_DEG, height: 0 };
+  const pose = emotePose(livePersonalityPreviewEmote.id, performance.now() - livePersonalityPreviewEmote.startMs);
+  if (!pose.playing) {
+    livePersonalityPreviewEmote = null;
+    const state = document.querySelector("#live-emotes-preview-state");
+    if (state) state.textContent = "IDLE";
+  }
+  return pose;
+}
+
+// body_v7 (face with OLED eyes, VL53L5CX, MG90S antennas, speaker; the plain v6
+// top plate) exported from the Fusion assembly into meshes/v7/: every
+// visible body except the legs, plus manifest.json (Fusion appearance per
+// body). The files share base_link's frame, so they load in place under
+// cadRoot. On LIVE / EMOTES this whole body replaces base_link (the body_v6
+// build, which still has the old front end plate and top plate); everywhere
+// else the robot model is unchanged.
+// Antenna pivot: the MG90S output shaft (cad/fusion/body_v7_generate.py),
+// mm in the CAD frame. Rotation is about CAD +Y; + leans toward the nose.
+const V7_ANTENNA_PIVOT_MM = [389.8, 0, 42.9];
+const V7_ANTENNA_REST_DEG = -45;
+
+// Fusion appearance -> Studio material, in the same palette as the rest of
+// the robot (printed parts use the frame colour, not CAD white).
+const V7_MATERIALS = {
+  printed: frameMaterial,
+  carbon: new THREE.MeshStandardMaterial({ color: 0x111416, roughness: 0.34, metalness: 0.28 }),
+  glossy: new THREE.MeshStandardMaterial({ color: 0x0c0d0e, roughness: 0.18, metalness: 0.06 }),
+  matte: new THREE.MeshStandardMaterial({ color: 0x17191b, roughness: 0.82, metalness: 0.04 }),
+  screen: new THREE.MeshStandardMaterial({ color: 0x050607, roughness: 0.08, metalness: 0.45 }),
+  antenna: tpuMaterial,
+};
+
+function v7MaterialFor(part) {
+  if (/OLED/i.test(part.file)) return V7_MATERIALS.screen;
+  if (/antenna_/i.test(part.file)) return V7_MATERIALS.antenna;
+  if (/Carbon/i.test(part.appearance)) return V7_MATERIALS.carbon;
+  if (/Glossy/i.test(part.appearance)) return V7_MATERIALS.glossy;
+  if (/Matte|Black/i.test(part.appearance)) return V7_MATERIALS.matte;
+  return V7_MATERIALS.printed;
+}
+
+async function loadV7Part(name, material, parent, offsetMm = [0, 0, 0]) {
+  const geometry = await loader.loadAsync(`/cad/v7/${name}.stl`);
+  geometry.scale(0.001, 0.001, 0.001);
+  geometry.translate(
+    -assemblyOrigin[0] - offsetMm[0] / 1000,
+    -assemblyOrigin[1] - offsetMm[1] / 1000,
+    -assemblyOrigin[2] - offsetMm[2] / 1000,
+  );
+  geometry.computeVertexNormals();
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+function buildV7Face() {
+  const group = new THREE.Group();
+  group.name = "body_v7";
+  cadRoot.add(group);
+  const antennas = {};
+  for (const side of ["L", "R"]) {
+    const pivot = new THREE.Group();
+    pivot.position.set(
+      V7_ANTENNA_PIVOT_MM[0] / 1000 - assemblyOrigin[0],
+      -assemblyOrigin[1],
+      V7_ANTENNA_PIVOT_MM[2] / 1000 - assemblyOrigin[2],
+    );
+    group.add(pivot);
+    antennas[side] = pivot;
+  }
+  // loadV7Part subtracts the assembly origin; take it back out of the offset so
+  // an antenna mesh sits at (CAD point - pivot) inside its pivot group.
+  const pivotOffsetMm = [
+    V7_ANTENNA_PIVOT_MM[0] - assemblyOrigin[0] * 1000,
+    -assemblyOrigin[1] * 1000,
+    V7_ANTENNA_PIVOT_MM[2] - assemblyOrigin[2] * 1000,
+  ];
+  fetch("/cad/v7/manifest.json")
+    .then((response) => response.json())
+    .then((manifest) => Promise.all(manifest.parts.map((part) => {
+      const side = /antenna_([LR])$/.exec(part.file)?.[1];
+      return side
+        ? loadV7Part(part.file, v7MaterialFor(part), antennas[side], pivotOffsetMm)
+        : loadV7Part(part.file, v7MaterialFor(part), group);
+    })))
+    .catch((error) => console.warn("body_v7 meshes did not load", error));
+  // OLED glass: a 55 x 27.5 mm active area (2.42", 128 x 64) on the front of
+  // each SSD1309 module, textured with the face engine's frames. Pixel x runs
+  // toward the robot's left (+Y in CAD), up is +Z.
+  const screens = {};
+  for (const [side, centreYmm] of [["L", 111.1], ["R", 13.6]]) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 128;
+    canvas.height = 64;
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.magFilter = THREE.NearestFilter;
+    texture.minFilter = THREE.LinearFilter;
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const glass = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.055, 0.0275),
+      new THREE.MeshBasicMaterial({ map: texture, toneMapped: false }),
+    );
+    glass.matrixAutoUpdate = false;
+    glass.matrix.makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0));
+    glass.matrix.setPosition(0.40795 - assemblyOrigin[0], centreYmm / 1000 - assemblyOrigin[1], 0.022 - assemblyOrigin[2]);
+    group.add(glass);
+    screens[side] = { canvas, texture };
+  }
+  return { group, left: antennas.L, right: antennas.R, screens };
+}
+
+function updateEmoteAntennas(pose) {
+  if (!emoteAntennas) emoteAntennas = buildV7Face();
+  updateEmoteFaceScreens();
+  emoteAntennas.group.visible = true;
+  if (baseLinkCollisionMesh) baseLinkCollisionMesh.visible = false;  // body_v7 replaces it here
+  // Meshes were exported at the rest pose, so rotate by the change from rest.
+  emoteAntennas.left.rotation.y = (pose.left - V7_ANTENNA_REST_DEG) * Math.PI / 180;
+  emoteAntennas.right.rotation.y = (pose.right - V7_ANTENNA_REST_DEG) * Math.PI / 180;
+}
+
+function hideEmoteAntennas() {
+  if (emoteAntennas) emoteAntennas.group.visible = false;
+  if (baseLinkCollisionMesh) baseLinkCollisionMesh.visible = true;
+}
+
+function setupLivePersonalityUi() {
+  const channel = document.querySelector("#live-emotes-channel");
+  if (!channel) return;
+  const none = document.createElement("option");
+  none.value = "0";
+  none.textContent = "None (switch disabled)";
+  channel.append(none);
+  for (let ch = 5; ch <= 16; ch += 1) {
+    const option = document.createElement("option");
+    option.value = String(ch);
+    const taken = { 5: " (SA: arm)", 6: " (SB: policy)", 7: " (SC: walk)" }[ch] || "";
+    option.textContent = `CH${ch}${ch === 8 ? " (Boxer SH, default)" : taken}`;
+    channel.append(option);
+  }
+  const fixed = document.querySelector("#live-emotes-fixed");
+  const list = document.querySelector("#live-emotes-list");
+  for (const emote of PERSONALITY_EMOTES) {
+    const option = document.createElement("option");
+    option.value = emote.id;
+    option.textContent = `Always "${emote.label}"`;
+    fixed.append(option);
+    const row = document.createElement("article");
+    const name = document.createElement("strong");
+    name.textContent = emote.label;
+    const detail = document.createElement("small");
+    detail.textContent = emote.detail;
+    const buttons = document.createElement("div");
+    const local = document.createElement("button");
+    local.type = "button";
+    local.dataset.emoteLocal = emote.id;
+    local.textContent = "PREVIEW";
+    local.addEventListener("click", () => {
+      const s = livePersonalityState.draft;
+      livePersonalityPreviewEmote = { id: emote.id, startMs: performance.now() };
+      if (s.enabled && s.soundEnabled) playEmoteSound(emote.id, s.volumePercent);
+      document.querySelector("#live-emotes-preview-state").textContent = emote.label.toUpperCase();
+    });
+    const play = document.createElement("button");
+    play.type = "button";
+    play.dataset.emotePreview = emote.id;
+    play.textContent = "ON ROBOT";
+    play.title = "Play this emote on the connected robot";
+    play.addEventListener("click", () => sendLivePersonalityCommand("preview-emote", { emote: emote.id }));
+    buttons.append(local, play);
+    row.append(name, detail, buttons);
+    list.append(row);
+  }
+  const onEdit = () => {
+    livePersonalityState.draft = readLivePersonalityForm();
+    renderLivePersonalityUi();
+  };
+  ["#live-emotes-enabled", "#live-emotes-sound", "#live-emotes-volume", "#live-emotes-chatter",
+    "#live-emotes-channel", "#live-emotes-fixed"].forEach((selector) => {
+    document.querySelector(selector).addEventListener("input", onEdit);
+    document.querySelector(selector).addEventListener("change", onEdit);
+  });
+  document.querySelector("#live-emotes-read").addEventListener("click", () => sendLivePersonalityCommand("request-settings"));
+  document.querySelector("#live-emotes-save").addEventListener("click", () =>
+    sendLivePersonalityCommand("apply-settings", { settings: livePersonalityState.draft }));
+  document.querySelector("#live-emotes-defaults").addEventListener("click", () => {
+    livePersonalityState.draft = { ...DEFAULT_PERSONALITY_SETTINGS };
+    livePersonalityState.status = "Defaults loaded locally. Save to send them to the robot.";
+    renderLivePersonalityUi();
+  });
+  renderLivePersonalityUi();
+}
+setupLivePersonalityUi();
+
+
+// LIVE / SCREENS -----------------------------------------------------------
+// The robot's OLED eyes. The preview runs the same renderer (pixel-checked
+// against the firmware) and a port of the firmware's face engine.
+const faceFont = parseFaceFont(faceFontSource);
+const faceEmoteTracks = parseFaceEmoteTracks(faceEmotesSource);
+const faceRenderer = createFaceRenderer(faceFont);
+const FACE_TINTS = { white: [235, 240, 245], cyan: [90, 225, 255], blue: [70, 140, 255], yellow: [255, 214, 70] };
+const liveFaceState = {
+  draft: { ...DEFAULT_FACE_SETTINGS },
+  robot: null,
+  storedOnRobot: null,
+  screensBuilt: null,
+  screensOnline: null,
+  robotBattery: null,
+  pendingRequestId: "",
+  pendingAction: "",
+  status: "Connect a robot with screen support to read its settings.",
+};
+let liveFacePendingTimeout = null;
+const faceSim = {
+  engine: createFaceEngine(faceEmoteTracks, 42),
+  lying: false,
+  battery: 68,
+  steer: 0,
+  emote: -1,
+  emoteStartMs: 0,
+  reaction: "none",
+  idleOffsetMs: 0,
+  steerChangedMs: 0,
+  frame: 0,
+};
+
+function liveFaceSupported() {
+  const adapter = liveConnectionState.adapters[liveConnectionState.selectedAdapterId];
+  return liveConnectionIsReady(liveConnectionState) && adapter?.capabilities?.face === true;
+}
+
+function sendLiveFaceCommand(action, extra = {}) {
+  const connection = liveConnectionEnvelope(liveConnectionState);
+  if (socket?.readyState !== WebSocket.OPEN || !connection || !liveFaceSupported() || liveFaceState.pendingRequestId) return false;
+  const requestId = crypto.randomUUID();
+  const command = createLiveFaceCommand(action, requestId, extra);
+  if (!command) return false;
+  Object.assign(command, connection);
+  liveFaceState.pendingRequestId = requestId;
+  liveFaceState.pendingAction = action;
+  liveFaceState.status = action === "apply-settings" ? "Saving to the robot..."
+    : action === "show-battery" ? "Asking the robot to show its battery..." : "Reading the robot's screen settings...";
+  socket.send(JSON.stringify(command));
+  clearTimeout(liveFacePendingTimeout);
+  liveFacePendingTimeout = setTimeout(() => {
+    if (liveFaceState.pendingRequestId !== requestId) return;
+    liveFaceState.pendingRequestId = "";
+    liveFaceState.pendingAction = "";
+    liveFaceState.status = "No reply from the robot.";
+    renderLiveFaceUi();
+  }, action === "apply-settings" ? 8_000 : 4_000);
+  renderLiveFaceUi();
+  return true;
+}
+
+function acceptLiveFaceAcknowledgement(message) {
+  const connection = liveConnectionEnvelope(liveConnectionState);
+  if (!validLiveFaceAcknowledgement(message) || !connection || message.adapterId !== connection.adapterId ||
+      message.sessionId !== connection.sessionId || message.requestId !== liveFaceState.pendingRequestId) return false;
+  clearTimeout(liveFacePendingTimeout);
+  const action = liveFaceState.pendingAction;
+  liveFaceState.pendingRequestId = "";
+  liveFaceState.pendingAction = "";
+  if (message.settings) {
+    liveFaceState.robot = sanitizeFaceSettings(message.settings);
+    if (action !== "show-battery") liveFaceState.draft = { ...liveFaceState.robot };
+  }
+  if (typeof message.storedOnRobot === "boolean") liveFaceState.storedOnRobot = message.storedOnRobot;
+  if (typeof message.screensBuilt === "boolean") liveFaceState.screensBuilt = message.screensBuilt;
+  if (Array.isArray(message.screensOnline)) liveFaceState.screensOnline = message.screensOnline;
+  if (Number.isInteger(message.batteryPercent) && message.batteryPercent >= 0) liveFaceState.robotBattery = message.batteryPercent;
+  liveFaceState.status = !message.accepted ? `Robot refused: ${message.reason || "no reason given."}`
+    : action === "apply-settings" ? (message.persisted ? "Saved on the robot. It keeps these after a restart." : "Applied, but the robot did not confirm saving them.")
+    : action === "show-battery" ? "The robot is showing its battery for 5 s."
+    : liveFaceState.storedOnRobot ? "Read the robot's saved screen settings." : "Read the robot's screen settings (built-in defaults; nothing saved yet).";
+  renderLiveFaceUi();
+  return true;
+}
+
+function readLiveFaceForm() {
+  const q = (id) => document.querySelector(id);
+  return sanitizeFaceSettings({
+    mode: q(".live-screens-mode [aria-pressed='true']")?.dataset.screensMode || "eyes",
+    style: q("#live-screens-style").value,
+    glow: q("#live-screens-glow").checked,
+    brightness: Number(q("#live-screens-brightness").value),
+    batteryEye: q("#live-screens-battery-eye").value,
+    lowBatteryPercent: Number(q("#live-screens-low").value),
+    reminderMinutes: Number(q("#live-screens-reminder").value),
+    blink: q("#live-screens-blink").checked,
+    sleepWhenLying: q("#live-screens-sleep").checked,
+    followSticks: q("#live-screens-follow").checked,
+    emoteEyes: q("#live-screens-emote-eyes").checked,
+  });
+}
+
+function renderLiveFaceUi() {
+  if (!document.querySelector("#live-view-screens")) return;
+  const s = liveFaceState.draft;
+  const q = (id) => document.querySelector(id);
+  document.querySelectorAll("[data-screens-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.screensMode === s.mode)));
+  q("#live-screens-style").value = s.style;
+  q("#live-screens-glow").checked = s.glow;
+  q("#live-screens-brightness").value = String(s.brightness);
+  q("#live-screens-brightness-value").textContent = `${s.brightness}%`;
+  q("#live-screens-battery-eye").value = s.batteryEye;
+  q("#live-screens-low").value = String(s.lowBatteryPercent);
+  q("#live-screens-low-value").textContent = s.lowBatteryPercent ? `${s.lowBatteryPercent}%` : "OFF";
+  const reminder = q("#live-screens-reminder");
+  if (![...reminder.options].some((o) => o.value === String(s.reminderMinutes))) {
+    reminder.add(new Option(`Every ${s.reminderMinutes} minutes at most`, String(s.reminderMinutes)));
+  }
+  reminder.value = String(s.reminderMinutes);
+  q("#live-screens-blink").checked = s.blink;
+  q("#live-screens-sleep").checked = s.sleepWhenLying;
+  q("#live-screens-follow").checked = s.followSticks;
+  q("#live-screens-emote-eyes").checked = s.emoteEyes;
+  q("#live-screens-summary").textContent = describeFaceSettings(s);
+  faceSim.engine.setSettings(s);
+  const supported = liveFaceSupported();
+  const busy = Boolean(liveFaceState.pendingRequestId);
+  const link = q("#live-screens-link-state");
+  link.dataset.state = supported ? "online" : "offline";
+  const screens = liveFaceState.screensOnline;
+  link.textContent = !liveConnectionIsReady(liveConnectionState) ? "NO ROBOT CONNECTED"
+    : !supported ? "FIRMWARE HAS NO SCREENS"
+    : liveFaceState.screensBuilt === false ? "SCREENS NOT IN THIS BUILD"
+    : screens ? `SCREENS ${screens.filter(Boolean).length} / 2 ONLINE` : "ROBOT SUPPORTS SCREENS";
+  const changed = liveFaceState.robot && JSON.stringify(liveFaceState.robot) !== JSON.stringify(s);
+  q("#live-screens-saved-state").textContent = !liveFaceState.robot ? "NOT READ" : changed ? "UNSAVED CHANGES"
+    : liveFaceState.storedOnRobot ? "SAVED ON ROBOT" : "ROBOT DEFAULTS";
+  ["#live-screens-read", "#live-screens-save", "#live-screens-show-battery"].forEach((id) => { q(id).disabled = !supported || busy; });
+  q("#live-screens-status").textContent = liveFaceState.status;
+}
+
+function drawFaceCanvas(canvas, buffer, tint, scale) {
+  const ctx = canvas.getContext("2d");
+  const w = 128 * scale;
+  const h = 64 * scale;
+  const image = ctx.createImageData(w, h);
+  const [r, g, b] = tint;
+  for (let y = 0; y < 64; y += 1) {
+    for (let x = 0; x < 128; x += 1) {
+      if (!faceGetPixel(buffer, x, y)) continue;
+      for (let sy = 0; sy < scale; sy += 1) {
+        let i = ((y * scale + sy) * w + x * scale) * 4;
+        for (let sx = 0; sx < scale; sx += 1, i += 4) {
+          image.data[i] = r;
+          image.data[i + 1] = g;
+          image.data[i + 2] = b;
+          image.data[i + 3] = 255;
+        }
+      }
+    }
+  }
+  ctx.fillStyle = "#020304";
+  ctx.fillRect(0, 0, w, h);
+  ctx.putImageData(image, 0, 0);
+}
+
+function faceSimTelemetry() {
+  const v = (12.8 + faceSim.battery * 0.034).toFixed(1);
+  return [
+    [`${v}V ${faceSim.battery}%`, "LINK OK", "LQ 99% RSSI -42", "0.85A 13.4W", "UP 12:04"],
+    [faceSim.lying ? "STOW" : "STAND", "HEIGHT 260 MM", "IMU UP 1.00G", `STICK F+0.0 T${faceSim.steer >= 0 ? "+" : ""}${faceSim.steer.toFixed(1)}`],
+  ];
+}
+
+function stepFaceSim(nowMs) {
+  const elapsed = faceSim.emote >= 0 ? nowMs - faceSim.emoteStartMs : 0;
+  if (faceSim.emote >= 0 && elapsed > 3600) faceSim.emote = -1;
+  const frames = faceSim.engine.step({
+    nowMs: nowMs + faceSim.idleOffsetMs,
+    lying: faceSim.lying,
+    sticksIdle: Math.abs(faceSim.steer) < 0.05,
+    turn: -faceSim.steer,
+    batteryPercent: faceSim.battery,
+    emote: faceSim.emote,
+    emoteElapsedMs: elapsed,
+    reaction: faceSim.reaction,
+    telemetry: faceSimTelemetry(),
+  });
+  faceSim.reaction = "none";
+  return frames;
+}
+
+function updateLiveScreensPreview() {
+  if (liveViewState.selected !== LIVE_VIEW_SCREENS || applicationState.workspace !== WORKSPACE_REAL_ROBOT) return;
+  const frames = stepFaceSim(performance.now());
+  faceSimLatestFrames = frames;
+  const tint = FACE_TINTS[document.querySelector("#live-screens-tint").value] || FACE_TINTS.cyan;
+  // Seen from the front: the right eye (screen 1) is on the left.
+  drawFaceCanvas(document.querySelector("#live-screens-right"), faceRenderer.render(frames[1]), tint, 4);
+  drawFaceCanvas(document.querySelector("#live-screens-left"), faceRenderer.render(frames[0]), tint, 4);
+  const state = document.querySelector("#live-screens-preview-state");
+  const label = faceSim.emote >= 0 ? ["CURIOUS", "HAPPY", "BOW", "LOOK", "SHY"][faceSim.emote]
+    : faceSim.lying ? "LYING DOWN" : Math.abs(faceSim.steer) >= 0.05 ? "STEERING" : "STANDING";
+  if (state.textContent !== label) state.textContent = label;
+  const state3d = document.querySelector("#live-screens-3d-state");
+  if (state3d && state3d.textContent !== label) state3d.textContent = label;
+}
+
+// SCREENS 3D: the body lowers into stow when "lying down" (eyes go to slim
+// lines), and a previewed emote also plays its antenna / height motion.
+let faceSimBodyHeightMm = 0;
+function faceSimBodyPose() {
+  const now = performance.now();
+  const id = faceSim.emote >= 0 ? ["curious", "happy", "bow", "look", "shy"][faceSim.emote] : null;
+  const pose = id ? emotePose(id, now - faceSim.emoteStartMs) : { left: ANTENNA_REST_DEG, right: ANTENNA_REST_DEG, height: 0, playing: false };
+  const target = faceSim.lying ? -36 : 0;
+  faceSimBodyHeightMm += (target - faceSimBodyHeightMm) * 0.08;
+  return { left: pose.left, right: pose.right, height: pose.height + faceSimBodyHeightMm };
+}
+
+// EMOTES 3D preview: the same engine, playing the previewed emote, on the
+// body_v7 OLED meshes.
+const emoteFaceEngine = createFaceEngine(faceEmoteTracks, 9);
+const emoteFaceBuffers = [null, null];
+let faceSimLatestFrames = null;
+function updateEmoteFaceScreens() {
+  if (!emoteAntennas?.screens) return;
+  if (liveViewState.selected === LIVE_VIEW_SCREENS) {
+    if (!faceSimLatestFrames) return;
+    const tint = FACE_TINTS[document.querySelector("#live-screens-tint")?.value] || FACE_TINTS.cyan;
+    [["L", 0], ["R", 1]].forEach(([side, eye]) => {
+      const { canvas, texture } = emoteAntennas.screens[side];
+      emoteFaceBuffers[eye] = faceRenderer.render(faceSimLatestFrames[eye], emoteFaceBuffers[eye] || undefined);
+      drawFaceCanvas(canvas, emoteFaceBuffers[eye], tint, 1);
+      texture.needsUpdate = true;
+    });
+    return;
+  }
+  const now = performance.now();
+  emoteFaceEngine.setSettings({ ...liveFaceState.draft, mode: liveFaceState.draft.mode === "off" ? "off" : "eyes" });
+  const emote = livePersonalityPreviewEmote;
+  const index = emote ? ["curious", "happy", "bow", "look", "shy"].indexOf(emote.id) : -1;
+  const frames = emoteFaceEngine.step({
+    nowMs: now, lying: false, sticksIdle: true, batteryPercent: 80,
+    emote: index, emoteElapsedMs: emote ? now - emote.startMs : 0,
+  });
+  [["L", 0], ["R", 1]].forEach(([side, eye]) => {
+    const { canvas, texture } = emoteAntennas.screens[side];
+    emoteFaceBuffers[eye] = faceRenderer.render(frames[eye], emoteFaceBuffers[eye] || undefined);
+    drawFaceCanvas(canvas, emoteFaceBuffers[eye], FACE_TINTS.cyan, 1);
+    texture.needsUpdate = true;
+  });
+}
+
+function setupLiveScreensUi() {
+  const style = document.querySelector("#live-screens-style");
+  if (!style) return;
+  FACE_STYLES.forEach((s) => style.add(new Option(s.label, s.id)));
+  const onEdit = () => {
+    liveFaceState.draft = readLiveFaceForm();
+    renderLiveFaceUi();
+  };
+  document.querySelectorAll("[data-screens-mode]").forEach((button) => button.addEventListener("click", () => {
+    document.querySelectorAll("[data-screens-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    onEdit();
+  }));
+  ["#live-screens-style", "#live-screens-glow", "#live-screens-brightness", "#live-screens-battery-eye", "#live-screens-low",
+    "#live-screens-reminder", "#live-screens-blink", "#live-screens-sleep", "#live-screens-follow", "#live-screens-emote-eyes"]
+    .forEach((id) => {
+      document.querySelector(id).addEventListener("input", onEdit);
+      document.querySelector(id).addEventListener("change", onEdit);
+    });
+  document.querySelector("#live-screens-read").addEventListener("click", () => sendLiveFaceCommand("request-settings"));
+  document.querySelector("#live-screens-save").addEventListener("click", () => sendLiveFaceCommand("apply-settings", { settings: liveFaceState.draft }));
+  document.querySelector("#live-screens-show-battery").addEventListener("click", () => sendLiveFaceCommand("show-battery"));
+  document.querySelector("#live-screens-defaults").addEventListener("click", () => {
+    liveFaceState.draft = { ...DEFAULT_FACE_SETTINGS };
+    liveFaceState.status = "Defaults loaded locally. Save to send them to the robot.";
+    renderLiveFaceUi();
+  });
+  document.querySelectorAll("[data-screens-pose]").forEach((button) => button.addEventListener("click", () => {
+    faceSim.lying = button.dataset.screensPose === "lie";
+    document.querySelectorAll("[data-screens-pose]").forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    // Like the robot: no emotes while lying down (and lying down ends one).
+    if (faceSim.lying) faceSim.emote = -1;
+    document.querySelectorAll("[data-screens-emote]").forEach((b) => {
+      b.disabled = faceSim.lying;
+      b.title = faceSim.lying ? "Domino is lying down: stand it up to play an emote" : "";
+    });
+  }));
+  const battery = document.querySelector("#live-screens-battery");
+  battery.addEventListener("input", () => {
+    faceSim.battery = Number(battery.value);
+    document.querySelector("#live-screens-battery-value").textContent = `${faceSim.battery}%`;
+  });
+  const steer = document.querySelector("#live-screens-steer");
+  steer.addEventListener("input", () => {
+    faceSim.steer = Number(steer.value);
+    document.querySelector("#live-screens-steer-value").textContent = faceSim.steer.toFixed(2);
+  });
+  steer.addEventListener("change", () => {  // springs back like a stick
+    faceSim.steer = 0;
+    steer.value = "0";
+    document.querySelector("#live-screens-steer-value").textContent = "0.00";
+  });
+  document.querySelectorAll("[data-screens-emote]").forEach((button) => button.addEventListener("click", () => {
+    if (faceSim.lying) return;
+    faceSim.emote = Number(button.dataset.screensEmote);
+    faceSim.emoteStartMs = performance.now();
+  }));
+  document.querySelectorAll("[data-screens-react]").forEach((button) => button.addEventListener("click", () => {
+    faceSim.reaction = button.dataset.screensReact;
+  }));
+  document.querySelector("#live-screens-sim-battery").addEventListener("click", () => {
+    faceSim.engine.showBatteryFor(performance.now() + faceSim.idleOffsetMs, 5000);
+  });
+  document.querySelector("#live-screens-sim-idle").addEventListener("click", () => {
+    faceSim.idleOffsetMs += 16000;  // jump past the 15 s idle wait
+  });
+  renderLiveFaceUi();
+  const loop = () => {
+    updateLiveScreensPreview();
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+setupLiveScreensUi();
+
+
+// SIMULATION: the body_v7 face on the simulated robot. The ears run on the
+// same springs as the firmware (ear-dynamics.js, perk up and follow the body
+// in tilt mode, fold back when sitting) and the eyes on the face engine, both
+// fed from the simulated firmware's state.
+let simFaceEnabled = true;
+try { simFaceEnabled = localStorage.getItem("domino.sim.v7-face") !== "off"; } catch { /* storage blocked */ }
+const simEars = [createEarSpring(), createEarSpring()];
+const simFaceEngine = createFaceEngine(faceEmoteTracks, 21);
+const simFaceBuffers = [null, null];
+
+function updateSimFace(delta) {
+  const button = document.querySelector("#sim-face-button");
+  if (button && button.getAttribute("aria-pressed") !== String(simFaceEnabled)) {
+    button.setAttribute("aria-pressed", String(simFaceEnabled));
+  }
+  if (!simFaceEnabled) {
+    hideEmoteAntennas();
+    return;
+  }
+  if (!emoteAntennas) emoteAntennas = buildV7Face();
+  emoteAntennas.group.visible = true;
+  if (baseLinkCollisionMesh) baseLinkCollisionMesh.visible = false;
+  const fs = firmwareState || {};
+  const lying = fs.mode === "STOW" || !fs.mode;
+  const tilt = fs.tilt_active === true || fs.mode === "TILT";
+  const [rollDeg, pitchDeg, yawDeg] = Array.isArray(fs.body_pose_rpy_deg) ? fs.body_pose_rpy_deg : [0, 0, 0];
+  const [tl, tr] = earTargets({ tilt, lying, rollDeg, pitchDeg, yawDeg });
+  stepEarSpring(simEars[0], tl, delta);
+  stepEarSpring(simEars[1], tr, delta);
+  emoteAntennas.left.rotation.y = (simEars[0].angleDeg - V7_ANTENNA_REST_DEG) * Math.PI / 180;
+  emoteAntennas.right.rotation.y = (simEars[1].angleDeg - V7_ANTENNA_REST_DEG) * Math.PI / 180;
+
+  simFaceEngine.setSettings({ ...liveFaceState.draft, mode: liveFaceState.draft.mode === "off" ? "off" : "eyes", reminderMinutes: 0 });
+  const idle = Math.abs(turnInput) < 0.05 && Math.abs(forwardInput) < 0.05 && Math.abs(rollInput) < 0.05;
+  const frames = simFaceEngine.step({
+    nowMs: performance.now(), lying, tilt, rollDeg, pitchDeg, yawDeg,
+    sticksIdle: idle, turn: -turnInput, strafe: -rollInput, forward: forwardInput,
+    batteryPercent: 82, emote: -1,
+  });
+  const tint = FACE_TINTS[document.querySelector("#live-screens-tint")?.value] || FACE_TINTS.cyan;
+  [["L", 0], ["R", 1]].forEach(([side, eye]) => {
+    const { canvas, texture } = emoteAntennas.screens[side];
+    simFaceBuffers[eye] = faceRenderer.render(frames[eye], simFaceBuffers[eye] || undefined);
+    drawFaceCanvas(canvas, simFaceBuffers[eye], tint, 1);
+    texture.needsUpdate = true;
+  });
+}
+
+document.querySelector("#sim-face-button")?.addEventListener("click", () => {
+  simFaceEnabled = !simFaceEnabled;
+  try { localStorage.setItem("domino.sim.v7-face", simFaceEnabled ? "on" : "off"); } catch { /* storage blocked */ }
+});
+
+// ?demo=playful-tilt: a choreographed tilt routine for the simulator (and the
+// showcase reel). Every move eases in and out; nothing is a held key.
+// Sits asleep, stands and wakes, curious head tilts both ways, a play bow, a
+// wiggle, a full lean circle, a look left and right, then settles and sits.
+const PLAYFUL_TILT_KEYS = [
+  // [t s, roll, pitch, yaw]   (stick units, -1..1)
+  [0.0, 0, 0, 0],
+  [1.3, 0.85, 0, 0.15],     // curious tilt
+  [2.4, 0.85, 0.15, 0.2],
+  [3.4, -0.85, 0, -0.15],   // and the other way
+  [4.5, -0.85, 0.15, -0.2],
+  [5.4, 0, 0, 0],
+  [6.4, 0, 0.95, 0],        // play bow
+  [7.6, 0, 0.95, 0],
+  [8.4, 0, 0, 0],
+];
+const PLAYFUL_TILT = { asleepS: 2.5, standS: 2.2, keysS: 8.4, wiggleS: 2.6, circleS: 3.2, lookS: 3.6, settleS: 1.6 };
+
+function playfulTiltRoutine(nowS) {
+  playfulTiltRoutine.startS ??= nowS;
+  const p = PLAYFUL_TILT;
+  const t = nowS - playfulTiltRoutine.startS;
+  const smooth = (u) => u * u * (3 - 2 * u);
+  const ease = (u) => smooth(Math.min(1, Math.max(0, u)));
+  const tiltStart = p.asleepS + p.standS;
+  const wiggleStart = tiltStart + p.keysS;
+  const circleStart = wiggleStart + p.wiggleS;
+  const lookStart = circleStart + p.circleS;
+  const settleStart = lookStart + p.lookS;
+  const sitAt = settleStart + p.settleS + 0.6;
+  const loopAt = sitAt + 4.0;
+  if (t >= loopAt) {
+    playfulTiltRoutine.startS = nowS;  // loop forever
+    return playfulTiltRoutine(nowS);
+  }
+  const out = { stand: t >= p.asleepS && t < sitAt, tilt: t >= tiltStart && t < settleStart + p.settleS, roll: 0, pitch: 0, yaw: 0 };
+  if (t >= tiltStart && t < wiggleStart) {
+    const k = t - tiltStart;
+    let i = 0;
+    while (i + 1 < PLAYFUL_TILT_KEYS.length && PLAYFUL_TILT_KEYS[i + 1][0] <= k) i += 1;
+    const a = PLAYFUL_TILT_KEYS[i];
+    const b = PLAYFUL_TILT_KEYS[Math.min(i + 1, PLAYFUL_TILT_KEYS.length - 1)];
+    const u = b[0] > a[0] ? smooth((k - a[0]) / (b[0] - a[0])) : 0;
+    [out.roll, out.pitch, out.yaw] = [1, 2, 3].map((j) => a[j] + (b[j] - a[j]) * u);
+  } else if (t >= wiggleStart && t < circleStart) {
+    // Happy wiggle: quick twist with a little roll, swelling in and out.
+    const k = t - wiggleStart;
+    const env = Math.sin(Math.PI * k / p.wiggleS);
+    out.yaw = 0.75 * env * Math.sin(2 * Math.PI * 1.8 * k);
+    out.roll = 0.35 * env * Math.sin(2 * Math.PI * 1.8 * k + 1.2);
+  } else if (t >= circleStart && t < lookStart) {
+    // One slow lean circle.
+    const k = (t - circleStart) / p.circleS;
+    const env = Math.sin(Math.PI * k) ** 0.6;
+    out.roll = 0.8 * env * Math.cos(2 * Math.PI * k);
+    out.pitch = 0.8 * env * Math.sin(2 * Math.PI * k);
+  } else if (t >= lookStart && t < settleStart) {
+    // Look left, hold, look right, hold, back.
+    const k = t - lookStart;
+    out.yaw = k < 0.8 ? 0.9 * ease(k / 0.8) : k < 1.5 ? 0.9 : k < 2.4 ? 0.9 - 1.8 * ease((k - 1.5) / 0.9)
+      : k < 3.0 ? -0.9 : -0.9 * (1 - ease((k - 3.0) / 0.6));
+  }
+  return out;
+}
+
+
+// ?demo=playful-tilt&capture=1 : showcase recording (dev only). Hides the UI,
+// flies a slow scripted camera around the robot, records one loop of the
+// routine from the canvas and posts the WebM to a local receiver
+// (http://127.0.0.1:8899). Nothing here runs without the URL flag.
+const showcaseCapture = playfulTiltDemo && new URLSearchParams(window.location.search).get("capture") === "1";
+let showcaseRecorder = null;
+let showcaseLoopStart = null;
+if (showcaseCapture) {
+  document.body.dataset.showcaseCapture = "1";
+  controls.enabled = false;
+  requestAnimationFrame(() => resize());
+}
+
+function applyShowcaseCamera(nowMs) {
+  const routineT = playfulTiltRoutine.startS !== undefined ? nowMs / 1000 - playfulTiltRoutine.startS : 0;
+  // Start recording at the top of a fresh loop, stop at the end of it.
+  if (!showcaseRecorder && playfulTiltRoutine.startS !== undefined && routineT < 0.1 &&
+      showcaseLoopStart !== playfulTiltRoutine.startS && linkageRuntimesReady()) {
+    showcaseLoopStart = playfulTiltRoutine.startS;
+    const chunks = [];
+    const stream = canvas.captureStream(60);
+    showcaseRecorder = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp9", videoBitsPerSecond: 24_000_000 });
+    showcaseRecorder.ondataavailable = (event) => { if (event.data.size) chunks.push(event.data); };
+    showcaseRecorder.onstop = () => {
+      const blob = new Blob(chunks, { type: "video/webm" });
+      fetch("http://127.0.0.1:8899/upload", { method: "POST", body: blob })
+        .then(() => { document.title = "SHOWCASE UPLOADED"; })
+        .catch(() => { document.title = "SHOWCASE UPLOAD FAILED"; });
+    };
+    showcaseRecorder.start(1000);
+    document.title = "SHOWCASE RECORDING";
+  } else if (showcaseRecorder?.state === "recording" && playfulTiltRoutine.startS !== showcaseLoopStart) {
+    showcaseRecorder.stop();  // the routine looped: one full take recorded
+  }
+  // Slow glide: front-left three-quarter to front-right, a little above the
+  // face, with a gentle push-in during the play bow.
+  const anchor = robotWorld.position;
+  const loop = 28.7;  // one routine loop (see PLAYFUL_TILT)
+  const u = Math.min(1, Math.max(0, routineT / loop));
+  const ease = u * u * (3 - 2 * u);
+  const azimuth = THREE.MathUtils.degToRad(-38 + 76 * ease);
+  const distance = 1.22 - 0.16 * Math.sin(Math.PI * Math.min(1, Math.max(0, (routineT - 10) / 6)));
+  const target = new THREE.Vector3(anchor.x + 0.0, 0.17, anchor.z);
+  camera.position.set(
+    target.x + distance * Math.cos(azimuth),
+    0.40,
+    target.z - distance * Math.sin(azimuth),
+  );
+  camera.lookAt(target);
+}

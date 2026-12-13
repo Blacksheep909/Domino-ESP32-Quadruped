@@ -1,8 +1,9 @@
 """Build Domino's simulation model with the real pinned leg linkage.
 
 Inputs
-  assets/cad_export/parts/   v9 CAD bodies exported from Fusion (body_v6 /
-                             leg_v9, assembly frame, mm) + manifest.json
+  assets/cad_export/parts/   v10 leg CAD bodies and the v6 base frame
+                             exported from Fusion (body_v8, assembly frame,
+                             mm) + manifest.json
   assets/domino/studio_linkage.json
                              pin centres measured by Studio's Virtual Lab
                              (same numbers as the firmware's kRightCad/kLeftCad)
@@ -57,9 +58,10 @@ ORIGIN = np.array(STUDIO["assemblyOrigin"]) + np.array([0.0, 0.0, 0.0105])  # bo
 FRONT_SHIFT_MM = 335.0
 LEGS = ("FL", "FR", "BL", "BR")
 SIDE = {"FL": 1, "FR": -1, "BL": 1, "BR": -1}
-SOURCE = {1: "legB", -1: "legA"}  # Fusion leg_v9_mirror:1 = back-left, leg_v9:1 = back-right
+SOURCE = {1: "legB", -1: "legA"}  # Fusion leg_v10_mirror:1 = back-left, leg_v10:1 = back-right
 
-# v9 assembly-pose pins (x, z mm). Same on both sides (mirror in y only).
+# Assembly-pose pins (x, z mm), identical in leg_v9 and leg_v10. Same on both sides
+# (mirror in y only).
 THIGH = 159.86
 V9 = {
     "U": (12.0, 10.5),
@@ -73,11 +75,12 @@ V9 = {
 
 PART_GROUPS = {
     "hip": ["servo:", "servo(Mirror)", "servo_hub_v2"],
-    "thigh": ["L2-servo_clamp", "L2:", "L2(Mirror)", "spring_clamp", "MR63ZZ", "L2_clamp_v2:1"],
+    "thigh": ["L2-servo_clamp", "L2:", "L2(Mirror)", "spring_clamp", "MR63ZZ", "L2_clamp_v2_v10:1"],
     "arm": ["servo3_arm"],
     "pushrod": ["push_rod"],
     "crank": ["pivot"],
-    "rod": ["rod:", "rod(Mirror)", "rod_clamp", "L2_clamp_v2:2"],
+    # the second L2 clamp is numbered differently in the two leg files
+    "rod": ["rod:", "rod(Mirror)", "rod_clamp", "L2_clamp_v2 (1)_v10", "L2_clamp_v2_v10 (1)"],
     "shank": ["L3", "foot", "Generative_Bracket"],
     "base": ["clamp_template", "servo_arm"],  # hip servo horn is bolted to the body clamp
 }
@@ -471,7 +474,7 @@ def build(extra_body_mass=ELECTRONICS_KG):
     with open(os.path.join(OUT, "loops.json"), "w", newline="\n") as f:
         json.dump({"loops": loops}, f, indent=2)
     total = total_base + sum(sum(v.values()) for v in summary.values()) + 4 * 0.002
-    info = {"source": "Fusion body_v6 / leg_v9 meshes posed on Studio's measured pins; masses from real materials (MATERIALS)",
+    info = {"source": "Fusion body_v8 (leg_v10) meshes posed on Studio's measured pins; masses from real materials (MATERIALS)",
             "base_mass_kg": round(total_base, 4), "electronics_kg": extra_body_mass, "leg_part_masses_kg": summary, "total_mass_kg": round(total, 4),
             "loops": len(loops)}
     with open(os.path.join(OUT, "model_info.json"), "w", newline="\n") as f:

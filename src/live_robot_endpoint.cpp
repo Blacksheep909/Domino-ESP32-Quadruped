@@ -53,6 +53,9 @@
 
 #include "calibration_storage.h"
 #include "crsf.h"
+#include "droid_voice.h"
+#include "personality.h"
+#include "face.h"
 #include "calibration_lease.h"
 #include "gait_profile.h"
 #include "i2c_bus.h"
@@ -755,6 +758,9 @@ void addCapabilities(JsonObject capabilities) {
   capabilities["persistentGaitProfiles"] = true;
   capabilities["manualControl"] = true;
   capabilities["receiverPassthrough"] = true;
+  capabilities["droidVoice"] = DOMINO_AUDIO_ENABLED ? true : false;
+  capabilities["personality"] = true;
+  capabilities["face"] = true;
 }
 
 bool boundedManualAxis(JsonVariantConst source, float *value) {
@@ -796,7 +802,7 @@ void sendHello(bool bestEffort = false) {
   document["type"] = "robot-hello";
   document["robotId"] = "domino-esp32-quadruped";
   document["robotName"] = "Domino";
-  document["firmwareVersion"] = "0.8.30";
+  document["firmwareVersion"] = "0.8.31";
   document["robotState"] = stateName();
   addCalibrationOrigin(document["calibration"].to<JsonObject>());
   if (state == LiveRobotState::Fault && faultReason[0]) document["faultReason"] = faultReason;
@@ -1504,6 +1510,231 @@ void handleGait(JsonObjectConst command, JsonObjectConst payload) {
   }
 }
 
+// Droid voice. {kind:"voice", action:"play", payload:{emote:"hello"}} queues an emote;
+// {action:"volume", payload:{percent:0..100}} sets the software volume. Allowed in any
+// robot state: sound moves nothing.
+void handleVoice(JsonObjectConst command, JsonObjectConst payload) {
+  const char *action = command["action"] | "";
+  const char *requestId = command["requestId"] | "";
+  if (!DOMINO_AUDIO_ENABLED) {
+    acknowledge("voice", action, requestId, false, "This firmware was built without the droid voice.");
+  } else if (!strcmp(action, "play")) {
+    const bool queued = droidVoicePlayByName(payload["emote"] | "");
+    acknowledge("voice", action, requestId, queued, queued ? nullptr : "Unknown emote, or four are already waiting.");
+  } else if (!strcmp(action, "volume")) {
+    const int percent = payload["percent"] | -1;
+    if (percent < 0 || percent > 100) {
+      acknowledge("voice", action, requestId, false, "Volume must be 0 to 100.");
+    } else {
+      droidVoiceSetVolume(static_cast<uint8_t>(percent));
+      acknowledge("voice", action, requestId, true);
+    }
+  } else {
+    acknowledge("voice", action, requestId, false, "Unknown voice action.");
+  }
+}
+
+// Emotes & sounds (Studio LIVE / EMOTES). Settings are behaviour only, so they
+// may be read and saved in any robot state. A preview moves the antennas and
+// nudges the ride height, so it needs the robot standing under radio control.
+void addPersonalitySettings(JsonObject out, const PersonalitySettings &s) {
+  out["enabled"] = s.enabled;
+  out["soundEnabled"] = s.soundEnabled;
+  out["volumePercent"] = s.volumePercent;
+  out["idleChatter"] = s.idleChatter == PersonalityChatter::Off ? "off"
+                       : s.idleChatter == PersonalityChatter::Normal ? "normal" : "rare";
+  out["emoteChannel"] = s.emoteChannel;
+  out["fixedEmote"] = s.fixedEmote < 0 ? "random" : personalityEmoteName(static_cast<uint8_t>(s.fixedEmote));
+}
+
+bool parsePersonalitySettings(JsonObjectConst in, PersonalitySettings *s) {
+  if (in.isNull() || !in["enabled"].is<bool>() || !in["soundEnabled"].is<bool>() ||
+      !in["volumePercent"].is<int>() || !in["emoteChannel"].is<int>()) return false;
+  PersonalitySettings out;
+  out.enabled = in["enabled"];
+  out.soundEnabled = in["soundEnabled"];
+  const int volume = in["volumePercent"];
+  const int channel = in["emoteChannel"];
+  if (volume < 0 || volume > 100 || channel < 0 || channel > 16) return false;
+  out.volumePercent = static_cast<uint8_t>(volume);
+  out.emoteChannel = static_cast<uint8_t>(channel);
+  const char *chatter = in["idleChatter"] | "rare";
+  if (!strcmp(chatter, "off")) out.idleChatter = PersonalityChatter::Off;
+  else if (!strcmp(chatter, "rare")) out.idleChatter = PersonalityChatter::Rare;
+  else if (!strcmp(chatter, "normal")) out.idleChatter = PersonalityChatter::Normal;
+  else return false;
+  const char *fixed = in["fixedEmote"] | "random";
+  if (!strcmp(fixed, "random")) out.fixedEmote = -1;
+  else {
+    const int index = personalityEmoteIndex(fixed);
+    if (index < 0) return false;
+    out.fixedEmote = static_cast<int8_t>(index);
+  }
+  *s = out;
+  return validatePersonalitySettings(out);
+}
+
+void acknowledgePersonality(const char *action, const char *requestId, bool accepted,
+                            const char *reason = nullptr, bool persisted = false) {
+  JsonDocument document;
+  document["protocol"] = kProtocol;
+  document["type"] = "robot-ack";
+  document["kind"] = "personality";
+  document["action"] = action;
+  document["requestId"] = requestId;
+  document["accepted"] = accepted;
+  document["robotState"] = stateName();
+  document["persisted"] = persisted;
+  document["storedOnRobot"] = personalityPersisted();
+  document["audio"] = DOMINO_AUDIO_ENABLED ? true : false;
+  document["antennas"] = DOMINO_ANTENNAS_ENABLED ? true : false;
+  JsonArray emotes = document["emotes"].to<JsonArray>();
+  for (uint8_t i = 0; i < kPersonalityEmoteCount; ++i) emotes.add(personalityEmoteName(i));
+  addPersonalitySettings(document["settings"].to<JsonObject>(), personalitySettings());
+  if (reason) document["reason"] = reason;
+  writeDocument(document);
+}
+
+void handlePersonality(JsonObjectConst command, JsonObjectConst payload) {
+  const char *action = command["action"] | "";
+  const char *requestId = command["requestId"] | "";
+  if (!strcmp(action, "request-settings")) {
+    acknowledgePersonality(action, requestId, true);
+  } else if (!strcmp(action, "apply-settings")) {
+    PersonalitySettings settings;
+    if (!parsePersonalitySettings(payload["settings"].as<JsonObjectConst>(), &settings)) {
+      acknowledgePersonality(action, requestId, false, "Emote settings are missing or out of range.");
+      return;
+    }
+    bool persisted = false;
+    if (!setPersonalitySettings(settings, true, &persisted)) {
+      acknowledgePersonality(action, requestId, false,
+                             "Applied, but saving to the robot's flash failed; it will revert after a restart.");
+    } else {
+      acknowledgePersonality(action, requestId, true, nullptr, persisted);
+    }
+  } else if (!strcmp(action, "preview-emote")) {
+    const char *name = payload["emote"] | "";
+    const int index = !strcmp(name, "random") ? -1 : personalityEmoteIndex(name);
+    if (index < 0 && strcmp(name, "random")) {
+      acknowledgePersonality(action, requestId, false, "Unknown emote.");
+    } else if (!personalitySettings().enabled) {
+      acknowledgePersonality(action, requestId, false, "Emotes & sounds are turned off.");
+    } else if (!personalityRobotUpright()) {
+      acknowledgePersonality(action, requestId, false, "Domino is lying down. Stand it up to play an emote.");
+    } else if (!personalityPlayEmote(index, millis())) {
+      acknowledgePersonality(action, requestId, false, "Another emote is still playing.");
+    } else {
+      acknowledgePersonality(action, requestId, true);
+    }
+  } else {
+    acknowledgePersonality(action, requestId, false, "Unsupported emote action.");
+  }
+}
+
+// OLED eyes (Studio LIVE / SCREENS). Settings are display only, so they may be
+// read and saved in any robot state.
+const char *faceModeLabel(FaceMode m) {
+  return m == FaceMode::Telemetry ? "telemetry" : m == FaceMode::Off ? "off" : "eyes";
+}
+
+void addFaceSettings(JsonObject out, const FaceSettings &s) {
+  out["mode"] = faceModeLabel(s.mode);
+  out["style"] = faceStyleName(s.style);
+  out["glow"] = s.glow;
+  out["brightness"] = s.brightness;
+  out["batteryEye"] = s.batteryEye ? "right" : "left";
+  out["lowBatteryPercent"] = s.lowBatteryPercent;
+  out["reminderMinutes"] = s.reminderMinutes;
+  out["blink"] = s.blink;
+  out["sleepWhenLying"] = s.sleepWhenLying;
+  out["followSticks"] = s.followSticks;
+  out["emoteEyes"] = s.emoteEyes;
+}
+
+bool parseFaceSettings(JsonObjectConst in, FaceSettings *s) {
+  if (in.isNull()) return false;
+  FaceSettings out;
+  const char *mode = in["mode"] | "";
+  if (!strcmp(mode, "eyes")) out.mode = FaceMode::Eyes;
+  else if (!strcmp(mode, "telemetry")) out.mode = FaceMode::Telemetry;
+  else if (!strcmp(mode, "off")) out.mode = FaceMode::Off;
+  else return false;
+  const int style = faceStyleIndex(in["style"] | "");
+  if (style < 0) return false;
+  out.style = static_cast<FaceStyle>(style);
+  const char *eye = in["batteryEye"] | "";
+  if (!strcmp(eye, "left")) out.batteryEye = 0;
+  else if (!strcmp(eye, "right")) out.batteryEye = 1;
+  else return false;
+  for (const char *key : {"glow", "blink", "sleepWhenLying", "followSticks", "emoteEyes"}) {
+    if (!in[key].is<bool>()) return false;
+  }
+  for (const char *key : {"brightness", "lowBatteryPercent", "reminderMinutes"}) {
+    if (!in[key].is<int>()) return false;
+  }
+  const int brightness = in["brightness"], low = in["lowBatteryPercent"], minutes = in["reminderMinutes"];
+  if (brightness < 0 || brightness > 100 || low < 0 || low > 50 || minutes < 0 || minutes > 60) return false;
+  out.glow = in["glow"];
+  out.blink = in["blink"];
+  out.sleepWhenLying = in["sleepWhenLying"];
+  out.followSticks = in["followSticks"];
+  out.emoteEyes = in["emoteEyes"];
+  out.brightness = static_cast<uint8_t>(brightness);
+  out.lowBatteryPercent = static_cast<uint8_t>(low);
+  out.reminderMinutes = static_cast<uint8_t>(minutes);
+  *s = out;
+  return validateFaceSettings(out);
+}
+
+void acknowledgeFace(const char *action, const char *requestId, bool accepted,
+                     const char *reason = nullptr, bool persisted = false) {
+  JsonDocument document;
+  document["protocol"] = kProtocol;
+  document["type"] = "robot-ack";
+  document["kind"] = "face";
+  document["action"] = action;
+  document["requestId"] = requestId;
+  document["accepted"] = accepted;
+  document["robotState"] = stateName();
+  document["persisted"] = persisted;
+  document["storedOnRobot"] = facePersisted();
+  document["screensBuilt"] = DOMINO_FACE_ENABLED ? true : false;
+  JsonArray online = document["screensOnline"].to<JsonArray>();
+  online.add(faceScreenOnline(0));
+  online.add(faceScreenOnline(1));
+  document["batteryPercent"] = faceBatteryPercent(millis());
+  addFaceSettings(document["settings"].to<JsonObject>(), faceSettings());
+  if (reason) document["reason"] = reason;
+  writeDocument(document);
+}
+
+void handleFace(JsonObjectConst command, JsonObjectConst payload) {
+  const char *action = command["action"] | "";
+  const char *requestId = command["requestId"] | "";
+  if (!strcmp(action, "request-settings")) {
+    acknowledgeFace(action, requestId, true);
+  } else if (!strcmp(action, "apply-settings")) {
+    FaceSettings settings;
+    if (!parseFaceSettings(payload["settings"].as<JsonObjectConst>(), &settings)) {
+      acknowledgeFace(action, requestId, false, "Screen settings are missing or out of range.");
+      return;
+    }
+    bool persisted = false;
+    if (!setFaceSettings(settings, true, &persisted)) {
+      acknowledgeFace(action, requestId, false,
+                      "Applied, but saving to the robot's flash failed; it will revert after a restart.");
+    } else {
+      acknowledgeFace(action, requestId, true, nullptr, persisted);
+    }
+  } else if (!strcmp(action, "show-battery")) {
+    faceShowBattery(millis(), 5000);
+    acknowledgeFace(action, requestId, true);
+  } else {
+    acknowledgeFace(action, requestId, false, "Unsupported screen action.");
+  }
+}
+
 void handleCommand(const String &line, LiveTransport source,
                    Adafruit_PWMServoDriver &driver, uint32_t now) {
   JsonDocument document;
@@ -1539,6 +1770,9 @@ void handleCommand(const String &line, LiveTransport source,
   else if (!strcmp(kind, "manual-control")) handleManualControl(command, now);
   else if (!strcmp(kind, "calibration")) handleCalibration(command, payload, driver, now);
   else if (!strcmp(kind, "gait")) handleGait(command, payload);
+  else if (!strcmp(kind, "voice")) handleVoice(command, payload);
+  else if (!strcmp(kind, "personality")) handlePersonality(command, payload);
+  else if (!strcmp(kind, "face")) handleFace(command, payload);
   else if (!strcmp(kind, "receiver-passthrough"))
     handleReceiverPassthrough(command, payload, source, driver);
   else if (command["requestId"].is<const char*>())

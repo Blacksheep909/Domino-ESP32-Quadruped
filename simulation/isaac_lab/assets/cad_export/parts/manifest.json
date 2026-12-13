@@ -1,7 +1,7 @@
 {
  "units": "mm",
  "frame": "Fusion assembly (Z up)",
- "document": "Robot Dog V2/01 Master Assembly/body_v6",
+ "document": "Robot Dog V2/01 Master Assembly/body_v8",
  "parts": [
   {
    "file": "body__body__end_plate1_3_0.stl",
@@ -412,75 +412,75 @@
    ]
   },
   {
-   "file": "legA__thigh__L2-servo_clamp_1_0.stl",
+   "file": "legA__thigh__L2-servo_clamp_v10_1_0.stl",
    "label": "legA",
    "group": "thigh",
-   "part": "L2-servo_clamp:1",
-   "mass": 0.0064433206165441645,
+   "part": "L2-servo_clamp_v10:1",
+   "mass": 0.006379583389555145,
    "com_mm": [
-    -10.570262057096489,
-    -35.35549736646115,
-    -23.39980986329654
+    -10.619159030832659,
+    -35.31400871737691,
+    -23.330998742974653
    ]
   },
   {
-   "file": "legA__hip__pivot_1_0.stl",
+   "file": "legA__hip__pivot_v10_1_0.stl",
    "label": "legA",
    "group": "hip",
-   "part": "pivot:1",
-   "mass": 0.003935041832958888,
+   "part": "pivot_v10:1",
+   "mass": 0.003487494618666564,
    "com_mm": [
-    -35.85881321018668,
-    -38.16315701419418,
-    -0.6545751685213475
+    -35.48808911092781,
+    -38.17070995585488,
+    -1.0258570310113235
    ]
   },
   {
-   "file": "legA__hip__servo_hub_v2_1_0.stl",
+   "file": "legA__hip__servo_hub_v2_v10_1_0.stl",
    "label": "legA",
    "group": "hip",
-   "part": "servo_hub_v2:1",
-   "mass": 0.040961783531581496,
+   "part": "servo_hub_v2_v10:1",
+   "mass": 0.037516838282938954,
    "com_mm": [
-    -3.3047130083392124,
-    0.29802395821134803,
-    3.2612613283200464
+    -0.8745584324732307,
+    -0.09313816618383168,
+    0.2938019935647824
    ]
   },
   {
-   "file": "legA__thigh__rod_clamp_1_0.stl",
+   "file": "legA__thigh__rod_clamp_v10_1_0.stl",
    "label": "legA",
    "group": "thigh",
-   "part": "rod_clamp:1",
-   "mass": 0.005969606739859755,
+   "part": "rod_clamp_v10:1",
+   "mass": 0.005859109842466924,
    "com_mm": [
-    -53.91639912698972,
-    -38.14936212520023,
-    -19.56729587696582
+    -53.870889721437095,
+    -38.15077703016549,
+    -19.576252838666942
    ]
   },
   {
-   "file": "legA__hip__push_rod_1_0.stl",
+   "file": "legA__hip__push_rod_v10_1_0.stl",
    "label": "legA",
    "group": "hip",
-   "part": "push_rod:1",
-   "mass": 0.004972484428310236,
+   "part": "push_rod_v10:1",
+   "mass": 0.004185533800701261,
    "com_mm": [
-    -38.07127117644651,
-    -38.30000862126523,
-    23.912202784391198
+    -37.725147005666756,
+    -38.300010242207826,
+    23.516709949701898
    ]
   },
   {
-   "file": "legA__hip__servo3_arm_1_0.stl",
+   "file": "legA__hip__servo3_arm_v10_1_0.stl",
    "label": "legA",
    "group": "hip",
-   "part": "servo3_arm:1",
-   "mass": 0.005863835784282888,
+   "part": "servo3_arm_v10:1",
+   "mass": 0.00576845210298502,
    "com_mm": [
-    0.643469785423223,
-    -35.70563496453911,
-    17.056696074456738
+    0.913892843533608,
+    -35.66605527165103,
+    16.900567249071543
    ]
   },
   {
@@ -604,27 +604,27 @@
    ]
   },
   {
-   "file": "legA__thigh__L2_clamp_v2_1_0.stl",
+   "file": "legA__thigh__L2_clamp_v2_v10_1_0.stl",
    "label": "legA",
    "group": "thigh",
-   "part": "L2_clamp_v2:1",
-   "mass": 0.005623596347473099,
+   "part": "L2_clamp_v2_v10:1",
+   "mass": 0.005612157054991085,
    "com_mm": [
-    -9.397106832306186,
-    -38.100044407492,
-    -163.1663705313341
+    -9.406402673412607,
+    -38.10026780438863,
+    -163.17561734395377
    ]
   },
   {
-   "file": "legA__thigh__L2_clamp_v2_2_0.stl",
+   "file": "legA__thigh__L2_clamp_v2_1_v10_1_0.stl",
    "label": "legA",
    "group": "thigh",
-   "part": "L2_clamp_v2:2",
-   "mass": 0.005623596347473099,
+   "part": "L2_clamp_v2 (1)_v10:1",
+   "mass": 0.005612350569442203,
    "com_mm": [
-    -53.64784986492953,
-    -38.099955592508074,
-    -163.1897683279057
+    -53.638575149478704,
+    -38.099919101014564,
+    -163.1984112786303
    ]
   },
   {
@@ -712,63 +712,63 @@
    ]
   },
   {
-   "file": "legB__thigh__L2-servo_clampMirror_1_0.stl",
+   "file": "legB__thigh__L2-servo_clampMirror_v10_1_0.stl",
    "label": "legB",
    "group": "thigh",
-   "part": "L2-servo_clamp(Mirror):1",
-   "mass": 0.006442265620024057,
+   "part": "L2-servo_clamp(Mirror)_v10:1",
+   "mass": 0.006378559368390784,
    "com_mm": [
-    -10.570364839213969,
-    160.10518010705476,
-    -23.39811738573009
+    -10.61925279543804,
+    160.06370253067405,
+    -23.328890213644197
    ]
   },
   {
-   "file": "legB__hip__servo_hub_v2Mirror_1_0.stl",
+   "file": "legB__hip__servo_hub_v2Mirror_v10_1_0.stl",
    "label": "legB",
    "group": "hip",
-   "part": "servo_hub_v2(Mirror):1",
-   "mass": 0.04096178365604286,
+   "part": "servo_hub_v2(Mirror)_v10:1",
+   "mass": 0.03751562472999486,
    "com_mm": [
-    -3.3047220054809583,
-    124.4518289196613,
-    3.261160542003421
+    -0.8734088404960083,
+    124.84285274160762,
+    0.29274170987743175
    ]
   },
   {
-   "file": "legB__thigh__rod_clampMirror_1_0.stl",
+   "file": "legB__thigh__rod_clampMirror_v10_1_0.stl",
    "label": "legB",
    "group": "thigh",
-   "part": "rod_clamp(Mirror):1",
-   "mass": 0.00596962003463709,
+   "part": "rod_clamp(Mirror)_v10:1",
+   "mass": 0.005858937855654094,
    "com_mm": [
-    -53.91640244839457,
-    162.8991926111068,
-    -19.56747612449949
+    -53.87081933653205,
+    162.90049041530665,
+    -19.576772511034065
    ]
   },
   {
-   "file": "legB__hip__push_rodMirror_1_0.stl",
+   "file": "legB__hip__push_rodMirror_v10_1_0.stl",
    "label": "legB",
    "group": "hip",
-   "part": "push_rod(Mirror):1",
-   "mass": 0.0049725085921281335,
+   "part": "push_rod(Mirror)_v10:1",
+   "mass": 0.004185557964517006,
    "com_mm": [
-    -38.07124899536212,
-    163.04989602784303,
-    23.91205334630911
+    -37.72512265241336,
+    163.0498969337465,
+    23.516565833553912
    ]
   },
   {
-   "file": "legB__hip__servo3_armMirror_1_0.stl",
+   "file": "legB__hip__servo3_armMirror_v10_1_0.stl",
    "label": "legB",
    "group": "hip",
-   "part": "servo3_arm(Mirror):1",
-   "mass": 0.005863836745599086,
+   "part": "servo3_arm(Mirror)_v10:1",
+   "mass": 0.005768452125656289,
    "com_mm": [
-    0.6434667771642127,
-    160.45551183216202,
-    17.05653635210512
+    0.9138928679684545,
+    160.41593147409787,
+    16.9004059502551
    ]
   },
   {
@@ -892,27 +892,39 @@
    ]
   },
   {
-   "file": "legB__thigh__L2_clamp_v2_1_0.stl",
+   "file": "legB__thigh__L2_clamp_v2_v10_1_0.stl",
    "label": "legB",
    "group": "thigh",
-   "part": "L2_clamp_v2:1",
-   "mass": 0.005623596347473099,
+   "part": "L2_clamp_v2_v10:1",
+   "mass": 0.005612197155026716,
    "com_mm": [
-    -9.397106832306186,
-    162.8495356168857,
-    -163.16653580205434
+    -9.40638790352191,
+    162.84964253528818,
+    -163.17567593806461
    ]
   },
   {
-   "file": "legB__thigh__L2_clamp_v2_2_0.stl",
+   "file": "legB__thigh__L2_clamp_v2_v10_1_1_0.stl",
    "label": "legB",
    "group": "thigh",
-   "part": "L2_clamp_v2:2",
-   "mass": 0.005623596347473099,
+   "part": "L2_clamp_v2_v10 (1):1",
+   "mass": 0.005612413489990047,
    "com_mm": [
-    -53.64784986492953,
-    162.8496243933826,
-    -163.18993359877197
+    -53.63857782040385,
+    162.84970169832053,
+    -163.1984306202603
+   ]
+  },
+  {
+   "file": "legB__hip__pivotMirror_v10_1_0.stl",
+   "label": "legB",
+   "group": "hip",
+   "part": "pivot(Mirror)_v10:1",
+   "mass": 0.003487788580304136,
+   "com_mm": [
+    -35.486229820824335,
+    162.92057248267068,
+    -1.0270445379179336
    ]
   },
   {
@@ -961,18 +973,6 @@
     -11.99999999964147,
     165.14983114500097,
     -10.500168756242358
-   ]
-  },
-  {
-   "file": "legB__hip__pivotMirror_1_0.stl",
-   "label": "legB",
-   "group": "hip",
-   "part": "pivot(Mirror):1",
-   "mass": 0.003935041832958912,
-   "com_mm": [
-    -35.858813210186746,
-    162.91300435391844,
-    -0.654740543421348
    ]
   }
  ]

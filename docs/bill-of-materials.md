@@ -1,6 +1,6 @@
 # Bill of materials
 
-What is on the robot today. The electronics are the same family as my earlier
+Parts for the intended Domino build, with notes where the prototype differs. The electronics are the same family as my earlier
 [SpotMicroESP32 Nitro build](https://github.com/Blacksheep909/SpotMicroESP32-Nitro-Fork), whose parts come from
 Michael Kubina's [SpotMicroESP32 bill of material](https://github.com/michaelkubina/SpotMicroESP32/#bill-of-material).
 Domino's own board, [PCB V1.1B](../hardware/pcb/domino-quadruped-pcb-v1.1b), is a cleaned-up
@@ -17,17 +17,14 @@ version of that layout with extra headers.
 | 1 | **SZBK07** DC-DC buck converter module (20 A class) | Steps the battery down to the servo rail. |
 | 1 | Logic-rail step-down module (`V-REGULATOR` footprint) | 5 V for the ESP32 and the modules, as in the SpotMicro design. |
 | 1 | **0-25 V voltage sensor module** | Battery voltage on ESP32 GPIO36 (`SENSOR_VP`). Nominal 5:1 divider, calibrated in `platformio.ini`. |
+| 1 | **MPU6050** (GY-521) IMU | Measures body motion and orientation. |
+| 1 | **Current sensor module** | Measures battery current. See the build note below before choosing a module. |
 | 1 | **KY-019 / HW-482** 5 V relay module | Cuts servo power completely. |
 | 1 | **SpeedyBee Nano 2.4 GHz ExpressLRS receiver** (ESP8285) | CRSF link, wired to the ESP32's UART2 RX. |
 | 1 | **Boxer** ExpressLRS transmitter | Radio control and the arm/disarm switch. |
 | 1 | XT60PW battery connector, buzzer and LED headers | Provided by PCB V1.1B. |
 
-Optional or not fitted on the current robot:
-
-| Part | Status |
-| --- | --- |
-| **MPU6050** (GY-521) IMU | Footprint on the PCB. **Not fitted**: firmware is built with `DOMINO_IMU_ENABLED=0`. |
-| **INA226** current monitor and external shunt | Supported by the firmware behind the `DOMINO_POWER_*` flags. **Not fitted**; no current or power is shown without it. |
+Build notes: The IMU and current sensor are required for the intended build even if omitted from an earlier prototype. The IMU needs the firmware IMU feature enabled. INA226 with an external shunt is supported by the firmware, but the current-sensor module and rating are not yet specified for the prototype power path.
 
 ## Actuators
 

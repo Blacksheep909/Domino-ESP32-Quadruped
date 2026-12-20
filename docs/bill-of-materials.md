@@ -34,7 +34,7 @@ Optional or not fitted on the current robot:
 | Qty | Part | Used for |
 | ---: | --- | --- |
 | 4 | 270° digital metal-gear servo, **40 kg-class** | Shoulders (hip joint of each leg) |
-| 8 | 270° digital metal-gear servo, **35 kg-class** | Upper and lower leg drives |
+| 8 | 270° digital metal-gear servo, **DS3230 (30 kg-class)** | Upper and lower leg drives |
 
 ## Power
 

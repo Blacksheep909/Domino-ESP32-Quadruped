@@ -1,6 +1,6 @@
 # Simulation Notes
 
-Domino includes exploratory CAD-to-simulation work for Isaac Sim. These files are useful for visual inspection and workflow experimentation, but they are not a finished physics model.
+These notes describe the early CAD-to-Isaac-Sim experiments. For current work, start with [Quadruped Studio](../simulation/standalone/) or the [native Isaac Lab model](../simulation/isaac_lab/). The early reference exports below are not the current physics model.
 
 ## Included Exports
 

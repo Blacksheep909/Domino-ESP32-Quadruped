@@ -1,6 +1,6 @@
 # Simulation Exports
 
-This folder contains USD-family exports from the Domino CAD-to-Isaac-Sim exploration.
+For current simulation entry points, see [Quadruped Studio](standalone/) and the [native Isaac Lab model](isaac_lab/). The USD exports documented below are historical CAD-to-Isaac-Sim reference files.
 
 > Work in progress: these files are reference exports, not a finished physics simulation. They are useful for visual import tests, scale checks, and future simulation model development.
 

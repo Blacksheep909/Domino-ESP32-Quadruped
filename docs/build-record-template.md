@@ -1,7 +1,6 @@
 # Domino as-built record
 
-The current state of the robot, with what is known filled in and the few gaps
-listed at the end. For the parts themselves see the [bill of materials](bill-of-materials.md).
+Template for recording the actual parts, firmware and checks on one robot. The default layout below is a reference, not proof of what is fitted. For the parts themselves see the [bill of materials](bill-of-materials.md).
 
 ## Identity
 
@@ -10,8 +9,8 @@ listed at the end. For the parts themselves see the [bill of materials](bill-of-
 | Robot | Domino, ESP32 composite quadruped |
 | Builder | Blacksheep909 |
 | Controller board | Domino PCB V1.1B ([Gerbers](../hardware/pcb/domino-quadruped-pcb-v1.1b)) |
-| Firmware | 0.8.19 (`src/`, PlatformIO `esp32dev`) |
-| Software | Quadruped Studio 0.4.0 |
+| Firmware | Record the flashed version and build flags |
+| Software | Record the installed Quadruped Studio version |
 | Repository | [Blacksheep909/Domino-ESP32-Quadruped](https://github.com/Blacksheep909/Domino-ESP32-Quadruped) |
 
 ## Servo routing
@@ -36,8 +35,8 @@ can re-route any joint to another output.
 | Battery voltage | 0-25 V sensor module to ESP32 GPIO36 (`SENSOR_VP`) |
 | Servo power | Battery, relay module, SZBK07 buck converter, PCA9685 servo rail |
 | Logic power | Battery, logic-rail step-down, ESP32 and modules |
-| IMU | Not fitted (`DOMINO_IMU_ENABLED=0`) |
-| Current monitor | Not fitted (`DOMINO_POWER_*` flags off) |
+| IMU (required) | Record fitted MPU6050 module, orientation, I²C address and firmware setting |
+| Current monitor (required) | Record module, rating, shunt if used, and matching firmware settings |
 
 ESP32, receiver, PCA9685 and the servo supply share one ground.
 

@@ -62,13 +62,13 @@ numbers and ratings in the build record.
 | Servo PWM | PCA9685 or Domino PCB V1.1B | I2C address, oscillator, connector polarity |
 | Radio | CRSF/ExpressLRS receiver | Model, supply, bound transmitter, signal voltage |
 | IMU | MPU6050 | Module identity, orientation, I2C address |
-| Actuators | Twelve 270° servos; prototype direction uses 40 kg-class shoulders and 35 kg-class other drives | Models, voltage, no-load/stall current, spline, travel |
+| Actuators | Twelve 270° servos: four DS3240 hips (40 kg-class) and eight DS3230 leg drives (30 kg-class) | Voltage, no-load/stall current, spline, travel |
 | Servo supply | External regulator/BEC | Input/output, continuous/peak rating, cooling, transients |
 | Battery | Simulation mass model references two CNHL 1500 mAh 4S packs | Actual count, chemistry, capacity, C rating, connector, condition |
 | Protection | Fuse/current limit and isolation | Rating, interrupt capability, location, tested disconnect |
 | Harness | Power, servo, receiver, I2C wiring | Gauge, connector, polarity, strain relief, ground plan |
 | Mechanics | Printed parts, carbon members, pivots, rods, inserts/bearings, feet, fasteners | Material, settings, dimensions, quantities |
-| Optional power sensing | INA226 and external shunt | Shunt resistance, current range, dissipation, calibration |
+| Required current sensing | Current sensor module; INA226 with an external shunt is supported, but the module is not yet selected | Shunt resistance, current range, dissipation, calibration |
 
 ## 5. Mechanical preparation
 
@@ -97,7 +97,7 @@ flowchart LR
   PCA -->|PWM| Servos
   Receiver[CRSF receiver TX] -->|Serial| ESP32
   IMU[MPU6050] -->|I2C| ESP32
-  Monitor[Optional INA226 + shunt] -. measured bus .-> ESP32
+  Monitor[Current sensor, module TBD] -. measured bus .-> ESP32
   Ground[Validated common ground] --- ESP32
   Ground --- PCA
   Ground --- Receiver
@@ -108,8 +108,8 @@ flowchart LR
 
 - CRSF uses `Serial2`, 420000 baud, ESP32 RX GPIO 16 and TX GPIO 17. Receiver
   TX feeds ESP32 RX; this does not define the receiver connector pin order.
-- PCA9685 and MPU6050 use the selected ESP32 board's default `Wire` I2C pins;
-  firmware calls `Wire.begin()` without explicit SDA/SCL values.
+- The PCA9685 uses the servo I²C bus; the MPU6050 is initialized on the separate IMU bus (`Wire1`).
+  The servo bus uses `Wire.begin()` without explicit SDA/SCL values.
 - PWM is 50 Hz with a 27 MHz PCA9685 oscillator reference.
 - Conversion covers 500–2500 µs over the nominal 270° electrical range, then
   applies stricter per-joint limits.

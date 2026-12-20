@@ -1,5 +1,7 @@
 # DominoQuadruped project layout
 
+> Historical workspace migration record. The Windows paths and junctions below are not required for a new checkout. Start with the [public project README](README.md).
+
 This folder is the consolidated Domino robot-dog project. Its source layout is
 kept compatible with the existing firmware, URDF, USD, Domino Virtual Lab,
 and Isaac Sim scripts.

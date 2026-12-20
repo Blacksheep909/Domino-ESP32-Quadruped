@@ -287,8 +287,7 @@ not snapped to the floor every frame.
 
 ## Launch
 
-This repository contains the application source and a Windows desktop build; it
-is not a hosted website. The desktop program runs the UI, local service,
+This repository contains the application source and desktop builds for Windows x64 and Apple-silicon macOS, not a hosted website. Get the installers from the [latest release](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). The desktop program runs the UI, local service,
 firmware SIL, CAD assets, and physical companion adapter on the same computer.
 After installation, normal use is offline and does not require Node.js, pnpm,
 or a browser.
@@ -319,9 +318,7 @@ The installed NSIS build uses the stable app ID
 every six hours. Updates download in the background and install over the
 existing installation after a restart, so repeated releases do not create a
 new app directory or a second shortcut set. Use the NSIS `.exe` for automatic
-updates; the `.zip` is a manual portable build. The current local build is
-`0.2.26`; install its NSIS setup over an existing copy to update that
-installation in place. Later NSIS releases continue using the same installation
+updates; the `.zip` is a manual portable build. Install the current release's NSIS setup over an existing copy to update that installation in place. Later NSIS releases continue using the same installation
 and can use the generated block map for differential downloads. A successful firmware build or
 upload also triggers an immediate app-update check, so firmware iterations do
 not wait for the six-hour timer.
@@ -337,15 +334,13 @@ git push origin HEAD v<new-version>
 ```
 
 The GitHub Actions release workflow rebuilds the firmware SIL, packages the
-matching firmware source/CAD bundle, and publishes the Windows installer and
-update metadata. `pnpm run desktop:make` remains available for local installer
+matching firmware source/CAD bundle, and publishes Windows and Apple-silicon macOS downloads and update metadata. `pnpm run desktop:make` remains available for local installer
 testing; `pnpm run desktop:start` is the fastest path for uninstalled source
 iteration.
 
 ### Run from source
 
-The source launcher targets Windows because the firmware SIL build uses the
-PlatformIO MinGW toolchain and PowerShell process management.
+The steps below are for Windows and use the PlatformIO MinGW toolchain and PowerShell. For macOS/Linux SIL see the [SIL build notes](../sil/README.md); the macOS desktop build uses `pnpm run desktop:make:mac` in a configured build environment.
 
 Install dependencies after cloning:
 

@@ -30,7 +30,7 @@ Build notes: The IMU and current sensor are required for the intended build even
 
 | Qty | Part | Used for |
 | ---: | --- | --- |
-| 4 | 270° digital metal-gear servo, **40 kg-class** | Shoulders (hip joint of each leg) |
+| 4 | 270° digital metal-gear servo, **DS3240 (40 kg-class)** | Shoulders (hip joint of each leg) |
 | 8 | 270° digital metal-gear servo, **DS3230 (30 kg-class)** | Upper and lower leg drives |
 
 ## Power
@@ -46,6 +46,19 @@ Build notes: The IMU and current sensor are required for the intended build even
 - A closed 4-bar linkage on each leg, with a spring across the linkage.
 - Rounded dark feet.
 
+### Prototype dimensions and fasteners
+
+The v10 build notes specify 8 mm OD × 6 mm ID carbon tube. Cut four 500 mm body rails, four 150 mm upper-leg tubes, four 150 mm linkage rods and four 200 mm lower-leg tubes.
+
+| Location | Fasteners or hardware |
+| --- | --- |
+| Leg drives and clamps | M3 × 8 low-head, M3 × 14, M3 × 18, M3 × 20, M3 × 30 and M3 × 40; use the assembly locations, not length alone |
+| Face plate | Six M3 × 20 countersunk screws |
+| OLED bezel and depth-sensor mount | Six M2.5 × 6 and two M2 × 5 screws, respectively |
+| Pivots | Four MR63ZZ bearings (3 × 6 × 2.5 mm) |
+
+The prototype wiring notes specify 14 AWG for the short converter input leads. This is not a wire-sizing recommendation for the entire harness.
+
 The full CAD (STEP, URDF and USD) is in the repository; see the [CAD design notes](cad-design.md).
 
 ## Servo channels
@@ -57,7 +70,10 @@ The full CAD (STEP, URDF and USD) is in the repository; see the [CAD design note
 | Back-left (BL) | 14 | 7 | 8 |
 | Back-right (BR) | 9 | 10 | 11 |
 
-## Not recorded yet
+## Still to verify before a hardware build
 
-Exact servo model numbers, rod diameters and lengths, fastener sizes, fuse rating,
-wire gauge, and total mass. Add them to the [as-built record](build-record-template.md) as they are measured.
+- Final current-sensor module and rating, main switch and supply protection, fuse rating, and verified wire sizing for the complete harness.
+- Actual screen and depth-sensor board fit, and measured assembled mass. Simulation mass is not a scale measurement.
+- Record the fitted variants and actual measurements in the [as-built record](build-record-template.md).
+
+**Do not connect a battery to the prototype PCB until the servo-power path and protection are verified.**

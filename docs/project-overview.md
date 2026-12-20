@@ -32,11 +32,11 @@ normal local folders without serializing any live safety or connection state.
 
 ## Downloads
 
-The preferred way to use Domino is the Windows desktop application. It bundles
+The preferred way to use Domino is the desktop application for Windows x64 or Apple-silicon macOS. It bundles
 the Virtual Lab UI, local service, CAD, firmware SIL, and companion adapter so
 Simulation and LIVE work offline without a separately opened terminal.
 
-- **[Download the latest Domino Quadruped Studio Windows release](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest)** — preferred installer and portable desktop builds.
+- **[Download the latest Domino Quadruped Studio release](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest)** — preferred installer and portable desktop builds.
 
 The LIVE Sensors view includes a top-down route planner, local autosave, named
 editable waypoints, precise local cursor coordinates, offline route preview,
@@ -64,7 +64,7 @@ joint travel, review calibration, record telemetry and plan routes.
 
 **[Read the Studio guide](quadruped-studio.md)** ·
 **[Open the Studio source](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/tree/codex/desktop-app/simulation/standalone)** ·
-**[Download Studio 0.3.1 for Windows](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/tag/v0.3.1)**
+**[Archived Windows release: Studio 0.3.1](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/tag/v0.3.1)**
 
 ![Domino standing on four feet in Quadruped Studio's Simulation workspace](images/studio-simulation-standing.jpg)
 
@@ -229,7 +229,7 @@ git tag v<new-version>
 git push origin HEAD v<new-version>
 ```
 
-The tag starts the Windows release workflow, which rebuilds the firmware SIL,
+The tag starts the desktop release workflow, which rebuilds the firmware SIL,
 bundles the updated firmware workspace, and publishes the installer artifacts
 used by the updater. Use `pnpm run desktop:start` for immediate local iteration;
 that development build intentionally does not check for published updates.

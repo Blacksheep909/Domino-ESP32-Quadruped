@@ -8,6 +8,7 @@
 - PCA9685 16-channel PWM servo driver or Domino PCB V1.1B.
 - CRSF / ExpressLRS receiver.
 - MPU6050 IMU.
+- Current sensor for the intended build; module and current rating still to verify.
 - PCB 0-25 V divider module on GPIO36 for measured battery voltage.
 - High-current servo regulator or BEC.
 - Battery suitable for the selected servos and regulator.
@@ -38,7 +39,7 @@
 - USB cable for the ESP32.
 - Stand or jig that lets all four legs move without supporting the robot's weight.
 
-## Decisions Still Required For A Rebuild
+## What To Verify For A Rebuild
 
 - Exact ESP32 board pinout.
 - Receiver wiring and CRSF serial pin assignment.

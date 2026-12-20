@@ -1,5 +1,7 @@
 # Domino URDF Import Smoke Test
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first Isaac Sim / Isaac Lab smoke test for the generated Domino URDF export.
 
 ## Result
@@ -13,7 +15,7 @@ The import is useful because it proves that the current URDF package and meshes 
 ## Important Warnings
 
 - Joint names with spaces were sanitized by the importer, for example `Revolute 1` became `Revolute_1`.
-- The source URDF still contains duplicate link names and loop-style child reuse, as documented in [`domino-urdf-topology.md`](domino-urdf-topology.md).
+- The source URDF still contains duplicate link names and loop-style child reuse, as documented in [`domino-urdf-topology.md`](../../../simulation/isaac/reports/domino-urdf-topology.md).
 - The four-bar / closed-chain leg linkage still needs a deliberate simulation model rather than a blind CAD-mate import.
 - The generated smoke-test USD should be treated as a local build artifact until asset references, scale, physics settings, and joint naming have been reviewed.
 

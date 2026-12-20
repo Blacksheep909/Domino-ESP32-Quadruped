@@ -46,7 +46,7 @@ powershell -ExecutionPolicy Bypass -File simulation/isaac/run-domino-urdf-import
 
 Then point `DOMINO_ONE_LEG_USD` at the generated USD before using `domino_one_leg_cfg.py` inside an Isaac Lab script.
 
-Import status: this prototype has passed a first Isaac Lab URDF-to-USD smoke test. See [`../../reports/domino-one-leg-import-smoke-test.md`](../../reports/domino-one-leg-import-smoke-test.md).
+Import status: this prototype has passed a first Isaac Lab URDF-to-USD smoke test. See [`../../reports/domino-one-leg-import-smoke-test.md`](../../../../docs/archive/isaac-reports/domino-one-leg-import-smoke-test.md).
 
 ## Runtime Sweep
 
@@ -64,7 +64,7 @@ This spawns the imported one-leg USD as an Isaac Lab `Articulation`, verifies th
 
 The script force-exits after writing the report by default because `SimulationApp.close()` can hang on some Windows Isaac Sim installs. Use `--graceful-close` only when debugging shutdown behavior.
 
-Runtime status: the simplified fixed-base leg has passed a headless Isaac Lab articulation sweep. See [`../../reports/domino-one-leg-runtime-sweep.md`](../../reports/domino-one-leg-runtime-sweep.md).
+Runtime status: the simplified fixed-base leg has passed a headless Isaac Lab articulation sweep. See [`../../reports/domino-one-leg-runtime-sweep.md`](../../../../docs/archive/isaac-reports/domino-one-leg-runtime-sweep.md).
 
 ## Next Checks
 

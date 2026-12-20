@@ -52,7 +52,7 @@ powershell -ExecutionPolicy Bypass -File simulation/isaac/run-domino-urdf-import
 
 This sweep is a fixed-base articulation check. Passing means the imported USD exposes the full twelve-action Domino order, grouped as four shoulders, four lower-linkage drives, and four upper-pitch drives, and can accept conservative joint-position targets without non-finite state or joint-limit violations. It is not the final policy-training environment yet.
 
-Runtime status: this prototype has passed a fixed-base Isaac Lab articulation sweep. See [`../../reports/domino-quadruped-runtime-sweep.md`](../../reports/domino-quadruped-runtime-sweep.md).
+Runtime status: this prototype has passed a fixed-base Isaac Lab articulation sweep. See [`../../reports/domino-quadruped-runtime-sweep.md`](../../../../docs/archive/isaac-reports/domino-quadruped-runtime-sweep.md).
 
 ## Floating Contact Smoke
 
@@ -66,7 +66,7 @@ Import without `-FixBase`, then run:
   --report-path <output-folder>/domino_quadruped_contact_report.json
 ```
 
-This uses a simple static ground-box collider because the local Isaac ground-plane helper currently fails to resolve its internal collision prim. Runtime status: passed. See [`../../reports/domino-quadruped-contact-stand-env.md`](../../reports/domino-quadruped-contact-stand-env.md).
+This uses a simple static ground-box collider because the local Isaac ground-plane helper currently fails to resolve its internal collision prim. Runtime status: passed. See [`../../reports/domino-quadruped-contact-stand-env.md`](../../../../docs/archive/isaac-reports/domino-quadruped-contact-stand-env.md).
 
 ## Stand Environment Smoke
 
@@ -160,4 +160,4 @@ After generating a `domino-four-12-fixed-body` JSON report from the pin-linkage 
   --report-path <output-folder>/domino_policy_cad_contract_report.json
 ```
 
-Runtime status: passed. The checker validates the twelve action names/order, CAD-derived roles, policy limits, clean URDF limits, default joint positions, per-leg actuator layout, and full-rank CAD linkage calibration. See [`../../reports/domino-policy-cad-linkage-contract.md`](../../reports/domino-policy-cad-linkage-contract.md).
+Runtime status: passed. The checker validates the twelve action names/order, CAD-derived roles, policy limits, clean URDF limits, default joint positions, per-leg actuator layout, and full-rank CAD linkage calibration. See [`../../reports/domino-policy-cad-linkage-contract.md`](../../../../docs/archive/isaac-reports/domino-policy-cad-linkage-contract.md).

@@ -1,5 +1,7 @@
 # Domino Floating CAD Policy-Style Reset Smoke
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first policy-style action and reset smoke for the floating CAD-derived twelve-actuator linkage scene.
 
 Status: **passed for 12-channel policy-style target updates plus runtime rigid-body resets**.

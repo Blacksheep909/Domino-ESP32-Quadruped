@@ -1,5 +1,7 @@
 # Domino Floating CAD Linkage Contact Smoke
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first gravity/contact smoke for the CAD-derived twelve-actuator pin-linkage scene.
 
 Status: **passed for a floating shared-body CAD-linkage smoke with gravity and simple foot contact proxies**.

@@ -29,7 +29,7 @@ Isaac bring-up notes and topology tooling:
 - [`simulation/isaac/prototypes/one_leg`](../../../simulation/isaac/prototypes/one_leg)
 - [`simulation/isaac/prototypes/pin_linkage`](../../../simulation/isaac/prototypes/pin_linkage)
 - [`simulation/isaac/reports/domino-urdf-topology.md`](../../../simulation/isaac/reports/domino-urdf-topology.md)
-- [`simulation/isaac/reports/domino-urdf-import-smoke-test.md`](../../../simulation/isaac/reports/domino-urdf-import-smoke-test.md)
+- [`simulation/isaac/reports/domino-urdf-import-smoke-test.md`](../isaac-reports/domino-urdf-import-smoke-test.md)
 
 ## Main Limitation
 

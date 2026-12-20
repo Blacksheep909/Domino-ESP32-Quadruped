@@ -1,5 +1,7 @@
 # Domino Floating Contact, Stand Env, PPO, And Playback Smoke
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first floating-base gravity/contact smoke test, the first Isaac Lab `DirectRLEnv` stand-task smoke tests, the first RSL-RL PPO checkpoint smokes, the first checkpoint playback smokes, and the first contact-aware foot observation gate for the clean Domino quadruped prototype.
 
 ## Floating Contact Smoke

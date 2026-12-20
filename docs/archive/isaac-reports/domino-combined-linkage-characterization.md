@@ -1,5 +1,7 @@
 # Domino Combined Linkage Characterization
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first motion-characterization pass for the simplified CAD-derived DOM_P__4__1 leg mechanism.
 
 ## Result

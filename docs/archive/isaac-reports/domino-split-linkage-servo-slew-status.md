@@ -1,6 +1,8 @@
 # Historical Split-Linkage and Servo-Slew Status
 
-> Historical note: this report records an earlier proxy-model milestone. The current passive finite-link, actual-CAD contact, authored-neutral-pose baseline is documented in [`../README.md`](../README.md).
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
+> Historical note: this report records an earlier proxy-model milestone. The current passive finite-link, actual-CAD contact, authored-neutral-pose baseline is documented in [`../README.md`](../../../simulation/isaac/README.md).
 
 This report captures the current Isaac Lab bring-up state after the closed-linkage and servo-command fixes. Paths below are repository-relative.
 

@@ -119,20 +119,8 @@ This is still a work-in-progress locomotion experiment. The tracked setup demons
 | `reports/domino-urdf-topology.md` | Current topology report generated from the URDF export. |
 | `reports/domino-linkage-pivots.md` | CAD-derived pivot report for the first lower-linkage loops. |
 | `reports/domino-linkage-pivots.json` | Machine-readable pivot extraction output. |
-| `reports/domino-urdf-import-smoke-test.md` | Result of the first Isaac Lab raw import smoke test. |
-| `reports/domino-one-leg-import-smoke-test.md` | Result of the first clean one-leg import smoke test. |
-| `reports/domino-one-leg-runtime-sweep.md` | Result of the first clean one-leg Isaac Lab articulation sweep. |
-| `reports/domino-pin-linkage-runtime.md` | Results of the generic and CAD-derived actuated passive pin-linkage runtime tests. |
-| `reports/domino-combined-linkage-characterization.md` | Motion characterization for the combined two-drive CAD-derived one-leg linkage. |
-| `reports/domino-four-leg-linkage-runtime.md` | First all-leg CAD-derived pitch-linkage Isaac/PhysX smoke test. |
-| `reports/domino-12-actuator-runtime.md` | First fixed-base all-leg scene exposing the full twelve-actuator Domino command layout. |
-| `reports/domino-quadruped-runtime-sweep.md` | First clean all-leg 12-DoF Isaac Lab articulation runtime sweep. |
-| `reports/domino-quadruped-contact-stand-env.md` | First floating-base contact smoke, first Domino stand `DirectRLEnv` smoke, first tiny RSL-RL PPO checkpoint smoke, and first playback smoke. |
-| `reports/domino-policy-cad-linkage-contract.md` | Automated check that the clean policy action contract matches the CAD-derived shared fixed-body linkage report. |
-| `reports/domino-floating-cad-linkage-contact.md` | First gravity/contact smoke for the floating CAD-derived twelve-actuator linkage scene. |
-| `reports/domino-floating-cad-policy-reset.md` | First policy-style action and runtime reset smoke for the floating CAD-derived linkage scene. |
+| [Earlier Isaac experiment reports](../../docs/archive/isaac-reports/README.md) | Historical import, articulation, contact and controller milestones. |
 | `reports/domino-cad-linkage-direct-rl-env.md` | Isaac Lab `DirectRLEnv`, command-aware RSL-RL runs, signed-axis scripted gait search, 12-actuator BC/PPO warm starts, and current locomotion gap for the floating CAD-derived twelve-actuator linkage scene. |
-| `reports/domino-split-linkage-servo-slew-status.md` | Historical split-closure and servo-slew milestone retained for engineering traceability. |
 
 ## Current Finding
 

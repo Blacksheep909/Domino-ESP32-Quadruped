@@ -1,5 +1,7 @@
 # Domino Clean Quadruped Runtime Sweep
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first Isaac Lab runtime articulation test for the clean all-leg Domino quadruped prototype.
 
 ## Result

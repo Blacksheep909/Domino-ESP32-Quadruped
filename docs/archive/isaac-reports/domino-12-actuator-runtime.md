@@ -1,5 +1,7 @@
 # Domino Twelve-Actuator Runtime Test
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first fixed-base Isaac/PhysX test where the Domino CAD-derived linkage scene exposes the same twelve actuator channels as the physical robot:
 
 - Four shoulder hip ab/ad drives.

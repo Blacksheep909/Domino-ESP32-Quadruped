@@ -1,5 +1,7 @@
 # Domino One-Leg Import Smoke Test
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first Isaac Lab import test for the simplified one-leg prototype under `simulation/isaac/prototypes/one_leg`.
 
 ## Result

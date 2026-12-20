@@ -1,5 +1,7 @@
 # Domino Policy To CAD Linkage Contract
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first automated contract check between the clean Isaac Lab policy articulation and the CAD-derived shared fixed-body linkage prototype.
 
 Status: **passed for policy action contract versus CAD fixed-body linkage report**.

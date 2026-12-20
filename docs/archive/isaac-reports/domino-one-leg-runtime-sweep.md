@@ -1,5 +1,7 @@
 # Domino One-Leg Runtime Sweep
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first Isaac Lab runtime articulation test for the simplified Domino one-leg prototype.
 
 ## Result

@@ -1,5 +1,7 @@
 # Domino Four-Leg CAD Linkage Runtime Test
 
+> Historical experiment. See the [archive index](README.md) and [current Isaac Lab setup](../../../simulation/isaac_lab/README.md).
+
 This report records the first Isaac/PhysX smoke test where all four Domino CAD-derived pitch linkages run in one scene.
 
 ## Result

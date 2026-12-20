@@ -132,7 +132,9 @@ npm run desktop:start
 
 ## License
 
-See [LICENSE](LICENSE) for the split. Previously published material keeps its original terms. Future original code uses PolyForm Noncommercial 1.0.0; new original CAD/design files and manuals use CC BY-NC 4.0. Third-party material keeps its original licenses.
+New original code: [PolyForm Noncommercial 1.0.0](LICENSE). New original CAD and manuals: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). [Earlier material](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/672660543a5529a59bbcc739b03f5002c253722b/LICENSE) keeps its MIT terms where applicable. Third-party terms are unchanged.
+
+Required Notice: Copyright (c) 2026 Charlie Frater (https://github.com/Blacksheep909/Domino-ESP32-Quadruped)
 
 ## Related work
 

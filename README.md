@@ -132,7 +132,7 @@ npm run desktop:start
 
 ## License
 
-Released under the [MIT License](LICENSE). Third-party libraries keep their own licenses.
+See [LICENSE](LICENSE) for the split. Previously published material keeps its original terms. Future original code uses PolyForm Noncommercial 1.0.0; new original CAD/design files and manuals use CC BY-NC 4.0. Third-party material keeps its original licenses.
 
 ## Related work
 

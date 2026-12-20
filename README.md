@@ -33,7 +33,7 @@ Domino is a quadruped with three actuated joints per leg. Its frame is a service
 | --- | --- |
 | **Structure** | Carbon-fibre members with 3D-printed joints and a printed electronics cage |
 | **Legs** | Four legs, three joints each, driven through a closed 4-bar linkage; custom inverse kinematics from the CAD geometry |
-| **Actuators** | 12 high-torque 270° servos (40 kg-class shoulders, 35 kg-class leg drives) on a PCA9685 driver |
+| **Actuators** | 12 high-torque 270° servos (40 kg-class shoulders, 30 kg-class leg drives) on a PCA9685 driver |
 | **Brain** | ESP32 running PlatformIO / Arduino firmware |
 | **Radio** | ExpressLRS receiver, with a hand-written CRSF parser on the ESP32 |
 | **Power** | 4S LiPo, with an onboard buck converter, voltage and current sensing, and a servo-power relay |
@@ -57,11 +57,11 @@ Domino is a quadruped with three actuated joints per leg. Its frame is a service
 
 <a href="cad/fea_generative_bracket"><img src="docs/images/fea-knee-bracket.png" alt="Von Mises stress plot of the generative knee bracket under the worst-case load" width="520"></a>
 
-The knee bracket is a generative design printed in PETG. I checked it with a linear finite-element model using the pin loads Quadruped Studio computes for standing, crouch, extension and fore-aft pushes. The body turned out to be lightly loaded. The real limit is bearing stress at the 3 mm bolt holes, where a hand check gives a margin of roughly 2–7, depending on how well the two pad halves share the load. Impacts and fatigue are not modelled. See the [full analysis](cad/fea_generative_bracket), or download the [latest robot as STEP](cad/step/latest/Domino_v6_full_robot.step).
+The knee bracket is a generative design printed in PETG. I checked it with a linear finite-element model using the pin loads Quadruped Studio computes for standing, crouch, extension and fore-aft pushes. The body turned out to be lightly loaded. The real limit is bearing stress at the 3 mm bolt holes, where a hand check gives a margin of roughly 2–7, depending on how well the two pad halves share the load. Impacts and fatigue are not modelled. See the [full analysis](cad/fea_generative_bracket), or see the [current CAD downloads](cad/README.md#download-the-latest-robot-v8) for the body_v8 assembly and leg_v10 STEP files.
 
 ## Quadruped Studio: the software side
 
-Commissioning twelve high-torque servos safely needs good tools, so I built **Quadruped Studio**, a Windows desktop app. It runs the real firmware kinematics against the CAD model in simulation, then connects to the physical robot for calibration, gait tuning, diagnostics and recording.
+Commissioning twelve high-torque servos safely needs good tools, so I built **Quadruped Studio**, a desktop app for Windows x64 and Apple-silicon macOS. It runs the real firmware kinematics against the CAD model in simulation, then connects to the physical robot for calibration, gait tuning, diagnostics and recording.
 
 <p align="center">
   <img src="docs/images/studio-simulation-standing.jpg" alt="Domino standing on four feet in Quadruped Studio's Simulation workspace" width="820">

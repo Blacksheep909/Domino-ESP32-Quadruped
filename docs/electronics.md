@@ -53,7 +53,7 @@ Bring-up checks:
 - One servo channel should be tested before all twelve servos are connected.
 - Mechanical horn alignment should be corrected physically before relying on software trims.
 
-### Measured voltage and optional current telemetry
+### Measured voltage and current-sensor support
 
 Domino PCB V1.1B includes the same common 0-25 V divider module used by the
 SpotMicro-derived board. Gerber connectivity routes the module signal to ESP32
@@ -76,9 +76,10 @@ trusted multimeter under battery power, then adjust
 with a 4S pack, confirm its output never exceeds the ESP32 ADC input limit at
 full charge before relying on the reading.
 
-Current and watts remain unavailable unless a current monitor is installed and
-configured; firmware never estimates them from servo commands. The optional
-INA226 interface supports a future high-side monitor and external shunt. It
+A current sensor is required for the intended build. Current and watts remain
+unavailable unless the appropriate monitor is installed and enabled in firmware;
+firmware does not infer them from servo commands. The INA226 interface supports a
+high-side monitor and external shunt, not a selected module for this power path. It
 supports the 4S bus-voltage range, while the shunt, PCB copper, connectors, and
 monitor module must all be selected for the robot's real peak and stall current.
 Register scaling and the SIL reference case follow the

@@ -5,10 +5,12 @@ a successful firmware build as proof of safe robot operation. Stop at the first
 failed gate. Keep the chassis supported, use current-limited power, and retain a
 physical means of isolating servo power.
 
+> These notes describe an earlier bring-up. They do not approve battery operation on the prototype V1.1B power path. Do not connect a battery until the power path and protection are verified.
+
 ## Before powering servos
 
 - Confirm ESP32, receiver, PCA9685, and servo supply share the intended ground
-  reference. The current physical build has no IMU and does not poll one.
+  reference. The earlier test unit did not have an IMU fitted; the intended build requires one. Verify the installed module and firmware setting before relying on balance telemetry.
 - Verify servo-rail polarity, fuse/current limiting, regulator rating, and the
   voltage required by the installed servos.
 - Disconnect or disable the high-current servo rail for the first USB session.

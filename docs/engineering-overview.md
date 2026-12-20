@@ -73,7 +73,7 @@ they should follow their pin joints rather than being treated as independent
 motors.
 
 The current hardware target uses high-torque 40 kg-class servos at the four
-shoulders and 35 kg-class DSservo units for the remaining leg drives. Those are
+shoulders (DS3240) and 30 kg-class DS3230 units for the remaining leg drives. Those are
 mechanical design inputs, not a substitute for measured stall-current,
 temperature, or loaded gait testing.
 

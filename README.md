@@ -1,4 +1,4 @@
-<h1 align="center">Domino</h1>
+<h1 align="center">Domino Quadruped</h1>
 
 <p align="center">
   <strong>A robot dog I designed and built from scratch.</strong><br>

@@ -5,8 +5,7 @@ Domino is a prototype ESP32 quadruped robot built around a carbon-and-printed co
 For the portfolio-level explanation of the architecture, control flow, linkage
 problem, and the most interesting implementation details, start with the
 [Domino Engineering Overview](engineering-overview.md).
-Current implementation status and remaining physical-validation gates are in
-the [Virtual Lab roadmap status](virtual-lab-roadmap-status.md). Use the
+For physical validation, follow the
 [LIVE hardware bring-up procedure](live-hardware-bring-up.md) before
 enabling physical calibration, motion, wireless control, or power telemetry.
 

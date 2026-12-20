@@ -124,7 +124,6 @@ npm run desktop:start
 | [Quadruped Studio](docs/quadruped-studio.md) | Desktop app guide |
 | [Isaac Lab policy](simulation/isaac_lab/README.md) | Train the learned walking policy in Isaac Sim, the ESP32 budget, and SB-down simulation mode |
 | [Virtual Lab](docs/virtual-lab.md) | Simulation, the seven LIVE views, connection safety and manual control |
-| [Route planner](docs/route-planner.md) | Waypoints, maps, running a route, and the camera panel |
 | [LIVE bring-up](docs/live-hardware-bring-up.md) | Safe procedure before physical calibration or motion |
 | [Control notes](docs/control-notes.md) | Coordinate frames, IK constants, servo mapping and mode flow |
 | [CRSF / ExpressLRS](docs/crsf.md) | Receiver parser and migration notes |

@@ -8,20 +8,20 @@ Domino is built around a carbon-and-printed composite structure, modular 3-DoF l
 
 The STEP files live under [`cad/step`](../cad/step).
 
-**Latest robot (v8):** download [`cad/step/latest/Domino_v8_full_robot.step`](../cad/step/latest/Domino_v8_full_robot.step) for the complete current robot. Per-leg and body-frame files are listed in [`cad/README.md`](../cad/README.md). The stress analysis of the generative knee bracket is in [`cad/fea_generative_bracket`](../cad/fea_generative_bracket). The table below lists the older exports used by the URDF and simulation work.
+**Current CAD:** The [CAD download index](../cad/README.md) lists the full assembly and separate leg and frame STEP files. The stress analysis of the generative knee bracket is in [`cad/fea_generative_bracket`](../cad/fea_generative_bracket). The table below lists the older exports used by the URDF and simulation work.
 
 | File | Role |
 | --- | --- |
 | [`cad/step/assembly/Domino_URDF_Parts.step`](../cad/step/assembly/Domino_URDF_Parts.step) | Full assembly export for viewing the complete robot. |
 | [`cad/step/combined/Domino_URDF_Parts_Combined.step`](../cad/step/combined/Domino_URDF_Parts_Combined.step) | Combined geometry export from the CAD-to-URDF trail. |
-| [`cad/step/combined/Domino_URDF_Parts_Combined_Final.step`](../cad/step/combined/Domino_URDF_Parts_Combined_Final.step) | Main combined reference export for the current documentation state. |
+| [`cad/step/combined/Domino_URDF_Parts_Combined_Final.step`](../cad/step/combined/Domino_URDF_Parts_Combined_Final.step) | Earlier combined reference used by the simulation work. |
 | [`cad/step/parts/Body.step`](../cad/step/parts/Body.step) | Central body and electronics cage. |
 | [`cad/step/parts/FL.step`](../cad/step/parts/FL.step) | Front-left leg module. |
 | [`cad/step/parts/FR.step`](../cad/step/parts/FR.step) | Front-right leg module. |
 | [`cad/step/parts/BL.step`](../cad/step/parts/BL.step) | Back-left leg module. |
 | [`cad/step/parts/BR.step`](../cad/step/parts/BR.step) | Back-right leg module. |
 
-Start with the combined final file to inspect the whole robot. Use the individual body and leg files when checking mirrored geometry, servo orientation, linkage clearance, and packaging changes.
+Start with the full assembly in the CAD download index to inspect the build. Use the individual body and leg files when checking mirrored geometry, servo orientation, linkage clearance, and packaging changes.
 
 ## Design Intent
 
@@ -66,7 +66,7 @@ After a mechanical change, repeat the bring-up and calibration process. Do not a
 
 ## Simulation And URDF Notes
 
-The current STEP exports came from the same CAD export trail used for the URDF and Isaac Sim experiments. USD/USDZ exports are included under [`simulation/usd`](../simulation/usd).
+The URDF and Isaac Sim experiments use specific STEP snapshots. Use the simulator’s own source notes when reproducing those experiments. USD/USDZ exports are included under [`simulation/usd`](../simulation/usd).
 
 The visual CAD import is useful, but it is not automatically a physically correct simulation. URDF-style robots are usually tree-structured, while Domino's lower leg linkage behaves more like a closed chain.
 

@@ -2,7 +2,7 @@
 
 <p align="center">
   <strong>A robot dog I designed and built from scratch.</strong><br>
-  Carbon-fibre legs, 3D-printed frame, 12 servos, custom PCB, and the firmware and desktop software to bring it to life.
+  Carbon fibre, 3D printed parts and twelve servos, with a custom board and desktop app.
 </p>
 
 <p align="center">
@@ -27,13 +27,13 @@
 
 ## The robot
 
-Domino is a quadruped with three actuated joints per leg. Its frame is a serviceable carbon-rod-and-printed-part cage rather than a sealed shell, so every part can be reached, swapped and re-measured. It is an active prototype: it stands, adjusts height and tilt, and runs an early diagonal trot, and gait and balance tuning are ongoing.
+Domino is a robot dog with three powered joints in each leg. I built the frame from carbon fibre tubes and printed clamps. There’s no shell, so I can reach the wiring, replace a part or check a measurement without stripping the whole robot. It can stand, change its height, tilt and trot. I’m still tuning how it walks and balances.
 
 | | |
 | --- | --- |
-| **Structure** | Carbon-fibre members with 3D-printed joints and a printed electronics cage |
-| **Legs** | Four legs, three joints each, driven through a closed 4-bar linkage; custom inverse kinematics from the CAD geometry |
-| **Actuators** | 12 high-torque 270° servos (40 kg-class shoulders, 30 kg-class leg drives) on a PCA9685 driver |
+| **Structure** | Carbon fibre tubes, printed joints and an open frame for the electronics |
+| **Legs** | Three joints per leg, with a four-bar linkage and inverse kinematics based on the CAD |
+| **Actuators** | Twelve 270° servos (40 kg-class shoulders, 30 kg-class leg drives) on a PCA9685 driver |
 | **Brain** | ESP32 running PlatformIO / Arduino firmware |
 | **Radio** | ExpressLRS receiver, with a hand-written CRSF parser on the ESP32 |
 | **Power** | 4S LiPo, with an onboard buck converter, voltage and current sensing, and a servo-power relay |
@@ -48,8 +48,8 @@ Domino is a quadruped with three actuated joints per leg. Its frame is a service
   </tr>
 </table>
 
-- **Mechanics.** A scratch-built layout with carbon members, printed structural parts and a service-friendly electronics cage. See the [CAD design notes](docs/cad-design.md).
-- **Electronics.** A purpose-made PCB, power distribution, voltage and current sensing, and servo power isolation. See [electronics](docs/electronics.md) and the [Gerber package](hardware/pcb/domino-quadruped-pcb-v1.1b).
+- **Mechanics.** Carbon tubes carry the loads and printed joints hold everything together. See the [CAD design notes](docs/cad-design.md).
+- **Electronics.** One board connects the controller, radio and servo driver. It also handles power distribution and sensing. See [electronics](docs/electronics.md) and the [Gerber package](hardware/pcb/domino-quadruped-pcb-v1.1b).
 - **Firmware.** Per-leg kinematics for a custom linkage, a CRSF/ExpressLRS parser with link-loss handling, stand, stow, tilt and gait modes, per-servo safety limits, a watchdog and a power-fault guard. See the [engineering overview](docs/engineering-overview.md) and [control notes](docs/control-notes.md).
 - **Calibration.** Every servo needs a centre, a direction and travel limits. The profile is stored in the robot's flash as a versioned, checksummed record with a backup, Studio reads it back after every save, and the robot reports where its profile came from so a robot running defaults is flagged immediately. See the [calibration guide](docs/calibration-guide.md).
 
@@ -57,11 +57,11 @@ Domino is a quadruped with three actuated joints per leg. Its frame is a service
 
 <a href="cad/fea_generative_bracket"><img src="docs/images/fea-knee-bracket.png" alt="Von Mises stress plot of the generative knee bracket under the worst-case load" width="520"></a>
 
-The knee bracket is a generative design printed in PETG. I checked it with a linear finite-element model using the pin loads Quadruped Studio computes for standing, crouch, extension and fore-aft pushes. The body turned out to be lightly loaded. The real limit is bearing stress at the 3 mm bolt holes, where a hand check gives a margin of roughly 2–7, depending on how well the two pad halves share the load. Impacts and fatigue are not modelled. See the [full analysis](cad/fea_generative_bracket), or see the [current CAD downloads](cad/README.md#download-the-latest-robot-v8) for the body_v8 assembly and leg_v10 STEP files.
+The knee bracket is a generative design printed in PETG. I checked it with a linear finite-element model using the pin loads Quadruped Studio computes for standing, crouch, extension and fore-aft pushes. The body turned out to be lightly loaded. The real limit is bearing stress at the 3 mm bolt holes, where a hand check gives a margin of roughly 2–7, depending on how well the two pad halves share the load. Impacts and fatigue are not modelled. See the [full analysis](cad/fea_generative_bracket) or [download the CAD](cad/README.md) for the full assembly and individual legs.
 
 ## Quadruped Studio: the software side
 
-Commissioning twelve high-torque servos safely needs good tools, so I built **Quadruped Studio**, a desktop app for Windows x64 and Apple-silicon macOS. It runs the real firmware kinematics against the CAD model in simulation, then connects to the physical robot for calibration, gait tuning, diagnostics and recording.
+I built **Quadruped Studio** so I could see what the robot was doing and tune it without guessing. On Windows x64 and Macs with Apple silicon, Studio lets me run the firmware’s movement calculations against the CAD model before connecting to the robot for calibration, gait tuning, diagnostics and recording.
 
 <p align="center">
   <img src="docs/images/studio-simulation-standing.jpg" alt="Domino standing on four feet in Quadruped Studio's Simulation workspace" width="820">
@@ -78,16 +78,16 @@ Commissioning twelve high-torque servos safely needs good tools, so I built **Qu
 
 - **Simulation:** firmware modes on the actual CAD and linkage geometry, driven by keyboard, gamepad or CRSF transmitter.
 - **LIVE:** telemetry graphs, gait profiles, diagnostics and saved sessions with the physical robot.
-- **Safety first:** one-servo limited jog behind a bench-mode handshake, hard limits, a calibration import that stays a visible draft until the robot's readback confirms it, and a warning if the robot is running default calibration.
+- **Safety first:** one-servo limited jog behind a bench-mode handshake, hard limits, and a warning if the robot is running default calibration. An imported profile stays a draft until Studio reads it back from the robot.
 - **Firmware in the loop:** build and flash from inside the app, plus a software-in-the-loop executable that runs the production firmware before any hardware does.
 
 ## What this project demonstrates
 
-Mechanical design for a closed-linkage leg, PCB design, embedded C++ firmware on the ESP32, an RF control protocol parser (CRSF), power and servo safety, calibration and persistence design, kinematics, and a full desktop engineering tool in JavaScript with 330+ automated tests plus firmware host tests.
+Mechanical design for a closed-linkage leg, PCB design, embedded C++ firmware on the ESP32, an RF control protocol parser (CRSF), power and servo safety, calibration and persistence design, kinematics, and a full desktop engineering tool in JavaScript with automated tests for the app and firmware.
 
 ## Get started
 
-1. Download **Domino Quadruped Studio** for Windows (`.exe`) or Apple-silicon Macs (`.dmg`) from the [releases page](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). Simulation works offline with no robot attached. Mac first-launch steps are in the [Studio guide](docs/quadruped-studio.md#macos-apple-silicon).
+1. Download **Domino Quadruped Studio** for Windows (`.exe`) or Macs with Apple silicon (`.dmg`) from the [releases page](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). Simulation works offline with no robot attached. Mac first-launch steps are in the [Studio guide](docs/quadruped-studio.md#macos-apple-silicon).
 2. To drive hardware, follow the [LIVE hardware bring-up procedure](docs/live-hardware-bring-up.md) and the [calibration guide](docs/calibration-guide.md) before enabling any motion.
 3. To build one, start with the [build guide](docs/build-guide.md) and the [bill of materials](docs/bill-of-materials.md). It is a prototype and not yet a finished kit; the [project overview](docs/project-overview.md#build-and-bring-up-status) lists what is and is not validated.
 
@@ -117,6 +117,7 @@ npm run desktop:start
 | [Engineering overview](docs/engineering-overview.md) | Architecture, data flow, code tour and current boundaries |
 | [Project overview](docs/project-overview.md) | Full tour: tracks, mechanics, electronics, firmware, repository layout and credits |
 | [Bill of materials](docs/bill-of-materials.md) | The parts on the robot: electronics, servos, power, mechanics and the servo channel map |
+| [Fastener guide](docs/fasteners.md) | Screw sizes, quantities and exploded views of where they go |
 | [Build guide](docs/build-guide.md) | Build sequence, wiring architecture and commissioning gates |
 | [As-built record](docs/build-record-template.md) | Identity, servo routing and wiring for this robot, and what is still to record |
 | [Calibration guide](docs/calibration-guide.md) | Servo centring, the LIVE wizard and how the profile is stored |

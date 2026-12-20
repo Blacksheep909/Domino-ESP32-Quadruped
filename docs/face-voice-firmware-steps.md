@@ -1,6 +1,6 @@
 # Face & voice firmware steps
 
-Status of the original v7 face modules in the current body_v8 assembly (2.42" OLED eyes, VL53L5CX
+Development status of the face electronics (2.42" OLED eyes, VL53L5CX
 depth sensor, MG90S antennas, MAX98357A amplifier and speaker). Update the
 status column whenever a step moves; a step is not "done" until it has run on
 the real robot.

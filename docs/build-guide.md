@@ -43,8 +43,7 @@ a validated clone without those measurements.
 | Repository-confirmed artifact | Location | Use |
 | --- | --- | --- |
 | ESP32 firmware | [`platformio.ini`](../platformio.ini), [`src`](../src) | Controller behavior and safety limits |
-| Full CAD reference (v8) | [`cad/step/latest/Domino_v8_full_robot.step`](../cad/step/latest/Domino_v8_full_robot.step) | Assembly inspection and measurement |
-| Leg/body STEP exports | [`cad/step/latest`](../cad/step/latest) | Mirroring, clearance, module inspection |
+| Robot CAD | [CAD download index](../cad/README.md) | Full assembly and separate leg files |
 | Render/simulation meshes | [`simulation/urdf/generated`](../simulation/urdf/generated) | Virtual Lab and kinematics, not slicer-ready manufacturing proof |
 | PCB prototype package | [`hardware/pcb/domino-quadruped-pcb-v1.1b`](../hardware/pcb/domino-quadruped-pcb-v1.1b) | Gerber inspection and prototype manufacture |
 | Virtual Lab | [`simulation/standalone`](../simulation/standalone) | Simulation, LIVE telemetry, calibration, logging |
@@ -63,7 +62,7 @@ numbers and ratings in the build record.
 | IMU | MPU6050 | Module identity, orientation, I2C address |
 | Actuators | Twelve 270° servos: four DS3240 hips (40 kg-class) and eight DS3230 leg drives (30 kg-class) | Voltage, no-load/stall current, spline, travel |
 | Servo supply | External regulator/BEC | Input/output, continuous/peak rating, cooling, transients |
-| Battery | Simulation mass model references two CNHL 1500 mAh 4S packs | Actual count, chemistry, capacity, C rating, connector, condition |
+| Battery | See the [BOM](bill-of-materials.md#power) for the intended assembly; simulation mass uses its own configuration | Actual count, chemistry, capacity, C rating, connector, condition |
 | Protection | Fuse/current limit and isolation | Rating, interrupt capability, location, tested disconnect |
 | Harness | Power, servo, receiver, I2C wiring | Gauge, connector, polarity, strain relief, ground plan |
 | Mechanics | Printed parts, carbon members, pivots, rods, inserts/bearings, feet, fasteners | Material, settings, dimensions, quantities |
@@ -81,7 +80,7 @@ numbers and ratings in the build record.
 5. Record horn spline/length and achievable neutral position.
 6. Only then produce the remaining mirrored parts and body structure.
 
-See [CAD design notes](cad-design.md). CAD control coordinates are not a
+Use the [fastener guide](fasteners.md) for the hardware quantities and exploded views. See [CAD design notes](cad-design.md) for the design. CAD control coordinates are not a
 substitute for measuring manufactured parts.
 
 ## 6. Electrical architecture
@@ -131,7 +130,7 @@ assuming `leg × 3` ordering.
 | Back left | 14 | 7 | 8 |
 | Back right | 9 | 10 | 11 |
 
-Channels 5, 6, 12, and 13 are unused by the fallback. LIVE Calibration can
+Channels 5 and 6 are spare in the default leg map; 12 and 13 are used by the optional antenna servos when enabled. LIVE Calibration can
 persistently remap joints to unique outputs 0–15; use the as-built harness map
 when wiring differs.
 

@@ -8,9 +8,9 @@ Domino is built around a carbon-and-printed composite structure, modular 3-DoF l
 
 The STEP files live under [`cad/step`](../cad/step).
 
-Download [`cad/step/latest/Domino_v8_full_robot.step`](../cad/step/latest/Domino_v8_full_robot.step) for the complete current robot (v8). The per-leg and body-frame files are listed in [`cad/README.md`](../cad/README.md). The stress analysis of the generative knee bracket is in [`cad/fea_generative_bracket`](../cad/fea_generative_bracket).
+**Current CAD:** The [CAD download index](../cad/README.md) lists the full assembly and separate leg and frame STEP files. The stress analysis of the generative knee bracket is in [`cad/fea_generative_bracket`](../cad/fea_generative_bracket).
 
-Use the individual body and leg files when checking mirrored geometry, servo orientation, linkage clearance and packaging changes.
+Start with the full assembly in the CAD download index to inspect the build. Use the individual body and leg files when checking mirrored geometry, servo orientation, linkage clearance, and packaging changes.
 
 ## Design Intent
 

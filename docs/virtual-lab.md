@@ -34,7 +34,7 @@ first-use walkthrough, start with the [Quadruped Studio guide](quadruped-studio.
 | **Calibration** | Guided five-step servo calibration; see the [calibration guide](calibration-guide.md) |
 | **Gaits** | Gait profile editor with a 3D preview, robot comparison and an apply/rollback path |
 | **Diagnostics** | Eight-stage command-chain trace, packet and loop stats, CRSF/ELRS link health, and a downloadable bundle |
-| **Sensors** | GPS, LiDAR, camera and the [route planner](route-planner.md) |
+| **Sensors** | GPS, LiDAR, camera and the [route planner](quadruped-studio.md#maps-and-navigation) |
 
 The top bar always shows battery voltage, arm state, the PC and drive links, and the E-stop.
 Measured values stay **unavailable** until the robot sends them; they never borrow simulated data.

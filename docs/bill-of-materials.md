@@ -15,7 +15,7 @@ Thumbnails are the same size for easy scanning, not to scale. Click a thumbnail 
 | Qty | Part | What it does on Domino | Reference |
 | ---: | --- | --- | :---: |
 | 1 | **ESP32-DevKitC** | Main controller. PlatformIO board `esp32dev`, Arduino framework. | <a href="https://docs.espressif.com/projects/esp-idf/en/v4.2.1/esp32/hw-reference/esp32/get-started-devkitc.html"><img src="https://docs.espressif.com/projects/esp-idf/en/v4.2.1/esp32/_images/esp32-devkitc-functional-overview.jpg" width="72" height="72" alt="Espressif ESP32 DevKitC"></a> |
-| 1 | **PCA9685** 16-channel 12-bit PWM driver module | Drives the 12 servos over I2C. Channels 0-4, 7-11, 14 and 15 are used; 5, 6, 12 and 13 are free. Pulses run 500-2500 µs across 270°. | <a href="https://thepihut.com/products/adafruit-16-channel-12-bit-pwm-servo-driver-i2c-interface-pca9685"><img src="https://thepihut.com/cdn/shop/products/adafruit-16-channel-12-bit-pwm-servo-driver-i2c-interface-pca9685-adafruit-ada815-28610245951683.jpg?v=1646744041&amp;width=400" width="72" height="72" alt="PCA9685 servo driver board example"></a> |
+| 1 | **PCA9685** 16-channel 12-bit PWM driver module | Drives the 12 servos over I2C. Channels 0-4, 7-11, 14 and 15 are used; 5 and 6 are spare. The optional antennas use 12 and 13 by default. Pulses run 500-2500 µs across 270°. | <a href="https://thepihut.com/products/adafruit-16-channel-12-bit-pwm-servo-driver-i2c-interface-pca9685"><img src="https://thepihut.com/cdn/shop/products/adafruit-16-channel-12-bit-pwm-servo-driver-i2c-interface-pca9685-adafruit-ada815-28610245951683.jpg?v=1646744041&amp;width=400" width="72" height="72" alt="PCA9685 servo driver board example"></a> |
 | 1 | **SZBK07** DC-DC buck converter module (20 A class) | Steps the battery down to the servo rail. | <a href="https://hifisac.com/web/image/product.template/3431/image_1920"><img src="https://hifisac.com/web/image/product.template/3431/image_1920" width="72" height="72" alt="SZBK07 buck converter"></a> |
 | 1 | Logic-rail step-down module (`V-REGULATOR` footprint) | 5 V for the ESP32 and the modules, as in the SpotMicro design. | <a href="https://www.pololu.com/product/2831"><img src="https://a.pololu-files.com/picture/0J6002.1200x627.jpg?f14365599f7afb5d22a84d245c638ad3" width="72" height="72" alt="Example regulated step-down module; not a fit recommendation"></a> |
 | 1 | **0-25 V voltage sensor module** | Battery voltage on ESP32 GPIO36 (`SENSOR_VP`). Nominal 5:1 divider, calibrated in `platformio.ini`. | <a href="https://www.mathaelectronics.com/product/voltage-sensor/"><img src="https://www.mathaelectronics.com/wp-content/uploads/2020/12/VOLTAGE-SENSOR.jpg" width="72" height="72" alt="0-25 V divider board example"></a> |
@@ -23,7 +23,7 @@ Thumbnails are the same size for easy scanning, not to scale. Click a thumbnail 
 | 1 | **Current sensor module** | Measures battery current. See the build note below before choosing a module. | <img src="images/bom/not-selected.svg" width="72" height="72" alt="Model not selected"> |
 | 1 | **KY-019 / HW-482** 5 V relay module | Cuts servo power completely. | <a href="https://joy-it.net/en/products/SEN-KY019"><img src="https://joy-it.net/assets/images/r/KY-019-fnpzv1srxv948k9.png" width="72" height="72" alt="Representative KY-019 relay module"></a> |
 | 1 | **SpeedyBee Nano 2.4 GHz ExpressLRS receiver** (ESP8285) | CRSF link, wired to the ESP32's UART2 RX. | <a href="https://ekran.in.ua/p2400745421-priemnik-upravleniya-elrs.html"><img src="https://images.prom.ua/6348496962_w640_h640_6348496962.jpg" width="72" height="72" alt="SpeedyBee Nano 2.4 GHz ELRS receiver"></a> |
-| 1 | **Boxer** ExpressLRS transmitter | Radio control and the arm/disarm switch. | <a href="https://radiomasterrc.com/products/boxer-radio-controller-m2"><img src="https://radiomasterrc.com/cdn/shop/files/BOXER-001.jpg" width="72" height="72" alt="RadioMaster Boxer, ELRS radio example"></a> |
+| 1 | **2.4 GHz ExpressLRS transmitter** | Any unit compatible with the receiver; for USB control in Studio, use one that supports USB joystick/HID mode. Boxer shown as an example. | <a href="https://radiomasterrc.com/products/boxer-radio-controller-m2"><img src="https://radiomasterrc.com/cdn/shop/files/BOXER-001.jpg" width="72" height="72" alt="RadioMaster Boxer, ELRS radio example"></a> |
 | 1 | XT60PW battery connector, buzzer and LED headers | Provided by PCB V1.1B. | <a href="https://jlcpcb.com/partdetail/XT60PW-M/C98732"><img src="https://rs.jlcpcb.com/smt-static/inner/image/component/8821985508256256000-C98732/C98732-%E6%AD%A3%E9%9D%A2.jpg" width="72" height="72" alt="Example XT60PW right-angle connector; other headers not pictured"></a> |
 
 Build notes: The IMU and current sensor are required for the intended build even if omitted from an earlier prototype. The IMU needs the firmware IMU feature enabled. INA226 with an external shunt is supported by the firmware, but the current-sensor module and rating are not yet specified for the prototype power path.
@@ -39,7 +39,7 @@ Build notes: The IMU and current sensor are required for the intended build even
 
 | Qty | Part | Notes | Reference |
 | ---: | --- | --- | :---: |
-| 2 | **CNHL 1500 mAh 4S LiPo** | Treated electrically as one 4S pack. A recorded session read 14.5-15.3 V. | <a href="https://chinahobbyline.com/"><img src="https://chinahobbyline.com/cdn/shop/products/2_02020be5-f933-4414-afdb-c91c9774f51f_700x700.jpg?v=1754031281" width="72" height="72" alt="Example CNHL 1500 mAh 4S pack; check exact series and connector"></a> |
+| 1 | **1500 mAh 4S LiPo with XT60 plug** | The mechanical instructions use one pack in the rear holder; leave the front holder empty. Do not connect a battery until the power path and protection are verified. | <a href="https://chinahobbyline.com/"><img src="https://chinahobbyline.com/cdn/shop/products/2_02020be5-f933-4414-afdb-c91c9774f51f_700x700.jpg?v=1754031281" width="72" height="72" alt="Example CNHL 1500 mAh 4S pack; check exact series and connector"></a> |
 
 ## Mechanics
 
@@ -50,16 +50,18 @@ Build notes: The IMU and current sensor are required for the intended build even
 | Four-bar leg linkage and mechanical hardware | <a href="images/domino-linkage-side.jpg"><img src="images/domino-linkage-side.jpg" width="72" height="72" alt="Domino prototype linkage side view"></a> |
 | Rounded feet | <a href="images/domino-master.jpg"><img src="images/domino-master.jpg" width="72" height="72" alt="Domino prototype showing its feet"></a> |
 
-### Prototype dimensions and fasteners
+### Carbon tube cut list
 
-The v10 build notes specify 8 mm OD × 6 mm ID carbon tube. Cut four 500 mm body rails, four 150 mm upper-leg tubes, four 150 mm linkage rods and four 200 mm lower-leg tubes.
+Use 8 mm OD × 6 mm ID tube. If buying 500 mm stock, start with nine lengths.
 
-| Location | Fasteners or hardware | Reference |
-| --- | --- | :---: |
-| Leg drives and clamps | M3 × 8 low-head, M3 × 14, M3 × 18, M3 × 20, M3 × 30 and M3 × 40; use the assembly locations, not length alone | <a href="https://monsterbolts.com/products/socket-cap-b12-9-m3"><img src="https://monsterbolts.com/cdn/shop/products/2019_M8_SHCS_Hero_8babeef7-0a7f-4c4c-8839-b61aee1ca21b.jpg?v=1756749440" width="72" height="72" alt="Representative socket-head screw; see table for lengths"></a> |
-| Face plate | Six M3 × 20 countersunk screws | <a href="https://hi-line.com/m3-50-x-20-mm-flat-head-socket-cap-screw-black-finish/"><img src="https://cdn11.bigcommerce.com/s-scmrv6kkrz/images/stencil/1280x1280/products/182816/155528/m3-5-x-2-mm-flat-head-socket-cap-screw-black-finish-74835020__88969.1568390010.jpg?c=2" width="72" height="72" alt="Representative countersunk screw; see table for actual size"></a> |
-| OLED bezel and depth-sensor mount | Six M2.5 × 6 and two M2 × 5 screws, respectively | <a href="https://monsterbolts.com/products/socket-cap-b12-9-m3"><img src="https://monsterbolts.com/cdn/shop/products/2019_M8_SHCS_Hero_8babeef7-0a7f-4c4c-8839-b61aee1ca21b.jpg?v=1756749440" width="72" height="72" alt="Representative socket-head screw; use specified head styles and sizes"></a> |
-| Pivots | Four MR63ZZ bearings (3 × 6 × 2.5 mm) | <a href="https://lightyear.co.nz/products/plaig-3x6x2-5mm-bearing-metal-shields-mr63zz"><img src="https://lightyear.co.nz/cdn/shop/files/LYb3_156.jpg?v=1795505715" width="72" height="72" alt="MR63ZZ shielded bearing"></a> |
+| Qty | Cut length | Use |
+| ---: | ---: | --- |
+| 4 | 500 mm | Body rails |
+| 4 | 150 mm | Upper-leg tubes |
+| 4 | 150 mm | Carbon linkage rods |
+| 4 | 200 mm | Lower-leg tubes |
+
+See the [fastener shopping list and exploded assembly views](fasteners.md) for every screw, nut, washer, bearing and spacer.
 
 The prototype wiring notes specify 14 AWG for the short converter input leads. This is not a wire-sizing recommendation for the entire harness.
 

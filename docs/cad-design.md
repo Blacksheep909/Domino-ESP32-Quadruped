@@ -78,4 +78,4 @@ A useful simulation path is:
 4. Add closed-chain constraints only if the simulator workflow supports them cleanly.
 5. Scale to the full quadruped after one leg is controllable.
 
-More detail is in [simulation-notes.md](simulation-notes.md).
+For the current training model, use the [Isaac Lab setup](../simulation/isaac_lab/README.md). Earlier CAD and simulation work is in the [engineering archive](archive/engineering/README.md).

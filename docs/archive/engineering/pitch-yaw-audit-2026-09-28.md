@@ -1,5 +1,7 @@
 # Pitch and yaw audit — 28 September 2026
 
+> Historical record. For current setup, start with the [engineering archive index](README.md).
+
 ## Observations and scope
 
 The owner reports nearly matching simulation and hardware roll, a roughly 95 mm body translation during held pitch, and joint bending with little chassis turn during small yaw commands on planted feet. At maximum ride height, the upside-down hardware and simulator have similar neutral foot endpoints. Top-view photos at **yaw left / CH4 near 1000 µs** show a different foot arrangement relative to the body. The neutral match makes a large fixed offset unlikely; the commanded-to-physical *change* is the key discrepancy.

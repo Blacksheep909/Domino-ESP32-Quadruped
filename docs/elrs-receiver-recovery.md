@@ -1,6 +1,6 @@
 # SpeedyBee ELRS receiver recovery (2026-09-29)
 
-The Domino robot uses a SpeedyBee Nano 2.4 GHz RX (ESP8285) on the ESP32 CRSF UART. The Boxer transmitter reported ExpressLRS 3.4.1. The receiver was restored with the official SpeedyBee target for ExpressLRS 3.6.4 and the `guttercat` binding phrase. The receiver image was written through Domino's serial bridge to the **receiver**, not the ESP32.
+The Domino robot uses a SpeedyBee Nano 2.4 GHz RX (ESP8285) on the ESP32 CRSF UART. The Boxer transmitter reported ExpressLRS 3.4.1. The receiver was restored with the official SpeedyBee target for ExpressLRS 3.6.4 and the configured binding phrase. The receiver image was written through Domino's serial bridge to the **receiver**, not the ESP32.
 
 ## Observations
 
@@ -11,7 +11,7 @@ The Domino robot uses a SpeedyBee Nano 2.4 GHz RX (ESP8285) on the ESP32 CRSF UA
 
 ## Why the ordinary write was insufficient
 
-ExpressLRS stores the receiver binding UID and bind-storage mode in saved configuration. Version 3.6.4 copies a UID from the flashed image only when its `flash-discriminator` changes or when saved configuration is reset. The first custom image inserted the `guttercat` UID but retained the official image's discriminator (`1990673502`). Consequently, that write could have kept the receiver's previous UID. The full erase cleared that state and let the flashed UID take effect. [ExpressLRS 3.6.4 source](https://github.com/ExpressLRS/ExpressLRS/blob/3.6.4/src/lib/CONFIG/config.cpp)
+ExpressLRS stores the receiver binding UID and bind-storage mode in saved configuration. Version 3.6.4 copies a UID from the flashed image only when its `flash-discriminator` changes or when saved configuration is reset. The first custom image inserted the configured binding UID but retained the official image's discriminator (`1990673502`). Consequently, that write could have kept the receiver's previous UID. The full erase cleared that state and let the flashed UID take effect. [ExpressLRS 3.6.4 source](https://github.com/ExpressLRS/ExpressLRS/blob/3.6.4/src/lib/CONFIG/config.cpp)
 
 The local helper `tmp/configure_elrs_receiver.py` (kept out of the repository because it patches the official SpeedyBee firmware binary, which is not stored here) now creates a separate image for any **future** ordinary update and assigns a fresh discriminator. The successfully flashed image remains unchanged. The future image passed `esptool.py image_info` with a valid ESP8266 checksum; it has **not** been flashed to the working receiver.
 

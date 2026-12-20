@@ -282,7 +282,7 @@ If you are looking to build the project start here:
 2. [docs/build-record-template.md](build-record-template.md) - copyable record for exact parts, measurements, calibration, and acceptance evidence.
 3. [docs/engineering-overview.md](engineering-overview.md) - portfolio overview, architecture, data flow, code tour, and current boundaries.
 4. [docs/control-notes.md](control-notes.md) - coordinate frames, IK constants, servo mapping, and mode flow.
-5. [docs/crsf.md](crsf.md) - CRSF/ExpressLRS parser and receiver migration notes.
+5. [CRSF receiver example](../examples/crsf-esp32-reader/README.md) - Bench-test the radio and inspect channel values.
 6. [docs/cad-design.md](cad-design.md) - mechanical structure, STEP exports, composite cage, and simulation limitations.
 7. [docs/electronics.md](electronics.md) - electronics architecture, PCB evolution, and power/control notes.
 8. [hardware/pcb/domino-quadruped-pcb-v1.1b](../hardware/pcb/domino-quadruped-pcb-v1.1b) - Domino PCB V1.1B Gerber package.
@@ -374,7 +374,7 @@ The repo includes:
 - STEP files under [cad/step](../cad/step).
 - USD/USDZ exports under [simulation/usd](../simulation/usd).
 - URDF reference export, Isaac topology report, and simulation bring-up notes under [simulation/isaac](../simulation/isaac).
-- CAD and simulation notes in [docs/cad-design.md](cad-design.md) and [docs/simulation-notes.md](simulation-notes.md).
+- CAD and simulation notes in [docs/cad-design.md](cad-design.md) and the [Isaac Lab setup](../simulation/isaac_lab/README.md).
 
 The CAD-derived Isaac articulation and reinforcement-learning environment are
 still work in progress. The real leg mechanism is a closed-chain linkage rather

@@ -1,5 +1,7 @@
 # CAD, commands, simulation and physical motion audit
 
+> Historical record. For current setup, start with the [engineering archive index](README.md).
+
 ## New video and horn-reference evidence, 26 September
 
 The owner confirms that the dog is upside down on a white support box in the
@@ -103,7 +105,7 @@ For a level initial body rotating about a fixed point directly below its centre,
 
 ## Reproduction and validation
 
-Run [the offline audit](../simulation/audit/README.md) with the original engineering JSON. Results are in `tmp/full-pose-audit/summary.json` and `poses.json`. The former records input SHA-256, CAD hashes, assumptions, clipping counts and worst cases. The original JSON and CSV contain matching 281 sample times; initial stand-transition rows before 4.3 seconds are excluded from settled-pose comparisons.
+Run [the offline audit](../../../simulation/audit/README.md) with the original engineering JSON. Results are in `tmp/full-pose-audit/summary.json` and `poses.json`. The former records input SHA-256, CAD hashes, assumptions, clipping counts and worst cases. The original JSON and CSV contain matching 281 sample times; initial stand-transition rows before 4.3 seconds are excluded from settled-pose comparisons.
 
 - Studio's configured suite: **285 tests passed**, including combined-axis frame checks and calibration-aware telemetry handling.
 - Production-source SIL scenario: passed, including calibrated hips, fallback, travel limits and failsafe stow.

@@ -24,4 +24,4 @@ For current simulation entry points, see [Quadruped Studio](standalone/) and the
 - The joint hierarchy, physics properties, inertia, collisions, and actuation model still need dedicated simulation work.
 - The closed-chain/four-bar leg linkage is the main reason a direct CAD import is not enough.
 
-More context is in [../docs/simulation-notes.md](../docs/simulation-notes.md).
+For current policy training, use the [Isaac Lab setup](isaac_lab/README.md). Early model notes are in the [engineering archive](../docs/archive/engineering/README.md).

@@ -1,5 +1,7 @@
 # Captured control cutout, 26 September 2026
 
+> Historical record. For current setup, start with the [engineering archive index](README.md).
+
 Sources: `domino-live-engineering-session-2026-09-26T08-32-22-864Z.json` and `domino-live-session-2026-09-26T08-32-26-020Z.csv` in the owner's Downloads directory, plus the owner's observation that the physical dropout happened near the end. These files are evidence, not a record of every robot packet or a direct measurement of the ELRS UART.
 
 The session contains 305 samples. The first eight are from 06:25:51–06:25:52 UTC; then there is a 2 h 5 min gap before the relevant 08:31:44–08:32:19 UTC run. The session duration and historical packet totals therefore must not be interpreted as a continuous 2-hour test.

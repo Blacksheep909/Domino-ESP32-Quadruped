@@ -1,6 +1,8 @@
 # Simulation Notes
 
-These notes describe the early CAD-to-Isaac-Sim experiments. For current work, start with [Quadruped Studio](../simulation/standalone/) or the [native Isaac Lab model](../simulation/isaac_lab/). The early reference exports below are not the current physics model.
+> Historical record. For current setup, start with the [engineering archive index](README.md).
+
+These notes describe the early CAD-to-Isaac-Sim experiments. For current work, start with [Quadruped Studio](../../../simulation/standalone/) or the [native Isaac Lab model](../../../simulation/isaac_lab/). The early reference exports below are not the current physics model.
 
 ## Included Exports
 
@@ -15,19 +17,19 @@ simulation/usd/
 
 USD-family exports:
 
-- [`simulation/usd/Domino_Isaac_SIM.usd`](../simulation/usd/Domino_Isaac_SIM.usd)
-- [`simulation/usd/Domino_Quadruped.usd`](../simulation/usd/Domino_Quadruped.usd)
-- [`simulation/usd/Domino_USD_Parts_Combined_Final.usdz`](../simulation/usd/Domino_USD_Parts_Combined_Final.usdz)
+- [`simulation/usd/Domino_Isaac_SIM.usd`](../../../simulation/usd/Domino_Isaac_SIM.usd)
+- [`simulation/usd/Domino_Quadruped.usd`](../../../simulation/usd/Domino_Quadruped.usd)
+- [`simulation/usd/Domino_USD_Parts_Combined_Final.usdz`](../../../simulation/usd/Domino_USD_Parts_Combined_Final.usdz)
 
 Isaac bring-up notes and topology tooling:
 
-- [`simulation/isaac/README.md`](../simulation/isaac/README.md)
-- [`simulation/isaac/analyze-domino-urdf.ps1`](../simulation/isaac/analyze-domino-urdf.ps1)
-- [`simulation/isaac/run-domino-urdf-import.ps1`](../simulation/isaac/run-domino-urdf-import.ps1)
-- [`simulation/isaac/prototypes/one_leg`](../simulation/isaac/prototypes/one_leg)
-- [`simulation/isaac/prototypes/pin_linkage`](../simulation/isaac/prototypes/pin_linkage)
-- [`simulation/isaac/reports/domino-urdf-topology.md`](../simulation/isaac/reports/domino-urdf-topology.md)
-- [`simulation/isaac/reports/domino-urdf-import-smoke-test.md`](../simulation/isaac/reports/domino-urdf-import-smoke-test.md)
+- [`simulation/isaac/README.md`](../../../simulation/isaac/README.md)
+- [`simulation/isaac/analyze-domino-urdf.ps1`](../../../simulation/isaac/analyze-domino-urdf.ps1)
+- [`simulation/isaac/run-domino-urdf-import.ps1`](../../../simulation/isaac/run-domino-urdf-import.ps1)
+- [`simulation/isaac/prototypes/one_leg`](../../../simulation/isaac/prototypes/one_leg)
+- [`simulation/isaac/prototypes/pin_linkage`](../../../simulation/isaac/prototypes/pin_linkage)
+- [`simulation/isaac/reports/domino-urdf-topology.md`](../../../simulation/isaac/reports/domino-urdf-topology.md)
+- [`simulation/isaac/reports/domino-urdf-import-smoke-test.md`](../../../simulation/isaac/reports/domino-urdf-import-smoke-test.md)
 
 ## Main Limitation
 
@@ -61,7 +63,7 @@ That path is less literal than importing every CAD mate, but it is more likely t
 
 For training, the first Isaac Lab model should expose the twelve real driven joints as the policy action space. Passive linkage pins should either be visual-only or added later as passive constraints once the simplified model can stand, reset, and sweep joints without instability.
 
-A first simplified one-leg URDF and Isaac Lab config template now live under [`simulation/isaac/prototypes/one_leg`](../simulation/isaac/prototypes/one_leg). This is the intended starting point for validating axes, limits, reset behavior, and actuator gains before rebuilding the complete quadruped.
+A first simplified one-leg URDF and Isaac Lab config template now live under [`simulation/isaac/prototypes/one_leg`](../../../simulation/isaac/prototypes/one_leg). This is the intended starting point for validating axes, limits, reset behavior, and actuator gains before rebuilding the complete quadruped.
 
 That simplified one-leg model now imports and completes a headless Isaac Lab joint sweep. The next unresolved simulation problem is the passive two-bar/four-bar linkage physics: add passive revolute pins and a loop-closing constraint only after the driven model stays stable.
 

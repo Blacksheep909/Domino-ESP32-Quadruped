@@ -1,5 +1,7 @@
 # Domino movement capture, 25 September 2026
 
+> Historical record. For current setup, start with the [engineering archive index](README.md).
+
 The owner confirmed that the intermittent ESP32 disconnect / ELRS freeze **did not occur during this recording**. This is a movement and telemetry-quality investigation, not a reproduction or diagnosis of that fault.
 
 Update, 26 September: **roll now works correctly after the owner inverted FL and BL hips in Calibration and wrote the profile to the dog. Pitch still shifts the body with planted feet, including while held steady.** Vertical left-stick motion remains straight and satisfactory. The earlier blanket hip-sign diagnosis is withdrawn below. See [the completed cross-layer audit](full-motion-audit-2026-09-26.md) for current findings and numerical checks.

@@ -8,7 +8,7 @@ Studio 0.3.2, 0.3.3 and 0.3.9 were built from an older code line by mistake. The
 
 ## What is in it
 
-Everything from 0.3.8, including the [calibration audit](calibration-audit-2026-10-10.md):
+Everything from 0.3.8, including the [calibration audit](../../calibration-audit-2026-10-10.md):
 
 - Fixes for 15 calibration and bench-mode defects: session reset errors, bench exit while a request was pending, bench permission released when the workspace is hidden or support is withdrawn, one consistent policy for request/jog/save, import validation, jog limits, arm/bench exclusion, upload blocked during a save, and a relay window long enough for the save acknowledgement.
 - An imported calibration stays a visible draft until the robot's readback confirms it.

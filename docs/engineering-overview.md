@@ -344,7 +344,7 @@ simulation is not yet enough to claim physical correctness.
 
 1. Inspect the [master project photo](images/domino-master.jpg) and the CAD
    overview in [`cad-design.md`](cad-design.md).
-2. Read [`crsf.md`](crsf.md) and open [`src/crsf.cpp`](../src/crsf.cpp) to see
+2. Read the [CRSF receiver example](../examples/crsf-esp32-reader/README.md) and open [`src/crsf.cpp`](../src/crsf.cpp) to see
    the radio protocol boundary.
 3. Follow the target-to-PWM path through `main.cpp`, `ik.cpp`, and
    `leg_controller.cpp`.

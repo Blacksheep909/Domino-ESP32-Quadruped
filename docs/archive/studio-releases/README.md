@@ -1,0 +1,28 @@
+# Studio release notes archive
+
+For a new install, use the [latest Studio release](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). The notes below record older builds and are not current installation guidance.
+
+- [0.5.8](studio-release-0.5.8.md)
+- [0.5.7](studio-release-0.5.7.md)
+- [0.5.6](studio-release-0.5.6.md)
+- [0.5.5](studio-release-0.5.5.md)
+- [0.5.4](studio-release-0.5.4.md)
+- [0.5.3](studio-release-0.5.3.md)
+- [0.5.2](studio-release-0.5.2.md)
+- [0.5.1](studio-release-0.5.1.md)
+- [0.5.0](studio-release-0.5.0.md)
+- [0.4.9](studio-release-0.4.9.md)
+- [0.4.8](studio-release-0.4.8.md)
+- [0.4.7](studio-release-0.4.7.md)
+- [0.4.6](studio-release-0.4.6.md)
+- [0.4.5](studio-release-0.4.5.md)
+- [0.4.4](studio-release-0.4.4.md)
+- [0.4.3](studio-release-0.4.3.md)
+- [0.4.2](studio-release-0.4.2.md)
+- [0.4.1](studio-release-0.4.1.md)
+- [0.4.0](studio-release-0.4.0.md)
+- [0.3.10](studio-release-0.3.10.md)
+- [0.3.9](studio-release-0.3.9.md)
+- [0.3.3](studio-release-0.3.3.md)
+- [0.3.2](studio-release-0.3.2.md)
+- [0.3.1](studio-release-0.3.1.md)

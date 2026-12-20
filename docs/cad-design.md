@@ -60,4 +60,4 @@ Two simulation models are built from this CAD:
 - Quadruped Studio renders the meshes under [`simulation/urdf/generated`](../simulation/urdf/generated) and solves the closed leg linkage itself.
 - The Isaac Lab training model in [`simulation/isaac_lab`](../simulation/isaac_lab) treats each leg as a serial hip / thigh / knee chain. The leg is a parallelogram, so this gives the same foot position without closed-loop constraints.
 
-Re-export both after a CAD change; the steps are in the [Isaac Lab README](../simulation/isaac_lab/README.md).
+Re-export both after a CAD change; the steps are in the [Isaac Lab README](../simulation/isaac_lab/README.md). Earlier CAD and simulation work is in the [engineering archive](archive/engineering/README.md).

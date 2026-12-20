@@ -18,16 +18,7 @@ Development started on firmware **0.8.30** (Studio 0.5.7). See the [latest Studi
 
 ## Changing the sounds
 
-`sounds/droid_presets.json` is the single source. After editing it run:
-
-```bash
-node sounds/build.mjs
-```
-
-That rewrites the numbered WAVs in `sounds/wav/`, the listening page
-`sounds/preview.html`, and the firmware table `src/droid_voice_presets.h`.
-The firmware and the page run the same synthesis maths, so what you hear on the
-PC is what the robot plays.
+See the [sound preset build instructions](../sounds/README.md).
 
 ## Wiring for step 1
 

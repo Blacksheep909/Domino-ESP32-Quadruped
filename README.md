@@ -125,7 +125,7 @@ npm run desktop:start
 | [Virtual Lab](docs/virtual-lab.md) | Simulation, the seven LIVE views, connection safety and manual control |
 | [LIVE bring-up](docs/live-hardware-bring-up.md) | Safe procedure before physical calibration or motion |
 | [Control notes](docs/control-notes.md) | Coordinate frames, IK constants, servo mapping and mode flow |
-| [CRSF / ExpressLRS](docs/crsf.md) | Receiver parser and migration notes |
+| [CRSF receiver example](examples/crsf-esp32-reader/README.md) | Bench-check a receiver and inspect decoded channels |
 | [Electronics](docs/electronics.md) | Power, PCB evolution and control notes |
 | [Troubleshooting](docs/troubleshooting.md) | Common faults and fixes |
 

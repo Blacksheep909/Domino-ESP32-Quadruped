@@ -82,7 +82,7 @@ The project uses CRSF / ExpressLRS input over `Serial2`. Channel values are conv
 
 The ESP32 and its physical CRSF receiver are the primary robot control system.
 Normal stand, stow, tilt, height, and gait operation must work after boot with
-no browser, companion process, USB data connection, Bluetooth connection, or
+no Studio app, companion process, USB data connection, Bluetooth connection, or
 Wi-Fi connection. LIVE is an optional telemetry and engineering layer, never a
 runtime dependency for the radio.
 

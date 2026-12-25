@@ -150,7 +150,7 @@ npm run desktop:start
 
 [Download all five guides, wiring drawing and lists (ZIP)](docs/guides/Domino-Manual-Pack-PCB-V1.2B.zip). The parts for one robot cost about USD 625 before tax and shipping: see the [cost overview](docs/cost-overview.md).
 
-> **Status:** PCB V1.2B, CAD v9 and firmware 0.8.32 are design-checked, not yet bench-tested. Do the first-use checks in DQ-05 from a current-limited bench supply before you connect a battery.
+> **First power-up:** PCB V1.2B is design-checked, not yet bench-tested; complete the bench checks in DQ-05 before connecting a battery.
 
 ## Technical reference
 

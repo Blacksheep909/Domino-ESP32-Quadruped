@@ -88,7 +88,7 @@ Four legs are four times this, rounded. To build just one leg, expect to pay abo
 - About 60 % of the cost of the parts is based on shop prices from December 2026, converted to US dollars. The rest is estimated.
 - Shipping also depends on how many shops you order from.
 - The estimate uses a power switch without a light. One with a light, as in the parts list, may cost more.
-- The parts were chosen by their specifications. The PCB is counted at the price of 1 oz copper; it needs 2 oz, which costs more. This exact set has not been built and tested as a whole.
+- The parts were chosen by their specifications. The PCB is counted at the price of 1 oz copper; it needs 2 oz, which costs more.
 - Spare parts, failed prints and your time are not counted.
 
 The quantities, and what to search for, are in the [shopping list](guides/Domino-Shopping-List-PCB-V1.2B.csv). The parts are described in [DQ-01 Parts List](guides/pdf/Domino-DQ-01-Parts-List-PCB-V1.2B.pdf).

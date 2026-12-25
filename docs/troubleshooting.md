@@ -1,6 +1,6 @@
 # Troubleshooting Notes
 
-> Work in progress: this page covers common bring-up checks. It is not a complete fault tree for every hardware configuration.
+For commissioning and calibration, use [DQ-05 (PDF)](guides/pdf/Domino-DQ-05-Calibration-and-First-Power-Up-PCB-V1.2B.pdf).
 
 ## PlatformIO Does Not Build
 
@@ -142,13 +142,11 @@ active LIVE calibration profile before changing the IK. Height changes mostly
 exercise the two planar linkage drives, whereas fixed-foot roll also depends on
 all four hip drives. A reversed hip direction, stale channel route, or hip
 travel limit can therefore leave height looking excellent while destroying the
-roll geometry. The browser Rapier scene is explicitly labelled **ASSISTED**;
+roll geometry. The Studio Rapier scene is explicitly labelled **ASSISTED**;
 its body torque and foot-position holds are useful for visualization but are
 not evidence that the physical calibration is correct.
 
-On the owner's build, inverting FL CH0 and BL CH14 in Calibration corrected roll.
-Keep the outward-positive canonical hip basis unchanged when using that profile;
-applying an additional blanket firmware hip sign change would conflict with it.
+The standard calibration profile inverts FL CH0 and BL CH14. Keep the outward-positive canonical hip basis unchanged; an additional blanket firmware hip sign change would conflict with it.
 
 For forward/back pitch, inspect the fore/aft leg target as well as front/rear
 height. At 10 degrees near maximum ride height, each foot needs roughly 44–49 mm

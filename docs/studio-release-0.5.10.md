@@ -1,8 +1,8 @@
 ## Domino Quadruped Studio 0.5.10 (firmware 0.8.32)
 
-This release goes with **PCB V1.2B**: new board files, new build guides, final v9 CAD, and firmware that controls the servo relay. **It changes how the robot starts and what wiring it expects, so read "Before you flash".**
+This release goes with **PCB V1.2B**: new board files, new build guides, CAD v9, and firmware that controls the servo relay. **It changes how the robot starts and what wiring it expects, so read "Before you flash".**
 
-> **Status:** design-checked and tested in simulation, not yet bench-tested. Test with the robot on a stand, from a current-limited bench supply. DQ-05 has the first-use checks to finish before you connect a battery.
+> PCB V1.2B is design-checked, not yet bench-tested. Complete the first-use checks in DQ-05.
 
 ### Downloads
 | File | For |

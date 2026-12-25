@@ -2,7 +2,7 @@
 
 Domino is built around a carbon-and-printed composite structure, modular 3-DoF legs, and a serviceable central electronics cage. The CAD files are included because the mechanical design is a major part of the project: firmware geometry, servo calibration, electronics packaging, and simulation work all depend on the physical layout.
 
-> CAD v9 is design-checked; check print fit and safe joint travel on the physical assembly.
+> For assembly and fit checks, follow DQ-02.
 
 ## CAD downloads
 

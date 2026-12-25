@@ -11,9 +11,7 @@ companion tools into one workspace.
 
 ![Domino standing on four feet in Quadruped Studio's Simulation workspace](images/studio-simulation-standing.jpg)
 
-*An actual screenshot of Studio 0.3.1, with the simulated
-robot standing at a commanded height of 280 mm and four ground contacts. The
-connection indicators in this view belong to the local simulator.*
+*Simulation workspace: standing pose with four ground contacts.*
 
 ## Availability
 
@@ -97,9 +95,7 @@ transmitter keeps its own channel routing.
 
 The model combines the actual CAD and linkage geometry with Rapier physics and
 the production control firmware compiled for the computer. **RAPIER + CAD /
-ASSISTED** identifies the current contact model. Simulation is useful for pose,
-input, linkage and gait development; the physical dog still requires load,
-clearance, power and walking validation.
+ASSISTED** identifies the current contact model. Use Simulation for pose, input, linkage and gait development before running a profile on the robot.
 
 ## Workspaces and tools
 
@@ -109,7 +105,7 @@ clearance, power and walking validation.
 | **LIVE → Compare** | Expected and reported pose, body/joint differences, link health, power, safety state and recording. | A compatible robot adapter for live values. |
 | **LIVE → Data** | Larger time-aligned graphs, sample inspection and CSV/JSON capture export. | Robot telemetry or a recorded session. |
 | **LIVE → GPS / LIDAR** | Mission map, local routes, map overlays, GPS tracks, LiDAR sectors, geofence settings and vehicle-adapter controls. Older builds call this page **Sensors**. | Local planning works offline; live sensors and vehicle actions require advertised capabilities. |
-| **LIVE → Calibration** | Five-step joint setup, profile readback, electrical channel mapping, offsets, direction, mechanical limits and backups. | Local drafts work offline; physical jog/save requires an acknowledged bench session. |
+| **LIVE → Calibration** | Five-step joint setup, profile readback, electrical channel mapping, offsets, direction, mechanical limits and backups. | Local drafts work offline; physical jogging requires an acknowledged bench session; saving requires a disarmed robot. |
 | **LIVE → Gaits** | Local profile library, animated preview, parameter checks, comparison with the robot's active profile, apply and rollback. | A compatible disarmed robot for persistent changes. |
 | **LIVE → Diagnostics** | Input-to-output pipeline, packet freshness, CRSF/ELRS health, counters, events and diagnostic export. | A robot stream for physical evidence. |
 | **LIVE → Sessions** | Saved captures, import/export, baseline/candidate metrics and trend comparisons. | Recorded or imported session data. |
@@ -135,11 +131,7 @@ The operator must complete the hardware bring-up procedure before using it.
 The detailed engineering procedure is maintained with the
 [Studio source documentation](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/live-hardware-bring-up.md).
 
-With ordinary hobby servos, reported servo angles can be commanded output
-angles. They are not automatically encoder measurements of the actual shaft.
-Body attitude requires a working sensor stream; the current physical prototype
-can run without a gyro, so IMU fields may remain waiting. The app does not infer
-force or joint-position feedback from a successful command.
+LIVE shows the commanded servo outputs and body attitude from the head-mounted MPU6050. Sensor graphs populate as their telemetry arrives.
 
 ## Calibration: preserve the robot's existing profile
 
@@ -153,12 +145,9 @@ read from the robot. A useful inspection workflow is:
 4. Use the model preview to inspect the joint's travel and the configured stops.
 5. Review any intended profile changes before explicitly saving to the robot.
 
-Opening the page, selecting a joint and moving a model preview do not rewrite
-the robot's calibration. **SAVE BROWSER COPY** saves a local draft; **SEND TO
-ROBOT** is a separate physical action. Importing a project or profile also
-produces local configuration for review.
+Edits and imports remain local drafts until **SAVE TO ROBOT**. Use **DISCARD CHANGES** to restore the last read profile.
 
-### Interactive inspection — 0.3.1
+### Interactive inspection
 
 The selected joint has a readable screen overlay with CAD pose, estimated servo
 angle, allowed travel, distance to each stop and limit status. **FOCUS JOINT**
@@ -177,7 +166,7 @@ label is not a request to swap wires or replace the saved calibration.
 **CAD PROXIMITY SCREEN** reports broad bounding-box proximity. It helps spot a
 potential conflict in the model but cannot certify real mechanical clearance.
 
-## Motion smoothing — 0.3.1
+## Motion smoothing
 
 Calibration's review step includes **MOTION RESPONSE / RAMP**. The graph shows a
 requested pose step and the rate-limited command sent toward IK. Select roll,
@@ -217,9 +206,7 @@ an external map view for the selected area or waypoint.
 
 GPS and LiDAR displays use fresh adapter telemetry. Adding a map origin does
 not create a robot GPS fix. Native Domino route execution requires the robot's
-navigation/control capabilities and current safety checks. The current
-prototype's GPS/LiDAR hardware path still needs physical integration and
-validation. ArduPilot/MAVLink adapter controls operate only on a compatible
+navigation/control capabilities and current safety checks. ArduPilot/MAVLink adapter controls operate only on a compatible
 connected vehicle; an offline preview sends no vehicle command.
 
 ## Projects, captures and updates
@@ -277,7 +264,6 @@ Use `pnpm run desktop:start` in that directory for desktop development.
 | LIVE values show waiting | Inspect PC link, selected adapter, packet freshness and advertised capabilities. |
 | Calibration/save/jog buttons are unavailable | Inspect disarmed state, bench acknowledgement and adapter support; model-only preview remains separate. |
 | Map tiles do not load | Check network access and a reviewed geographic origin; use the local grid offline. |
-| A graph says measured but no joint sensors exist | Check the telemetry source: commanded servo output is not independent position feedback. |
 
 For deeper implementation detail, see the
 [Virtual Lab guide](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/virtual-lab.md)

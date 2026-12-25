@@ -8,7 +8,7 @@ Logical joint identity and physical PCA9685 channel are separate. All 12 assignm
 
 Only **SAVE TO ROBOT** changes the profile used at boot and in every radio or LIVE mode. Studio preserves unsaved changes locally; importing a profile does not activate it. Firmware requires the last read profile's `savedAt` revision on each write and rejects stale drafts. Successful saves are verified by readback. Normal firmware upload preserves NVS; full-chip erase does not. Export a profile before erasing or replacing the ESP32.
 
-Legacy browser schema v1 imports with the default wiring map and is rewritten as schema v2. The electrical midpoint of each 270-degree servo is 135 degrees; prefer mechanical horn centering over extreme trims.
+Legacy profile schema v1 imports with the default wiring map and is rewritten as schema v2. The electrical midpoint of each 270-degree servo is 135 degrees; prefer mechanical horn centering over extreme trims.
 
 ## Where is the robot's profile coming from? (firmware 0.8.19 and later)
 

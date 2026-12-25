@@ -45,8 +45,8 @@ Measured values stay **unavailable** until the robot sends them; they never borr
 - **Session binding.** Telemetry, calibration and gait traffic is tied to the selected adapter and session. Stale adapters, mismatched packets and unsolicited acknowledgements are rejected. Losing the bridge or the adapter heartbeat relocks all hardware commands.
 - **Reconnect.** After an interruption LIVE retries only the read-only handshake, with 1-10 s backoff. `CANCEL RETRY` forgets the target. A rejected or failed handshake enters a `FAULT` phase; `CLEAR FAULT` clears only the PC-side record. `RESTART USB` reopens the physical link and keeps commands locked.
 - **Arming.** Needs a continuous 1.5 s hold with the PC link, both telemetry streams and the CRSF drive link all fresh. Arm, disarm, E-stop and reset wait for a robot acknowledgement; the UI never updates optimistically.
-- **Watchdog.** While armed the browser sends a 10 Hz heartbeat and needs acknowledgements within 400 ms. Hiding the tab, leaving LIVE or losing a link stops it, and the robot must disable outputs on its own.
-- **Low-voltage fault** (with a calibrated INA226): at or below 12.8 V for 750 ms the robot disables every output and blocks re-arming until power telemetry recovers to 13.6 V. Both are build-time placeholders to replace with real pack limits.
+- **Watchdog.** While armed Studio sends a 10 Hz heartbeat and needs acknowledgements within 400 ms. Hiding the tab, leaving LIVE or losing a link stops it, and the robot must disable outputs on its own.
+- **Low-voltage fault** (with calibrated battery-voltage telemetry): at or below 12.8 V for 750 ms the robot disables every output and blocks re-arming until power telemetry recovers to 13.6 V. Thresholds are configurable for the battery and measured load sag.
 - **Drive link.** Needs fresh `crsf-radio` telemetry, failsafe clear, link quality of at least 50%, and RSSI no worse than -105 dBm.
 - **Physical E-stop** remains the primary power isolation.
 
@@ -54,7 +54,7 @@ Measured values stay **unavailable** until the robot sends them; they never borr
 
 ## Manual control
 
-The toolbar offers guarded browser control alongside the radio.
+The toolbar offers guarded Studio control alongside the radio.
 
 | Rule | Value |
 | --- | --- |
@@ -69,7 +69,7 @@ The expected 3D pose follows robot-reported telemetry, not the sliders, so you s
 
 ## Recording and sessions
 
-- The scope graphs body pose, battery voltage/current/power, commanded foot Z, any of the 12 joint angles, and each calibrated PWM command. Series appear only when their source exists; there are no encoders, so joints are command-only.
+- The scope graphs body pose, battery voltage/current/power, commanded foot Z, any of the 12 joint angles, and each calibrated PWM command. The joint and PWM graphs display commanded outputs.
 - Telemetry gaps show as gaps. Windows of 10, 30 or 60 s, or the full session; exports keep every raw sample.
 - Export as CSV or as a versioned JSON package; the Sessions page validates and imports it. Without durable storage the page says `MEMORY ONLY`.
 - Comparing two runs reports mean pitch error, P95 joint error, average power, energy, minimum voltage and peak current.
@@ -78,7 +78,7 @@ The expected 3D pose follows robot-reported telemetry, not the sliders, so you s
 
 ## Calibration
 
-A five-step wizard: bench safety, select joints, neutral and direction, limits, review. Physical movement and saving are locked until the robot acknowledges bench mode, jogging of at most 5°/s, and profile storage. The preview is a floating CAD model; the channel-map editor can route any joint to any PCA9685 output 0-15, with duplicate checks and explicit confirmations. Full details in the [calibration guide](calibration-guide.md).
+A five-step wizard: bench safety, select joints, neutral and direction, limits, review. Physical jogging needs acknowledged bench mode and is limited to 5°/s. Saving needs a disarmed robot and profile readback. The preview is a floating CAD model; the channel-map editor can route any joint to any PCA9685 output 0-15, with duplicate checks and explicit confirmations. Full details in the [calibration guide](calibration-guide.md).
 
 ![LIVE guided servo calibration](images/virtual-lab-live-calibration.png)
 
@@ -107,7 +107,7 @@ Theme, panel layout, Simple/Expert detail, the last LIVE tool and the calibratio
 
 ## Architecture
 
-1. The **browser** renders the UI, CAD and physics.
+1. The **Studio renderer** displays the UI, CAD and physics.
 2. A **local Node server** owns HID input, command arbitration, session logs, and firmware build and upload.
 3. The **SIL executable** runs the same C++ controller as the ESP32.
 

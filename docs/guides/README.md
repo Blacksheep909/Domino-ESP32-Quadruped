@@ -1,6 +1,6 @@
 # Domino build guides
 
-For the Domino PCB V1.2B, CAD v9, firmware 0.8.32 and Studio 0.5.10. PCB V1.2B is design-checked, not yet bench-tested: DQ-05 has the first-use checks.
+Build guides for PCB V1.2B, CAD v9, firmware 0.8.32 and Studio 0.5.10. Start with DQ-01 and follow the commissioning checks in DQ-05.
 
 <table>
   <tr>

@@ -38,14 +38,14 @@ the desktop package.
 
 LIVE telemetry uses a canonical `live-telemetry` envelope relayed by the local
 WebSocket bridge. Expected and measured poses carry independent timestamps,
-16-channel servo arrays, and body roll/pitch/yaw/height. The browser validates
+16-channel servo arrays, and body roll/pitch/yaw/height. Studio validates
 packet order and freshness, computes the 12 driven-joint errors, and renders a
 translucent measured CAD overlay only while physical data is fresh. Power is
 carried in the same envelope but remains an independent freshness-gated signal.
 
 `PAIR ROBOT` opens the physical-link manager. Companion adapters announce a stable
 identity, Wi-Fi/Bluetooth/USB transport, robot identity, firmware, signal, and
-capabilities. The browser then requests a read-only handshake and receives a
+capabilities. Studio then requests a read-only handshake and receives a
 short-lived PC link. All telemetry and hardware command envelopes
 must carry the selected `adapterId` and `sessionId`; the relay rejects stale or
 duplicate adapter identities, mismatched sessions, and unsolicited command
@@ -154,7 +154,7 @@ and source timestamps, alignment, expected/measured/error body values, voltage,
 current, power, worst joint error, and every driven servo-channel error.
 
 The LIVE Calibration tab guides bench safety, all 12 joint selections, neutral
-offset/direction, mechanical limits, review, browser persistence, and JSON
+offset/direction, mechanical limits, review, local persistence, and JSON
 backup. A separate calibration command/acknowledgement envelope keeps physical
 jog and robot persistence locked until an adapter explicitly confirms bench
 mode and the 10 degree / 5 degree-per-second safety contract.
@@ -163,7 +163,7 @@ The optional `diagnostics` object on a `live-telemetry` packet may report
 `controllerHz`, `commandHz`, `transmitHz`, `acknowledgementHz`, `esp32LoopHz`,
 `commandLatencyMs`, `uptimeMs`, `robotState`, `gaitTargetValid`, `ikValid`,
 `jointLimitClips`, and `servoOutputChannels`. LIVE Diagnostics combines those
-fields with browser-observed packet order and freshness to find the first broken
+fields with Studio-observed packet order and freshness to find the first broken
 stage, retain a severity-tagged event log, and export a JSON diagnostic bundle.
 
 The optional `controller` object carries the robot-side CRSF evidence used for
@@ -175,18 +175,18 @@ Expert shows all RF fields, all 16 channels, and controller transition history.
 The link is arm-ready only while a fresh `crsf-radio` (or legacy `boxer-elrs`) frame is failsafe-clear,
 link quality is at least 50%, and RSSI is at least -105 dBm.
 
-`MANUAL CONTROL` adds a separate, guarded browser-driving path for compatible
+`MANUAL CONTROL` adds a separate, guarded Studio driving path for compatible
 adapters. It remains inspectable offline, but requesting authority requires an
 armed robot, fresh expected/measured telemetry, a healthy CRSF/ELRS link, and
 an explicit physical-E-stop confirmation. A robot-granted authority token lasts
 at most 30 seconds. Bounded controls stream at 20 Hz only while HOLD TO DRIVE is
 pressed, release sends a neutral stand frame, and every frame declares a 250 ms
 robot-side expiry. Leaving LIVE, hiding the tab, stale telemetry, controller
-failsafe, disarm, bridge loss, or adapter loss revokes browser control. The
+failsafe, disarm, bridge loss, or adapter loss revokes Studio control. The
 adapter must independently enforce the token, armed state, deadman, bounds,
 timeout, neutralization, and physical E-stop.
 
-The LIVE Gaits tab reads and writes the same browser profile library used by the
+The LIVE Gaits tab reads and writes the same local profile library used by the
 Simulation gait lab. It supports versioned JSON import/export, a moving local 3D
 preview, reachability and risk checks, and a parameter diff against the robot's
 reported active profile. Applying a draft is only enabled when telemetry reports
@@ -197,7 +197,7 @@ an explicit rollback command.
 
 The Simulation link panel reports each part of the control path separately:
 
-- **Local bridge** is driven by a browser-to-server heartbeat, including
+- **Local bridge** is driven by a renderer-to-server heartbeat, including
   acknowledgement age and round-trip latency;
 - **Radio input** becomes connected only when fresh RadioMaster, EdgeTX, OpenTX,
   or compatible transmitter HID/gamepad packets are actually arriving;
@@ -265,7 +265,7 @@ single tree articulation. The proxy includes the four shoulder actuators and
 the eight linkage actuators, realistic mass distribution, servo stiffness,
 joint limits, and high-friction 24 mm TPU foot spheres.
 
-The browser scene is an **assisted visualization**. It applies body-height and
+The Studio scene is an **assisted visualization**. It applies body-height and
 attitude forces, holds the body in the horizontal plane during tilt, holds feet
 near captured contact points, and renders the requested tilt quaternion on the
 CAD body. Those aids make the simplified open-chain proxy usable, but they are
@@ -289,10 +289,9 @@ not snapped to the floor every frame.
 
 ## Launch
 
-This repository contains the application source and desktop builds for Windows x64 and Apple-silicon macOS, not a hosted website. Get the installers from the [latest release](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). The desktop program runs the UI, local service,
+Domino Quadruped Studio is a desktop application for Windows x64, Apple-silicon macOS and Linux x86_64. Get the installers from the [latest release](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). The desktop program runs the UI, local service,
 firmware SIL, CAD assets, and physical companion adapter on the same computer.
-After installation, normal use is offline and does not require Node.js, pnpm,
-or a browser.
+After installation, normal use is offline and needs no separate runtime.
 
 ### Build the Windows app
 
@@ -398,12 +397,12 @@ gait height, stance width, turn gain, command response, swing shape, and diagona
 phase. The footer reports estimated commanded speed, the current support-foot
 count, and whether all four CAD foot targets are reachable.
 
-When `OVERRIDE` is enabled, the browser replaces the displayed gait trajectory
+When `OVERRIDE` is enabled, Studio replaces the displayed gait trajectory
 only while the firmware is in CAREFUL or TROT mode. Radio mode selection,
 interlocks, stand/sit, CRSF handling, and the firmware process continue to run
 normally. The override feeds both the real CAD linkage renderer and Rapier, but
 it is never sent back to the SIL process or written to `src/main.cpp`. Settings
-are stored in the browser so a useful candidate can be compared across runs
+are stored locally so a useful candidate can be compared across runs
 before it is deliberately ported to the physical robot firmware.
 
 Each launch records controller HID axes, mapped channels, outgoing controls, firmware

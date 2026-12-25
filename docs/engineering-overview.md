@@ -4,12 +4,7 @@ Domino is a custom ESP32 quadruped built to explore the complete path from
 mechanical design to a controllable physical robot. The project combines a
 carbon-and-printed composite chassis, a twelve-servo leg system, a custom
 CRSF/ExpressLRS radio link, CAD-derived inverse kinematics, a desktop firmware
-test harness, a browser-based 3D sandbox, and an Isaac Sim / Isaac Lab research
-track.
-
-This is a work-in-progress engineering prototype. The repository is intended
-to make the design, reasoning, code, and current limitations inspectable. It is
-not yet a measured production BOM or a finished step-by-step build kit.
+test harness, the Quadruped Studio desktop application, and an Isaac Lab research track. Build files, the illustrated assembly guides and software downloads are in the [project home](../README.md).
 
 ## The Interesting Problem
 
@@ -48,7 +43,7 @@ flowchart LR
 
 The important design choice is that the high-level firmware is the control
 authority. The SIL build compiles the production firmware against simulated
-Arduino hardware, while the Domino Virtual Lab browser application visualizes the
+Arduino hardware, while Quadruped Studio visualizes the
 resulting commands. This avoids maintaining a separate JavaScript copy of the
 robot controller that could quietly drift from the ESP32 version.
 
@@ -255,12 +250,7 @@ production firmware with:
 
 It runs inside Quadruped Studio (pnpm run desktop:start from simulation/standalone).
 
-The important current boundary is documented rather than hidden: the app
-renders Domino's actual CAD, but its collision model is still a simplified
-twelve-joint proxy while the exact closed-chain contact model is being tuned.
-This makes the Virtual Lab useful for radio mapping, firmware modes, commanded
-poses, travel limits, and gross contact behavior, but it is not yet a substitute
-for the detailed Isaac mechanism model or a guarantee of physical behavior.
+Studio renders the CAD using Rapier contact physics and a twelve-joint collision model. The [Isaac Lab model](../simulation/isaac_lab/README.md) provides the policy-training environment.
 
 ## Isaac Sim / Isaac Lab Track
 
@@ -278,28 +268,14 @@ interesting: the real leg is not a clean URDF tree. The Isaac experiments use
 explicit pin-joint and closure handling where needed, validate one leg before
 scaling to four, and expose all twelve driven channels to the policy path.
 
-The current Isaac material demonstrates asset import, linkage calibration,
-actuator sweeps, teacher/reference playback, contact checks, and early PPO
-experiments. It should still be described as research infrastructure rather
-than a finished autonomous walking policy. A policy that reproduces a verified
-mechanism trajectory is a valuable integration checkpoint, but it is not the
-same thing as a policy that has independently learned robust locomotion.
-
-The detailed runbook and current gates are in
-[`simulation/isaac/README.md`](../simulation/isaac/README.md).
+Current walking-policy research uses [Isaac Lab](../simulation/isaac_lab/README.md). The earlier [Isaac experiments](../simulation/isaac/README.md) retain the linkage and import development history.
 
 ## PCB And Electronics
 
 Domino uses an ESP32 DevKit as the controller and a PCA9685 as the twelve-way
-servo PWM layer. The receiver, logic supply, IMU, servo power path, and utility
-headers are kept accessible inside the central electronics cage.
+servo PWM layer. The receiver, logic supply, servo power path, and utility headers are accessible inside the electronics cage.
 
-The first Domino prototype reused the older SpotMicro ESP32 Nitro PCB. Adding
-the CRSF receiver was a small practical modification: receiver power, ground,
-and TX were routed into the ESP32 serial input used by the firmware. Domino
-PCB V1.2B keeps the same core architecture and adds plugs for the head, sound
-and antennas, relay control and current sensing. It has not yet been physically
-verified.
+PCB V1.2B integrates receiver, head, audio and antenna connections, servo relay control, and current sensing. The MPU6050 is mounted remotely in the head. See the [electronics guide](guides/pdf/Domino-DQ-03-Electronics-and-Wiring-PCB-V1.2B.pdf) for wiring.
 
 The manufacturing package and PCB screenshots are under
 [`hardware/pcb/domino-quadruped-pcb-v1.2b`](../hardware/pcb/domino-quadruped-pcb-v1.2b).
@@ -323,30 +299,13 @@ These are the files worth opening when reviewing the project:
 | [`simulation/isaac/prototypes/pin_linkage/domino_cad_linkage_builder.py`](../simulation/isaac/prototypes/pin_linkage/domino_cad_linkage_builder.py) | CAD pivot extraction and explicit closed-linkage construction for Isaac experiments. |
 | [`hardware/pcb/domino-quadruped-pcb-v1.2b`](../hardware/pcb/domino-quadruped-pcb-v1.2b) | The board package that connects the mechanical and firmware architecture to real hardware. |
 
-## What Is Complete And What Is Not
+## Release package
 
-### Strong current deliverables
-
-- A buildable ESP32/PlatformIO firmware project.
-- A reusable CRSF/ESP32 reader example and separate reader repository.
-- CAD-derived geometry, real assembly STEP exports, and PCB manufacturing files.
-- A twelve-servo mapping with trims, directions, and software travel limits.
-- Deterministic SIL scenarios using the production controller sources.
-- Domino Virtual Lab, a 3D CAD environment for pre-hardware input and mode testing.
-- Isaac import, closed-linkage, actuator, contact, and policy research tooling.
-
-### Still in progress
-
-- A measured BOM and complete wiring diagram.
-- Printed-part orientations, fasteners, bearings, inserts, and rod lengths.
-- A validated public build manual.
-- A fully validated closed-chain physics model for Domino Virtual Lab.
-- Dynamic balance and a robust learned locomotion policy.
-- Hardware validation of every mode across the full mechanical envelope.
-
-The honest status is part of the portfolio value: the repository shows the
-engineering process, including where a literal CAD import or a visually good
-simulation is not yet enough to claim physical correctness.
+- CAD v9 STEP exports and print files.
+- PCB V1.2B KiCad project and manufacturing files.
+- Firmware 0.8.32 and Studio desktop 0.5.10.
+- [Illustrated build guides and component lists](guides/README.md).
+- Production-controller SIL tests and Isaac Lab policy research.
 
 ## Suggested Review Path
 
@@ -367,7 +326,4 @@ Domino's mechanical direction is derived from the ESP32 quadruped work by
 [Tazer Technical](https://www.youtube.com/@TazerTechnical). That work was an
 important reference for the design direction and build experimentation.
 
-Domino remains a work-in-progress prototype. Test with the robot supported,
-servo power disconnected, and one subsystem at a time. Software limits and
-simulation reduce risk but do not replace mechanical inspection, correct
-wiring, current-capable power hardware, or an operator ready to remove power.
+For first power-up, follow [DQ-05 (PDF)](guides/pdf/Domino-DQ-05-Calibration-and-First-Power-Up-PCB-V1.2B.pdf) with the robot supported and physical power isolation available.

@@ -1,7 +1,7 @@
 # Domino LIVE companion protocol
 
-The LIVE companion is the fail-closed bridge between the browser's localhost
-relay and the physical robot. The browser never talks directly to a servo
+The LIVE companion is the fail-closed bridge between Studio's localhost
+relay and the physical robot. Studio never talks directly to a servo
 controller. The companion binds every operation to one negotiated engineering
 session and waits for a physical acknowledgement before reporting success.
 
@@ -14,7 +14,7 @@ armed motion authority; it is not a permanent heartbeat requirement for
 standalone Boxer operation.
 
 ```text
-Browser LIVE UI <-> ws://127.0.0.1:8770/control
+Studio LIVE UI <-> ws://127.0.0.1:8770/control
                          |
                  live-companion-adapter.mjs
                          |
@@ -116,10 +116,7 @@ Valid states are `unknown`, `disarmed`, `arming`, `armed`, `disarming`,
 
 The robot publishes telemetry at 10 Hz. `expected` is the pose accepted by the
 robot controller; `measured` comes only from physical feedback. The current
-hardware has IMU attitude but no servo encoders, so firmware sends a partial
-measured body pose and deliberately omits measured servo angles. LIVE can graph
-roll/pitch error but keeps the measured skeleton unavailable instead of copying
-commands and calling them feedback.
+head-mounted MPU6050 supplies measured body attitude. Servo output values are commanded angles; LIVE plots roll/pitch error using the measured attitude.
 
 ```json
 {
@@ -207,12 +204,12 @@ PC-to-robot messages use `type: "companion-command"` and one of these kinds:
 |---|---|---|
 | `safety` | Request state, arm, disarm, E-stop, reset E-stop | Physical state machine, drive-link prerequisite and latched E-stop |
 | `safety-heartbeat` | Armed-session watchdog | Disable outputs if not refreshed within 400 ms |
-| `manual-authority` | Grant/release a maximum 30 s browser lease | Unique token, armed state and one authority owner |
+| `manual-authority` | Grant/release a maximum 30 s Studio lease | Unique token, armed state and one authority owner |
 | `manual-control` | Bounded stand/careful/trot axes | Deadman, token, monotonic sequence and 250 ms neutral timeout |
 | `calibration` | Enter/exit bench mode, limited jog, save profile | Disarmed state, supported chassis, 5 deg/s and +/-10 deg jog bounds |
 | `gait` | Read, validate, persist or roll back a gait profile | Disarmed state, full bounds validation and atomic storage |
 
-Most commands include the validated browser envelope under `payload`. The
+Most commands include the validated Studio envelope under `payload`. The
 physical endpoint must validate it again; the companion is a second boundary,
 not a replacement for robot-side checks.
 
@@ -251,12 +248,12 @@ For each `safety-heartbeat`, return the same sequence:
 - No telemetry or command crosses a mismatched adapter/session boundary.
 - Arming requires disarmed state, fresh telemetry and a fresh failsafe-clear
   Boxer/ELRS controller frame with acceptable RF quality.
-- Browser manual control requires a robot acknowledgement before the PC assumes
+- Studio manual control requires a robot acknowledgement before the PC assumes
   authority. Loss of the token, lease, telemetry, controller, session, or
   deadman commands all locomotion and body-pose axes neutral within 250 ms.
 - The armed watchdog commands neutral and enters `watchdog` after 400 ms without
-  a browser safety heartbeat.
-- A robot-reported `fault` blocks arm and ordinary disarm. The browser shows the
+  a Studio safety heartbeat.
+- A robot-reported `fault` blocks arm and ordinary disarm. Studio shows the
   bounded robot reason and sends `acknowledge-fault` only from that state. For
   the firmware low-voltage cause, the ESP32 accepts acknowledgement only with a
   fresh power sample at or above its separate recovery threshold.
@@ -301,7 +298,7 @@ NVS slot, read back, checksum-validated, and selected only after verification;
 the other valid slot remains the rollback profile. Telemetry reports the active
 profile and persistent-profile capabilities to LIVE.
 
-Browser manual driving is guarded independently on the ESP32. Authority is
+Studio manual driving is guarded independently on the ESP32. Authority is
 granted only while armed with a healthy Boxer/ELRS link, is bound to one
 constant-time-compared token, and expires after at most 30 seconds. Frames must
 carry a strictly increasing sequence, eight finite bounded axes (`forward`,
@@ -318,7 +315,7 @@ Power fields are published independently when their physical source has a fresh
 verified sample. Domino PCB V1.2B supplies `power.timestampMs` and `voltageV`
 from its GPIO36 divider by default. `currentA` and `powerW` remain absent unless
 the optional current monitor is configured and valid; an absent sensor must not
-look like a zero-current robot. The browser derives average 4S cell voltage and
+look like a zero-current robot. Studio derives average 4S cell voltage and
 estimated charge percentage from `voltageV`; those derived values are not sent
 by the robot and are not individual balance-tap measurements.
 `diagnostics.powerMonitorOnline` and `diagnostics.powerSampleValid` distinguish

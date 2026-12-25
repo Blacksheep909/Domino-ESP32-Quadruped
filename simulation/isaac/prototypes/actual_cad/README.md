@@ -26,7 +26,7 @@ The wrapper is visual-only. It references the real CAD USD and applies a 0.001 s
 | Asset | Status |
 | --- | --- |
 | `simulation/usd/Domino_Quadruped.usd` | Real mesh CAD visual export; opens as 30 mesh prims, 0 rigid bodies, and 0 joints. |
-| `cad/step/combined/Domino_URDF_Parts_Combined_Final.step` | Combined CAD reference export for geometry inspection and re-export. |
+| [Historical combined STEP reference](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/a50810c89a2345e0e780cfde79cecaebea0a1452/cad/step/combined/Domino_URDF_Parts_Combined_Final.step) | Earlier CAD export retained in Git history, not required at runtime. |
 | `simulation/urdf/generated/Domino_URDF_Parts_Combined_Final_description/` | Generated URDF/STL export with named links and pivots; useful for topology and linkage mapping. |
 | `simulation/isaac/out/cad_floating/domino_four_12_floating_body.usd` | Older generated proxy physics scene; cube/sphere visuals and PhysX revolute constraints. |
 | `simulation/isaac/prototypes/pin_linkage/audit_domino_cad_linkage_visuals.py` | Current no-render audit for the runtime scene that attaches Domino STL mesh parts to the CAD-derived linkage proxy, verifies the known Domino triangle total, and verifies proxy visuals are hidden. |

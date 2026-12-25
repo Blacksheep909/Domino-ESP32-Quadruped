@@ -2,6 +2,7 @@
 
 For a new install, use the [latest Studio release](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). The notes below record older builds and are not current installation guidance.
 
+- [0.5.9](studio-release-0.5.9.md)
 - [0.5.8](studio-release-0.5.8.md)
 - [0.5.7](studio-release-0.5.7.md)
 - [0.5.6](studio-release-0.5.6.md)

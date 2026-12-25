@@ -1,57 +1,12 @@
-# Electronics Notes
+# Electronics reference
 
-Domino's electronics are built around a practical goal: reduce wiring uncertainty in a twelve-servo robot while keeping the control hardware accessible for testing, repair, and iteration.
+Build and wire the current PCB using [DQ-03 Electronics and Wiring (PDF)](guides/pdf/Domino-DQ-03-Electronics-and-Wiring-PCB-V1.2B.pdf), the [A2 Wiring Drawing (PDF)](guides/pdf/Domino-Wiring-Drawing-A2-PCB-V1.2B.pdf) and the [wire list (CSV)](guides/Domino-Wire-List-PCB-V1.2B.csv). Follow [DQ-05 first-use checks (PDF)](guides/pdf/Domino-DQ-05-Calibration-and-First-Power-Up-PCB-V1.2B.pdf) before enabling servo motion.
 
-> Work in progress: this document describes the current electronics architecture and PCB package. It is not yet a full wiring diagram or production assembly guide.
+The [PCB V1.2B package](../hardware/pcb/domino-quadruped-pcb-v1.2b/) contains the KiCad project, Gerbers, BOM, [connector map](../hardware/pcb/domino-quadruped-pcb-v1.2b/docs/connector-map.md) and [qualification limits](../hardware/pcb/domino-quadruped-pcb-v1.2b/docs/qualification-limits.md). The previous PCB is in the [archive](../hardware/pcb/archive/domino-quadruped-pcb-v1.1b/).
 
-## System Blocks
+## Firmware and measurement reference
 
-The current architecture includes:
-
-- ESP32 DevKit controller.
-- PCA9685 16-channel PWM servo driver.
-- CRSF/ExpressLRS receiver input.
-- External high-current servo power path.
-- Regulated logic power.
-- MPU6050 IMU.
-- Servo harnessing for twelve 270-degree servos.
-- Utility headers for sensors, receiver wiring, and bring-up experiments.
-
-## Evolution From SpotMicro Nitro
-
-The first Domino prototype reused the PCB direction from my earlier SpotMicro ESP32 Nitro build. That board collected the ESP32, PCA9685, power distribution, receiver wiring, and sensor/utility connections into one serviceable layout.
-
-For the initial Domino prototype, the CRSF/ExpressLRS receiver change was a wiring-level modification rather than a full PCB redesign. The receiver needed appropriate power, common ground, and its TX signal routed to the ESP32 serial RX input used by the firmware.
-
-That approach let the robot validate the CRSF firmware and mechanical packaging before committing to a new PCB revision.
-
-## Electronics Cage
-
-Domino uses a central electronics cage rather than a sealed body shell. The cage is a functional mechanical feature, not decoration.
-
-Design intent:
-
-- Keep the PCB visible and serviceable.
-- Protect the electronics inside the body rails.
-- Provide predictable cable routing for twelve servo leads.
-- Keep receiver and ESP32 access practical during testing.
-- Prevent the body from becoming wider than the leg motion envelope.
-
-![Domino electronics cage](images/domino-electronics-cage.jpg)
-
-This packaging choice matters because quadrupeds become wiring projects very quickly. A central cage makes failures easier to inspect and makes the robot's design decisions visible in photos and reviews.
-
-## Power And Servo Control
-
-The ESP32 controls behavior and state. The PCA9685 generates servo PWM. Servo power must be supplied separately from the ESP32 USB/logic power path.
-
-Bring-up checks:
-
-- ESP32, receiver, PCA9685, and servo power must share ground.
-- Servo voltage must match the selected servos.
-- The regulator/BEC must handle realistic servo current, including stall events.
-- One servo channel should be tested before all twelve servos are connected.
-- Mechanical horn alignment should be corrected physically before relying on software trims.
+CRSF uses UART2 at 420,000 baud. Servo PWM is 50 Hz with a 27 MHz PCA9685 oscillator; pulse conversion covers 500–2500 µs across the nominal 270-degree range, then applies per-joint limits. The current logical map and safety limits are in [leg_controller.cpp](../src/leg_controller.cpp) and [servo_calibration.cpp](../src/servo_calibration.cpp).
 
 ### Measured voltage and current-sensor support
 
@@ -95,15 +50,14 @@ Enable the commented `DOMINO_POWER_*` flags in `platformio.ini` only after:
 - Comparing voltage and current against independent bench instruments.
 - Verifying shunt dissipation, creepage, wiring, fuse, and connector ratings.
 
-Firmware 0.8.2 also uses the measured divider voltage with the configured
+The firmware also uses the measured divider voltage with the configured
 critical and recovery thresholds for its
 latched armed-state power fault. The defaults are 12.8 V sustained for 750 ms
 and 13.6 V to recover. Treat these as placeholders until the actual 4S pack,
 load sag, wiring loss, and desired cell minimum have been measured. The recovery
 threshold must remain higher than the critical threshold to provide hysteresis.
 
-The endpoint publishes each field independently: the built-in divider can
-populate voltage while current and watts honestly remain unavailable.
+The endpoint publishes each field independently; unavailable measurements must not be treated as zero.
 
 ### The two converters
 
@@ -127,13 +81,3 @@ GPIO23. The relay stays open at boot. It closes only when switch SA goes from lo
 to high with a live radio link and the robot stowed, or while Studio holds a
 drive or calibration session. Builds with the relay control switched off are
 refused, because the legs would have no power.
-
-## Domino PCB V1.2B
-
-![Domino PCB V1.2B](images/domino-pcb-v1.2b.jpg)
-
-The [board package](../hardware/pcb/domino-quadruped-pcb-v1.2b) has the KiCad project, the Gerber files, the parts list, the connector map and the board limits. [DQ-03](guides/pdf/Domino-DQ-03-Electronics-and-Wiring-PCB-V1.2B.pdf) shows how to build and wire it.
-
-The board has plugs for the head, sound and antennas, and places for the parts that used to be soldered in by hand. The board is design-checked, not yet bench-tested. [DQ-05](guides/pdf/Domino-DQ-05-Calibration-and-First-Power-Up-PCB-V1.2B.pdf) has the first-use checks.
-
-The previous board, V1.1B, is in the [archive](../hardware/pcb/archive/domino-quadruped-pcb-v1.1b).

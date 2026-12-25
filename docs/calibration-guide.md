@@ -1,142 +1,14 @@
-# Calibration Notes
+# Calibration reference
 
-> Work in progress: the LIVE wizard now provides the software workflow and
-> persistent firmware profile, but physical limits still need to be measured on
-> a supported robot with an E-stop in reach.
+Use [DQ-05 Calibration and First Power-Up (PDF)](guides/pdf/Domino-DQ-05-Calibration-and-First-Power-Up-PCB-V1.2B.pdf) for the illustrated Studio calibration workflow, leg and IMU direction checks, and commissioning.
 
-Calibration is critical on a servo quadruped. Small horn offsets or incorrect trim values can make multiple servos fight the linkage at the same time.
+## Firmware and Studio behavior
 
-## LIVE Calibration Wizard
+Logical joint identity and physical PCA9685 channel are separate. All 12 assignments must be unique. Channel and direction changes require confirmation. During a supported-robot jog session, only one output is energized at a time at 5 degrees/s. Removing support acknowledgement, leaving the page, unplugging USB or losing the two-second keepalive ends jogging and returns control to the radio-selected pose using the saved profile.
 
-Open **LIVE -> Calibration** for the guided five-step workflow. The profile
-stores four things for each stable logical joint:
+Only **SAVE TO ROBOT** changes the profile used at boot and in every radio or LIVE mode. Studio preserves unsaved changes locally; importing a profile does not activate it. Firmware requires the last read profile's `savedAt` revision on each write and rejects stale drafts. Successful saves are verified by readback. Normal firmware upload preserves NVS; full-chip erase does not. Export a profile before erasing or replacing the ESP32.
 
-- the physical PCA9685 output channel (0-15);
-- neutral offset;
-- normal or inverted direction;
-- conservative logical minimum and maximum travel.
-
-The logical joint and physical output are deliberately separate. For example,
-`FR Upper` remains the same 3D/mechanical joint even if its cable is moved from
-channel 4 to channel 6. This keeps its neutral and limits attached to the joint
-while the firmware routes the final PWM pulse to the configured output.
-
-Use **Edit channel map** from the Select Joint step. All 12 assignments must be
-unique. The editor highlights duplicate outputs, then presents a second review
-screen listing only the changed routes. Confirmation remains locked until the
-user acknowledges that an incorrect route can energize a different actuator.
-
-The channel map is safe to edit offline. Moving a real servo needs a **jog
-session** (the firmware calls it bench mode): a connected, disarmed robot, the
-"robot is supported" tick box, and the robot's acknowledgement. Only one output
-is energized at a time, at 5°/s. Changing to another mapped output turns the
-previous one fully off.
-
-### What the robot runs, and what Studio shows
-
-The robot's saved profile (in flash) is the only calibration it ever uses: at
-power-up, in every radio mode (stow, stand, tilt, walk) and in LIVE. Studio
-never changes it except through **SAVE TO ROBOT**.
-
-On each connection Studio reads that profile and shows it. Any edit you make
-(trim, direction, limits, wiring, an imported file) is an **unsaved change**:
-the bar at the top of the page says how many joints differ from the robot, with
-**SAVE TO ROBOT** and **DISCARD CHANGES** next to it. Unsaved changes are kept on
-this PC between sessions so nothing is lost, but the robot does not run them. A
-kept change that turns out to equal the robot's values is cleared automatically.
-
-### Jogging (Studio 0.4.3, firmware 0.8.22)
-
-1. Tick the safety box and press **START JOG SESSION**.
-2. The selected joint first moves to its center (saved center plus any unsaved
-   trim) at 5°/s. A long move here only means the leg was somewhere else, for
-   example folded in stow; it is not lost calibration. Selecting another joint
-   does the same for that joint.
-3. Use the trim buttons. Clicks are never dropped: if one is still on its way,
-   the newest target is sent as soon as the robot answers.
-4. Press **SAVE TO ROBOT**. With firmware 0.8.22 the jog session stays open
-   after a save (unless the channel map changed), so you can save joint by joint.
-
-Ending the session (leaving the page, unticking the box, unplugging USB, or two
-seconds without Studio's keepalive) hands the robot back to the radio. It
-immediately takes the radio-selected pose with its **saved** profile. Firmware
-0.8.21 and older left the outputs off and ignored the radio until a reboot,
-which looked as if calibration had been lost.
-
-Saving from the Review step without a jog session blinks the outputs off for one
-control tick; the radio pose then continues with the new profile.
-
-Before a profile can be sent, Studio must have read the current robot profile
-in that session. Firmware 0.8.15 and later require the read profile's `savedAt`
-revision on every write and reject a stale Studio draft. A successful save is
-read back from the robot. Normal Studio firmware upload preserves the ESP32 NVS
-partition; a full-chip erase does not. Export Robot Profile provides a portable
-JSON backup before any full-chip erase or hardware replacement.
-
-Browser calibration schema v1 files import as the default fixed wiring map and
-are rewritten as schema v2. Older binary NVS blobs do not match the v2 record
-size and safely fall back to the compiled wiring and calibration defaults.
-
-## Servo Centering
-
-The firmware treats 135 degrees as the electrical midpoint for the 270-degree servos.
-
-Before installing horns:
-
-1. Flash the firmware or a simple servo-centering sketch.
-2. Command each servo to 135 degrees.
-3. Install the horn as close as possible to mechanical neutral.
-4. Prefer mechanical re-clocking before large software trims.
-
-## Trim Values
-
-Compiled fallback trim constants live in:
-
-```text
-src/leg_controller.h
-```
-
-Example:
-
-```cpp
-static constexpr float FR_HIP_TRIM_DEG = -45.0f;
-```
-
-The LIVE profile layers its validated offsets, direction, limits, and physical
-channel routing over those fallbacks. It affects stand, stow, tilt, balance, and
-gait. Tune in a neutral stand pose with tilt, balance, and gait disabled.
-
-## Suggested Trim Order
-
-1. Lift the robot on a stand.
-2. Confirm the CRSF link is alive.
-3. Enter stand mode.
-4. Disable tilt, balance, and gait modes.
-5. Center all transmitter sticks.
-6. Adjust hip trims so the legs point symmetrically.
-7. Adjust upper/lower trims so the body sits level.
-8. Test stow.
-9. Test stand again.
-10. Repeat until transitions are smooth.
-
-## Healthy Behavior
-
-- Body is roughly level in stand.
-- Front legs mirror each other.
-- Rear legs mirror each other.
-- Feet land in predictable positions.
-- Stow transition does not kick the legs sideways.
-- Tilt returns to neutral cleanly when released.
-
-## Warning Signs
-
-- A servo buzzes loudly at neutral.
-- A linkage contacts a hard stop.
-- One side needs much larger trims than the other.
-- The body twists when entering stand.
-- A foot moves sideways during stow.
-
-If trims become extreme, stop and inspect horn clocking, servo orientation, channel mapping, and mechanical assembly before continuing.
+Legacy browser schema v1 imports with the default wiring map and is rewritten as schema v2. The electrical midpoint of each 270-degree servo is 135 degrees; prefer mechanical horn centering over extreme trims.
 
 ## Where is the robot's profile coming from? (firmware 0.8.19 and later)
 
@@ -178,28 +50,6 @@ with a saved calibration keeps it.
 and `DOMINO_BASELINE_CALIBRATION` in `live-calibration-state.js`) must stay
 identical; a test enforces it.
 
-### Before every save
+### Save behavior
 
-The confirmation dialog compares your values with what the robot holds and
-lists what the save changes. **Direction changes** (which flip a servo's turn
-direction, and decide roll and tilt) and **output channel changes** are shown
-in red and need a tick before the save is allowed; trims and limits save with
-one click. If you see hip directions flipping that you did not mean to change,
-cancel and import your last good profile instead.
-
-**IMPORT FILE…** never changes the robot by itself: it loads the file as unsaved
-changes and opens this dialog so you can save it or cancel.
-
-### Saving without bench mode (firmware 0.8.21 and later)
-
-A save only writes flash (the robot turns every output off first), so on firmware
-0.8.21 and later it needs neither bench mode nor the "robot is supported" checkbox.
-Older firmware still requires bench mode to save. If **SAVE TO ROBOT** is blocked,
-the reason is shown inside the dialog and the button stays disabled until it clears
-(for example: not connected, telemetry older than one second, robot not disarmed,
-another request pending, or, on older firmware, bench mode not active).
-When the robot is on defaults, Studio does **not** overwrite your last known
-profile with them. It loads that profile (or the last one read from a healthy
-robot) as unsaved changes: review it, then save it to the robot. The serial
-console also prints `Calibration source: ...` at boot. The hip, upper and lower
-trims in `src/leg_controller.h` are compiled in and apply under every profile.
+A save requires a connected, disarmed robot with fresh telemetry; it briefly disables outputs, then resumes the radio pose. When the robot falls back to defaults, Studio preserves the last healthy profile as unsaved changes for review rather than overwriting it. For firmware older than 0.8.21, saving requires bench mode.

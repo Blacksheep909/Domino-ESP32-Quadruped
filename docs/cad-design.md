@@ -2,26 +2,11 @@
 
 Domino is built around a carbon-and-printed composite structure, modular 3-DoF legs, and a serviceable central electronics cage. The CAD files are included because the mechanical design is a major part of the project: firmware geometry, servo calibration, electronics packaging, and simulation work all depend on the physical layout.
 
-> Work in progress: these CAD exports are reference files. They are suitable for inspection, measurement, and adaptation, but they are not yet a complete manufacturing package. Servo fit, fastener sizes, rod lengths, print tolerances, and safe joint travel still need builder-side validation.
+> CAD v9 is design-checked; check print fit and safe joint travel on the physical assembly.
 
-## Included STEP Exports
+## CAD downloads
 
-The STEP files live under [`cad/step`](../cad/step).
-
-**Current CAD:** The [CAD download index](../cad/README.md) lists the full assembly, the separate leg STEP files and the STL print files. The stress analysis of the generative knee bracket is in [`cad/fea_generative_bracket`](../cad/fea_generative_bracket). The table below lists the older exports used by the URDF and simulation work.
-
-| File | Role |
-| --- | --- |
-| [`cad/step/assembly/Domino_URDF_Parts.step`](../cad/step/assembly/Domino_URDF_Parts.step) | Full assembly export for viewing the complete robot. |
-| [`cad/step/combined/Domino_URDF_Parts_Combined.step`](../cad/step/combined/Domino_URDF_Parts_Combined.step) | Combined geometry export from the CAD-to-URDF trail. |
-| [`cad/step/combined/Domino_URDF_Parts_Combined_Final.step`](../cad/step/combined/Domino_URDF_Parts_Combined_Final.step) | Earlier combined reference used by the simulation work. |
-| [`cad/step/parts/Body.step`](../cad/step/parts/Body.step) | Central body and electronics cage. |
-| [`cad/step/parts/FL.step`](../cad/step/parts/FL.step) | Front-left leg module. |
-| [`cad/step/parts/FR.step`](../cad/step/parts/FR.step) | Front-right leg module. |
-| [`cad/step/parts/BL.step`](../cad/step/parts/BL.step) | Back-left leg module. |
-| [`cad/step/parts/BR.step`](../cad/step/parts/BR.step) | Back-right leg module. |
-
-Start with the full assembly in the CAD download index to inspect the build. Use the individual body and leg files when checking mirrored geometry, servo orientation, linkage clearance, and packaging changes.
+Use the [current CAD v9 download index](../cad/README.md) for the full assembly, left and right leg STEP files, printable STL files, and regeneration sources. The [generative knee bracket study](../cad/fea_generative_bracket/) contains the stress-analysis inputs and results. Mechanical assembly is illustrated in [DQ-02 (PDF)](guides/pdf/Domino-DQ-02-Mechanical-Assembly-CAD-v9.pdf).
 
 ## Design Intent
 
@@ -51,7 +36,7 @@ The central chassis can be treated as a composite cage:
 - Leg motion remains the dominant packaging constraint rather than body width.
 - Body, leg, electronics, and carbon-member changes can be iterated separately.
 
-This modularity is why the repo includes separate body and corner-leg STEP files instead of only a single monolithic assembly.
+This modularity is reflected in the full assembly and mirrored leg exports.
 
 ## Firmware Relationship
 

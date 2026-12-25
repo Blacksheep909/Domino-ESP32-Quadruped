@@ -87,6 +87,13 @@ I built **Quadruped Studio** so I could see what the robot was doing and tune it
 
 Mechanical design for a closed-linkage leg, PCB design, embedded C++ firmware on the ESP32, an RF control protocol parser (CRSF), power and servo safety, calibration and persistence design, kinematics, and a full desktop engineering tool in JavaScript with automated tests for the app and firmware.
 
+## Project downloads
+
+- [CAD and individual STEP/STL files](cad/) · [All print files (ZIP)](cad/print/Domino-CAD-v9-Print-Files.zip)
+- [PCB V1.2B design and fabrication files](hardware/pcb/domino-quadruped-pcb-v1.2b/)
+- [Firmware 0.8.32 deployment package](firmware/0.8.32/)
+- [Build guide PDFs and BOM](#build-guides)
+
 ## Get started
 
 1. Download **Domino Quadruped Studio 0.5.10** from the [releases page](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). Simulation works offline with no robot attached.
@@ -141,7 +148,7 @@ npm run desktop:start
 | **Wire list** | All 87 leads | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/Domino-Wire-List-PCB-V1.2B.csv) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/Domino-Wire-List-PCB-V1.2B.csv) |
 | **Screw list** | Every screw, with its step, length and nut | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/Domino-Fastener-List-CAD-v9.csv) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/Domino-Fastener-List-CAD-v9.csv) |
 
-All of them are also in one file, `Domino-Manual-Pack-PCB-V1.2B.zip`, on the releases page. The parts for one robot cost about USD 625 before tax and shipping: see the [cost overview](docs/cost-overview.md).
+[Download all five guides, wiring drawing and lists (ZIP)](docs/guides/Domino-Manual-Pack-PCB-V1.2B.zip). The parts for one robot cost about USD 625 before tax and shipping: see the [cost overview](docs/cost-overview.md).
 
 > **Status:** PCB V1.2B, CAD v9 and firmware 0.8.32 are design-checked, not yet bench-tested. Do the first-use checks in DQ-05 from a current-limited bench supply before you connect a battery.
 

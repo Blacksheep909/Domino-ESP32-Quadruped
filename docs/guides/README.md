@@ -15,6 +15,8 @@ For the Domino PCB V1.2B, CAD v9, firmware 0.8.32 and Studio 0.5.10. PCB V1.2B i
   </tr>
 </table>
 
+[Download the full manual pack (ZIP)](Domino-Manual-Pack-PCB-V1.2B.zip)
+
 **Downloadable lists (CSV)**
 
 | List | What it covers | View | Download |

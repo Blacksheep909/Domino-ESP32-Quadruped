@@ -15,7 +15,7 @@ To download a file, open it on GitHub and use the **Download raw file** button. 
 | [`step/latest/Domino_v9_full_robot.step`](step/latest/Domino_v9_full_robot.step) | **Complete robot:** frame, head, switch bracket, speaker mount and all four legs in place (37 MB). |
 | [`step/latest/Domino_v9_leg_right.step`](step/latest/Domino_v9_leg_right.step) | One right leg. Front right and back right use the same parts. |
 | [`step/latest/Domino_v9_leg_left.step`](step/latest/Domino_v9_leg_left.step) | One left leg, the mirror of the right one. |
-| [`print/`](print/) | One STL per printed part, with its flat side on the print bed. |
+| [`print/`](print/) | One STL per printed part. [Download them all (ZIP)](print/Domino-CAD-v9-Print-Files.zip). |
 | [`source/`](source/) | The scripts that make and check these files. |
 
 "v9" is the version of the whole robot. It uses the v10 legs from the v8 robot.

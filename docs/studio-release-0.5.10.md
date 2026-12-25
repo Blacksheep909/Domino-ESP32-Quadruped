@@ -10,11 +10,11 @@ This release goes with **PCB V1.2B**: new board files, new build guides, final v
 | `Domino-Quadruped-Studio-0.5.10-Windows-x64.exe` or `.zip` | Studio for Windows, 64-bit. Not signed |
 | `Domino-Quadruped-Studio-0.5.10-macOS-arm64.dmg` or `.zip` | Studio for Macs with Apple silicon. Not notarized: [first start](quadruped-studio.md#macos-apple-silicon) |
 | `Domino-Quadruped-Studio-0.5.10-Linux-x86_64.AppImage` or `.tar.gz` | Studio for Linux, 64-bit. New: [how to run it](quadruped-studio.md#linux-x86_64) |
-| `Domino-Manual-Pack-PCB-V1.2B.zip` | The five guides, the A2 wiring drawing and the lists. Each PDF is also there on its own |
-| `Domino-PCB-V1.2B-Gerbers.zip`, `Domino-PCB-V1.2B-KiCad-Project.zip` | Order the board, or edit it |
-| `Domino-CAD-v9-*` | STEP files and print files |
-| `Domino-Firmware-0.8.32-PCB-V1.2B.zip` | Ready-made firmware images. Studio builds and loads the firmware itself, so most people do not need them |
-| `SHA256SUMS.txt`, `release-manifest.json` | Checksums, and what each file was made from |
+| [Build guides](guides/) | Five PDFs, A2 wiring drawing, lists and manual ZIP |
+| [PCB V1.2B](../hardware/pcb/domino-quadruped-pcb-v1.2b/) | Gerbers and editable KiCad project |
+| [CAD v9](../cad/) | STEP files and print files |
+| [Firmware 0.8.32](../firmware/0.8.32/) | Ready-made firmware images. Studio builds and loads the firmware itself |
+| [Release record](release-records/0.5.10/) | Checksums and original manifest |
 
 The `.yml` and `.blockmap` files are for the updater in Studio.
 

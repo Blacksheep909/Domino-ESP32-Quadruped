@@ -12,7 +12,7 @@
 | [docs/assembly.md](docs/assembly.md) | Build order in short |
 | [docs/BOM.csv](docs/BOM.csv) | Parts on the board |
 | [`gerbers/`](gerbers/) | Order the board from this zip: 2 layers, 1.6 mm, **2 oz copper** |
-| [`kicad/`](kicad/) | Editable project. Open `Domino_V1.2B.kicad_pro` |
+| [`kicad/`](kicad/) | Editable project. [Download the project (ZIP)](Domino-PCB-V1.2B-KiCad-Project.zip). Open `Domino_V1.2B.kicad_pro`. |
 | [`previews/`](previews/) | Board pictures and the schematic as a PDF |
 
 ## Power
@@ -31,7 +31,7 @@ Load-test the LM2596 before you fit F2: it runs from 6.5 V, and its data sheet s
 
 ## Firmware
 
-Use firmware 0.8.32. Firmware 0.8.31 and earlier does not run this board: it never switches the servo relay on.
+Use [firmware 0.8.32](../../../firmware/0.8.32/). Firmware 0.8.31 and earlier does not run this board: it never switches the servo relay on.
 
 | Build | For |
 | --- | --- |

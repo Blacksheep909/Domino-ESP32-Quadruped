@@ -1,0 +1,1124 @@
+{
+"XT60.+": {
+"w": 5.5,
+"h": 5.5,
+"square": false,
+"drill": 2.7
+},
+"XT60.-": {
+"w": 5.5,
+"h": 5.5,
+"square": false,
+"drill": 2.7
+},
+"SWITCH.C": {
+"w": 4.4,
+"h": 4.4,
+"square": false,
+"drill": 2.2
+},
+"SWITCH.NO": {
+"w": 4.4,
+"h": 4.4,
+"square": false,
+"drill": 2.2
+},
+"SWITCH.LED+": {
+"w": 1.7,
+"h": 1.7,
+"square": true,
+"drill": 0.9
+},
+"SWITCH.LED-": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.9
+},
+"CURRENT-SENSOR.IN+": {
+"w": 2.4994,
+"h": 2.4994,
+"square": true,
+"drill": 1.199
+},
+"CURRENT-SENSOR.IN-": {
+"w": 2.4994,
+"h": 2.4994,
+"square": false,
+"drill": 1.199
+},
+"CURRENT-SENSOR.VCC": {
+"w": 1.3995,
+"h": 1.3995,
+"square": true,
+"drill": 1.001
+},
+"CURRENT-SENSOR.S": {
+"w": 1.3995,
+"h": 1.3995,
+"square": false,
+"drill": 1.001
+},
+"CURRENT-SENSOR.GND": {
+"w": 1.3995,
+"h": 1.3995,
+"square": false,
+"drill": 1.001
+},
+"V-SENSOR.VIN": {
+"w": 4.0,
+"h": 4.0,
+"square": true,
+"drill": 0.914
+},
+"V-SENSOR.GND(in)": {
+"w": 4.0,
+"h": 4.0,
+"square": true,
+"drill": 0.914
+},
+"V-SENSOR.S": {
+"w": 2.3,
+"h": 2.3,
+"square": false,
+"drill": 0.914
+},
+"V-SENSOR.VCC": {
+"w": 2.3,
+"h": 2.3,
+"square": false,
+"drill": 0.914
+},
+"V-SENSOR.GND": {
+"w": 2.3,
+"h": 2.3,
+"square": false,
+"drill": 0.914
+},
+"SZBK07 BATTERY POWER.+": {
+"w": 5.0,
+"h": 5.0,
+"square": false,
+"drill": 4.0
+},
+"SZBK07 BATTERY POWER.-": {
+"w": 5.0,
+"h": 5.0,
+"square": true,
+"drill": 4.0
+},
+"SZBK07 OUT.+": {
+"w": 5.0,
+"h": 5.0,
+"square": false,
+"drill": 4.0
+},
+"SZBK07 OUT.-": {
+"w": 5.0,
+"h": 5.0,
+"square": true,
+"drill": 4.0
+},
+"V-REGULATOR.IN+": {
+"w": 2.4999,
+"h": 2.4999,
+"square": true,
+"drill": 1.5
+},
+"V-REGULATOR.IN-": {
+"w": 2.4999,
+"h": 2.4999,
+"square": true,
+"drill": 1.5
+},
+"V-REGULATOR.OUT+": {
+"w": 2.4999,
+"h": 2.4999,
+"square": true,
+"drill": 1.5
+},
+"V-REGULATOR.OUT-": {
+"w": 2.4999,
+"h": 2.4999,
+"square": true,
+"drill": 1.5
+},
+"RELAY.IN": {
+"w": 1.7,
+"h": 3.0,
+"square": false,
+"drill": 0.9
+},
+"RELAY.VCC": {
+"w": 1.7,
+"h": 3.0,
+"square": false,
+"drill": 0.9
+},
+"RELAY.GND": {
+"w": 1.7,
+"h": 3.0,
+"square": false,
+"drill": 0.9
+},
+"RELAY.COM": {
+"w": 3.0,
+"h": 3.0,
+"square": false,
+"drill": 1.2
+},
+"RELAY.NO": {
+"w": 3.0,
+"h": 3.0,
+"square": false,
+"drill": 1.2
+},
+"RELAY.NC": {
+"w": 3.0,
+"h": 3.0,
+"square": false,
+"drill": 1.2
+},
+"SERVO.-": {
+"w": 3.6,
+"h": 3.6,
+"square": true,
+"drill": 2.1
+},
+"SERVO.+": {
+"w": 3.6,
+"h": 3.6,
+"square": false,
+"drill": 2.1
+},
+"C3.1": {
+"w": 2.4,
+"h": 2.4,
+"square": true,
+"drill": 1.1
+},
+"C3.2": {
+"w": 2.4,
+"h": 2.4,
+"square": false,
+"drill": 1.1
+},
+"ESP32.3.3V": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.EN": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO36": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO39": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO34": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO35": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO32": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO33": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO25": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO26": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO27": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO14": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO12": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GND": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO13": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO9": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO10": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO11": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.5V": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GND.3": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO23": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO22": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO1": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO3": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO21": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GND.2": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO19": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO18": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO5": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO17": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO16": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO4": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO0": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO2": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO15": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO8": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO7": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"ESP32.GPIO6": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.914
+},
+"PCA9685 left.GND": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 left.OE": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 left.SCL": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 left.SDA": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 left.VCC": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 left.V+": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 right.GND": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 right.OE": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 right.SCL": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 right.SDA": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 right.VCC": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 right.V+": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 1.016
+},
+"PCA9685 PWM pad.0": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.1": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.2": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.3": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.4": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.5": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.6": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.7": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.8": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.9": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.10": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.11": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.12": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.13": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.14": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"PCA9685 PWM pad.15": {
+"w": 1.778,
+"h": 1.778,
+"square": false,
+"drill": 1.0
+},
+"CRSF.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"CRSF.5V": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"CRSF.RX": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"CRSF.TX": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"IBUS.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"IBUS.5V": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"IBUS.S": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"BUZZER.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"BUZZER.3V3": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"BUZZER.S": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"SONAR A.5V": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"SONAR A.TRG": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"SONAR A.ECH": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"SONAR A.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"SONAR B.5V": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"SONAR B.TRG": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"SONAR B.ECH": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"SONAR B.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"EYE 1.3V3": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"EYE 1.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"EYE 1.SDA": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"EYE 1.SCL": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"GYRO.3V3": {
+"w": 1.8,
+"h": 1.4,
+"square": true,
+"drill": 1.0
+},
+"GYRO.GND": {
+"w": 1.8,
+"h": 1.4,
+"square": false,
+"drill": 1.0
+},
+"GYRO.SDA": {
+"w": 1.8,
+"h": 1.4,
+"square": false,
+"drill": 1.0
+},
+"GYRO.SCL": {
+"w": 1.8,
+"h": 1.4,
+"square": false,
+"drill": 1.0
+},
+"DEPTH.3V3": {
+"w": 1.8,
+"h": 1.4,
+"square": true,
+"drill": 1.0
+},
+"DEPTH.GND": {
+"w": 1.8,
+"h": 1.4,
+"square": false,
+"drill": 1.0
+},
+"DEPTH.SDA": {
+"w": 1.8,
+"h": 1.4,
+"square": false,
+"drill": 1.0
+},
+"DEPTH.SCL": {
+"w": 1.8,
+"h": 1.4,
+"square": false,
+"drill": 1.0
+},
+"DEPTH.INT": {
+"w": 1.8,
+"h": 1.4,
+"square": false,
+"drill": 1.0
+},
+"DEPTH.LPn": {
+"w": 1.8,
+"h": 1.4,
+"square": false,
+"drill": 1.0
+},
+"EYE 2.3V3": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"EYE 2.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"EYE 2.SDA": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"EYE 2.SCL": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"AUX I2C.3V3": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"AUX I2C.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"AUX I2C.SDA": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"AUX I2C.SCL": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"AMP.LRC": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"AMP.BCK": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"AMP.DIN": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"AMP.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"AMP.5VA": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"ANTENNAS.5VA": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"ANTENNAS.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"ANTENNAS.GND.2": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"ANTENNAS.5VA.2": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"5VA IN.+": {
+"w": 3.0,
+"h": 3.0,
+"square": false,
+"drill": 1.7
+},
+"5VA IN.-": {
+"w": 3.0,
+"h": 3.0,
+"square": true,
+"drill": 1.7
+},
+"FEET.3V3": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"FEET.F1": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"FEET.F2": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"FEET.F3": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"FEET.F4": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"FEET.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"SPARE IO.3V3": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"SPARE IO.IO5": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"SPARE IO.I15": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"SPARE IO.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"PWR.5V": {
+"w": 1.4,
+"h": 1.8,
+"square": true,
+"drill": 1.0
+},
+"PWR.GND": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"PWR.3V3": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"PWR.GND.2": {
+"w": 1.4,
+"h": 1.8,
+"square": false,
+"drill": 1.0
+},
+"R1.1": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R1.2": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R2.1": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R2.2": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R4.1": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R4.2": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R5.1": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R5.2": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R6.1": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R6.2": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R7.1": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R7.2": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R8.1": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R8.2": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R9.1": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R9.2": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R3.1": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"R3.2": {
+"w": 1.7,
+"h": 1.7,
+"square": false,
+"drill": 0.8
+},
+"C1.1": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.8
+},
+"C1.2": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.8
+},
+"C2.1": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.8
+},
+"C2.2": {
+"w": 1.6,
+"h": 1.6,
+"square": false,
+"drill": 0.8
+}
+}

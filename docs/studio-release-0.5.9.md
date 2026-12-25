@@ -12,7 +12,7 @@ The newest robot geometry: redesigned v10 leg parts in the 3D robot, the Isaac L
 - The Isaac Lab robot uses the same parts. It stands and walks the same as with the v9 legs, using the walking policy in this release.
 
 ### CAD downloads
-- New STEP files for the full robot (v8) and for the left and right legs are in [`cad/step/latest`](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/tree/main/cad/step/latest).
+- New STEP files for the full robot (v8) and for the left and right legs are in [`cad/step/archive/body-v8-leg-v10`](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/tree/main/cad/step/archive/body-v8-leg-v10).
 
 The v10 parts have been checked for clashes and in simulation, but not load tested on a real robot yet.
 

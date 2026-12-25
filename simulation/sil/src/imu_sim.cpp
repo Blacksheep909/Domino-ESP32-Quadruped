@@ -1,4 +1,5 @@
 #include "imu.h"
+#include "imu_mount.h"
 
 #include "sim_imu.h"
 
@@ -30,7 +31,12 @@ void imuInit() {
   gImuState.online = true;
   gImuState.has_sample = true;
   lastValidSampleMs = millis();
+  // Level robot, in the sensor frame of the selected mounting.
+#if DOMINO_IMU_MOUNT_HEAD
+  simSetImuGravity(0.0f, -1.0f, 0.0f);
+#else
   simSetImuGravity(-1.0f, 0.0f, 0.0f);
+#endif
   Serial.println("SIL IMU initialized.");
 }
 

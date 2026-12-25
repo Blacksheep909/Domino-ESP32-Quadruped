@@ -1,0 +1,33 @@
+Step in DQ-02,Where,Screw,Per fitting,Fittings,Whole robot,Goes in from,Held by,"Washers, whole robot"
+Fit the hip servo,Hip servo ears to the end of the hub,"Servo bag screw, 13 mm long at most",4,4,16,End of the hub,The plastic of the hub,16
+Fit the two drive servos,"Drive servo ears to the hub, 4 each",M3 x 30,8,4,32,Outer side,Nyloc nut,64
+Build the pivot and upper leg (lower),Knee clamp onto the tube,M3 x 18,1,4,4,Outer side,Nyloc nut,8
+Build the pivot and upper leg (lower),Rod clamp onto the tube,M3 x 18,1,4,4,Inner side,Nyloc nut,8
+Build the pivot and upper leg (lower),Pivot in the fork of the rod clamp,M3 x 30,1,4,4,Inner side,Nyloc nut,8
+Fit upper leg (upper),"Servo clamp to the horn, inside the tube socket",M3 x 8 countersunk,1,4,4,Open end of the tube socket,Thread in the horn,0
+Fit upper leg (upper),Servo clamp onto the tube,M3 x 20,1,4,4,Outer side,Nyloc nut,8
+Fit upper leg (upper),Knee clamp onto the tube,M3 x 18,1,4,4,Outer side,Nyloc nut,8
+Fit the pivot,Through the bearing and the servo clamp,M3 x 18,1,4,4,Outer side,Thread in the servo shaft,0
+Fit the drive arm,"Drive arm, lower hole",M3 x 18,1,4,4,Outer side,Thread in the servo shaft,4
+Fit the drive arm,"Drive arm, middle hole",M3 x 18,1,4,4,Outer side,Thread in the horn,4
+Fit the push rod,Push rod to the drive arm,M3 x 20,1,4,4,Outer side,Nyloc nut,4
+Fit the push rod,Push rod to the pivot,M3 x 20,1,4,4,Outer side,Nyloc nut,4
+Build the lower leg,Knee bracket onto the lower leg tube,M3 x 18,2,4,8,Outer side,Nyloc nut,16
+Join the knee,Bracket to the knee clamp of upper leg (upper),M3 x 40,1,4,4,Outer side,Nyloc nut,8
+Join the knee,Bracket to the knee clamp of upper leg (lower),M3 x 40,1,4,4,Outer side,Nyloc nut,8
+Join the two plates,Front end plate to the face plate,M3 x 20 countersunk,6,1,6,Rear,The plastic of the face plate,0
+Fit the antenna servos,Lower ear of each antenna servo,Screw from the MG90S bag,2,1,2,Middle of the head,The plastic of the face plate,0
+Fit the antennas,"Horn arm to the antenna, 2 each",Small screw from the MG90S bag,4,1,4,Outer side,The horn,0
+Fit the antennas,"Horn to the servo shaft, 1 each",Centre screw from the MG90S bag,2,1,2,Outer side,Thread in the servo shaft,0
+Slide the parts onto the rails,Front clamps on the top rails,M3 x 18,2,1,2,Above,Nyloc nut,4
+Slide the parts onto the rails,Front and rear clamps on the bottom rails,M3 x 18,4,1,4,Below,Nyloc nut,8
+Fit the power switch,Switch bracket and the rear clamps on the top rails,M3 x 20,2,1,2,Above,Nyloc nut,2
+Fit the legs,"End plate, lower hole at the hip servo",M3 x 18,1,4,4,Side away from the leg,Thread in the servo shaft,4
+Fit the legs,"End plate, upper hole at the hip servo",M3 x 18,1,4,4,Side away from the leg,Thread in the horn,4
+Fit the legs,"End plate at the other end of the hub, lower hole",M3 x 14,1,4,4,Side away from the leg,The plastic of the end plate,0
+Fit the PCB to the top plate,"Top plate, spacer and PCB",M3 x 18,4,1,4,Above,Nylon nut,4
+Fit the top plate,Top plate and the top middle clamps,M3 x 30,4,1,4,Above,Nyloc nut,8
+Fit the motion sensor,Keeper and carrier to the two jaws,M3 x 10,4,1,4,Below,The plastic of the jaws,0
+Fit the depth sensor to its cradle,Depth sensor to its cradle,M2 x 5,2,1,2,Front,The plastic of the cradle,0
+Fit the eyes,Bezel to the face plate,M2.5 x 6 button head,6,1,6,Front,The plastic of the face plate,0
+Fit the lower plate,Lower plate and the bottom middle clamps,M3 x 30,4,1,4,Below,Nyloc nut,8

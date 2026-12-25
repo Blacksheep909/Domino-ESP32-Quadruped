@@ -86,6 +86,7 @@ DroidReaction droidReactionStep(DroidReactionState &state, const DroidReactionIn
 #include "droid_voice.h"
 #include "personality.h"
 #include "imu.h"
+#include "imu_mount.h"
 
 static DroidReaction gLastEvent = DroidReaction::None;
 
@@ -100,16 +101,18 @@ void droidReactionsUpdate(uint32_t nowMs) {
   DroidReactionInput input = {};
   input.nowMs = nowMs;
   input.fresh = gImuState.online && gImuState.has_sample && imuSampleFresh(nowMs);
-  // Same sensor-to-body mapping as the balance mode and the policy runner:
-  // forward = +ay, left = +az, up = -ax.
-  input.forwardG = gImuState.ay_g_filt;
-  input.leftG = gImuState.az_g_filt;
-  input.upG = -gImuState.ax_g_filt;
-  input.rollRateDps = gImuState.gy_dps;
-  input.pitchRateDps = gImuState.gz_dps;
+  // Same sensor-to-body mapping as the balance mode and the policy runner.
+  const ImuBodyAxes accel =
+      imuToBody(gImuState.ax_g_filt, gImuState.ay_g_filt, gImuState.az_g_filt);
+  const ImuBodyAxes gyro = imuToBody(gImuState.gx_dps, gImuState.gy_dps, gImuState.gz_dps);
+  input.forwardG = accel.forward;
+  input.leftG = accel.left;
+  input.upG = accel.up;
+  input.rollRateDps = gyro.forward;
+  input.pitchRateDps = gyro.left;
   const DroidReaction reaction = droidReactionStep(state, input);
   if (reaction != DroidReaction::None) gLastEvent = reaction;
-  if (!personalitySoundAllowed()) return;  // owner turned emotes & sounds off
+  if (!personalitySoundAllowed()) return;  // emotes & sounds are turned off
   switch (reaction) {
     case DroidReaction::Pushed: droidVoicePlay(DROID_EMOTE_PUSHED); break;
     case DroidReaction::Fallen: droidVoicePlay(DROID_EMOTE_FALLEN); break;

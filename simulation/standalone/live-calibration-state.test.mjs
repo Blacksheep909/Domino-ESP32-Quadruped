@@ -18,6 +18,7 @@ import {
   calibrationChannelMapIssues,
   calibrationProfileJson,
   createCalibrationBenchCommand,
+  calibrationChangeSummary,
   createLiveCalibrationProfile,
   createLiveCalibrationState,
   forgetRobotCalibrationProfile,
@@ -123,23 +124,17 @@ test("the CAD basis has one hip direction, but the installed baseline inverts th
     .every((joint) => joint.minimumDeg === -30 && joint.maximumDeg === 30));
 });
 
-test("the Studio baseline is exactly the verified profile and matches the firmware table", () => {
-  const good = parseCalibrationProfileJson(JSON.stringify({
-    schemaVersion: 2, robot: "domino-esp32-quadruped", savedAt: 1791620392254,
-    joints: [[0, 0, -1], [1, 4, -1], [2, 0, -1], [3, 12, 1], [4, 0, 1], [15, 0, 1],
-      [14, 0, -1], [7, -6, -1], [8, 6, -1], [9, 12, 1], [10, -3, 1], [11, 12, 1]]
-      .map(([channel, offsetDeg, direction]) => ({
-        logicalChannel: channel, channel, offsetDeg, direction,
-        minimumDeg: LIVE_CALIBRATION_JOINTS.find((j) => j.channel === channel).joint === "shoulder" ? -30 : -45,
-        maximumDeg: LIVE_CALIBRATION_JOINTS.find((j) => j.channel === channel).joint === "shoulder" ? 30 : 45,
-      })),
-  }));
+test("the Studio baseline carries no horn trims and matches the firmware table", () => {
+  // Trims belong to one robot's servo horns. A new robot must start from zero.
   const defaults = createLiveCalibrationProfile();
-  for (const joint of good.joints) {
-    const actual = defaults.joints.find((candidate) => candidate.logicalChannel === joint.logicalChannel);
-    assert.equal(actual.offsetDeg, joint.offsetDeg, `offset ch${joint.logicalChannel}`);
-    assert.equal(actual.direction, joint.direction, `direction ch${joint.logicalChannel}`);
-    assert.equal(actual.channel, joint.channel, `channel ch${joint.logicalChannel}`);
+  const directions16 = new Map([[0, -1], [1, -1], [2, -1], [3, 1], [4, 1], [15, 1],
+    [14, -1], [7, -1], [8, -1], [9, 1], [10, 1], [11, 1]]);
+  assert.equal(defaults.joints.length, 12);
+  for (const joint of defaults.joints) {
+    const ch = joint.logicalChannel;
+    assert.equal(joint.offsetDeg, 0, `offset ch${ch}`);
+    assert.equal(joint.direction, directions16.get(ch), `direction ch${ch}`);
+    assert.equal(joint.channel, ch, `channel ch${ch}`);
   }
 
   // The same numbers must be compiled into the firmware default profile.
@@ -756,7 +751,8 @@ test("unsaved browser edits are never replaced when the robot reports defaults",
 
 // --- Pre-send change summary: tonight's mistake (sending a defaults-based draft over the good profile) must be loud ---
 test("the pre-send summary flags hip direction flips and zeroed trims against the robot's profile", () => {
-  const robot = originState.createLiveCalibrationProfile();           // the verified baseline
+  const robot = originState.createLiveCalibrationProfile();
+  for (const joint of robot.joints) joint.offsetDeg = 5;              // a calibrated robot
   const draft = originState.createLiveCalibrationProfile();
   for (const joint of draft.joints) {
     joint.offsetDeg = 0;                                              // restore-defaults style draft
@@ -767,8 +763,8 @@ test("the pre-send summary flags hip direction flips and zeroed trims against th
   assertOrigin.deepEqual(summary.directionChanges.map((c) => c.label.match(/CH\d+/)[0]).sort(), ["CH0", "CH14"]);
   assertOrigin.equal(summary.directionChanges.find((c) => /CH0\)/.test(c.label)).from, "-");
   assertOrigin.equal(summary.directionChanges.find((c) => /CH0\)/.test(c.label)).to, "+");
-  assertOrigin.ok(summary.offsetChanges.length >= 5, "the baseline trims being zeroed is listed");
-  assertOrigin.ok(summary.total >= 7);
+  assertOrigin.equal(summary.offsetChanges.length, 12, "every trim being zeroed is listed");
+  assertOrigin.equal(summary.total, 12, "one entry per changed joint");
 });
 
 test("the pre-send summary reports no changes for an identical profile and cannot compare without a robot read", () => {
@@ -929,4 +925,13 @@ test("a newer imported file, or one with no save time against an unsaved robot, 
   fresh.dirty = true;
   fresh.importedFile = { name: "any.json", savedAt: 1 };
   assert.equal(calibrationImportRollback(fresh), null, "a robot with no saved profile cannot be rolled back");
+});
+
+test("the save dialog names each output like the joint map does", () => {
+  const robot = createLiveCalibrationProfile();
+  const draft = structuredClone(robot);
+  draft.joints.forEach((joint) => { joint.offsetDeg += 1; });
+  const shown = calibrationChangeSummary(robot, draft).offsetChanges.map((change) => change.label).sort();
+  assert.deepEqual(shown, LIVE_CALIBRATION_OUTPUTS.map(({ label, channel }) => `${label} (CH${channel})`).sort());
+  assert.ok(shown.includes("FL Lower (CH1)") && shown.includes("FL Upper (CH2)"));
 });

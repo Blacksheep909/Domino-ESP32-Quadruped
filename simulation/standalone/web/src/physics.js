@@ -1,7 +1,7 @@
 import RAPIER from "@dimforge/rapier3d-compat";
 import * as THREE from "three";
 
-import { batteryPacks, dominoMassModel } from "./domino-config.js";
+import { batteryPacks, dominoMassModel, facePayload } from "./domino-config.js";
 import { bodyPoseQuaternion } from "./body-pose.js";
 import { environmentBallSpecs, logSpecs, terrainSpecs } from "./course-config.js";
 import { createVoronoiTerrain } from "./voronoi-terrain.js";
@@ -511,6 +511,20 @@ export async function createDominoPhysics(options = {}) {
         base,
       );
     });
+    // The face hangs off the front of the body; without it the one rear pack
+    // would pull the centre of mass behind the hips, the opposite of the robot.
+    world.createCollider(
+      robotCollider(
+        RAPIER.ColliderDesc.cuboid(
+          facePayload.size[0] / 2,
+          facePayload.size[2] / 2,
+          facePayload.size[1] / 2,
+        ).setTranslation(facePayload.center[0], facePayload.center[2], -facePayload.center[1]),
+        facePayload.massKg,
+        0.55,
+      ),
+      base,
+    );
     legRuntimes = LEG_SPECS.map(buildLeg);
     latestTargets = LEG_SPECS.flatMap((spec) => spec.defaults);
     drivenTargets = [...latestTargets];

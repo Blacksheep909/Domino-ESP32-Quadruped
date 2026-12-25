@@ -25,9 +25,20 @@ export const DEFAULT_PERSONALITY_SETTINGS = Object.freeze({
   soundEnabled: true,
   volumePercent: 45,
   idleChatter: "rare",
-  emoteChannel: 8,
+  emoteChannel: 9,
   fixedEmote: "random",
 });
+
+// CH1-CH8 carry the sticks and SA-SD (CH8 = SD tilt), so the emote switch
+// is 0 (none) or CH9-CH16. Must match personalityEmoteChannelUsable().
+export function emoteChannelUsable(channel) {
+  return channel === 0 || (channel >= 9 && channel <= 16);
+}
+
+function sanitizeEmoteChannel(value) {
+  const channel = Math.min(16, Math.max(0, Math.round(Number(value) || 0)));
+  return emoteChannelUsable(channel) ? channel : DEFAULT_PERSONALITY_SETTINGS.emoteChannel;
+}
 
 export function validPersonalitySettings(settings) {
   return Boolean(
@@ -36,7 +47,7 @@ export function validPersonalitySettings(settings) {
     typeof settings.soundEnabled === "boolean" &&
     Number.isInteger(settings.volumePercent) && settings.volumePercent >= 0 && settings.volumePercent <= 100 &&
     PERSONALITY_CHATTER.includes(settings.idleChatter) &&
-    Number.isInteger(settings.emoteChannel) && settings.emoteChannel >= 0 && settings.emoteChannel <= 16 &&
+    Number.isInteger(settings.emoteChannel) && emoteChannelUsable(settings.emoteChannel) &&
     (settings.fixedEmote === "random" || PERSONALITY_EMOTES.some((emote) => emote.id === settings.fixedEmote))
   );
 }
@@ -48,7 +59,7 @@ export function sanitizePersonalitySettings(candidate = {}) {
     soundEnabled: merged.soundEnabled !== false,
     volumePercent: Math.min(100, Math.max(0, Math.round(Number(merged.volumePercent) || 0))),
     idleChatter: PERSONALITY_CHATTER.includes(merged.idleChatter) ? merged.idleChatter : "rare",
-    emoteChannel: Math.min(16, Math.max(0, Math.round(Number(merged.emoteChannel) || 0))),
+    emoteChannel: sanitizeEmoteChannel(merged.emoteChannel),
     fixedEmote: PERSONALITY_EMOTES.some((emote) => emote.id === merged.fixedEmote) ? merged.fixedEmote : "random",
   };
   return settings;

@@ -33,7 +33,7 @@ Twelve high-torque servos can move suddenly and draw destructive current.
 | Path | Included evidence | Builder responsibility |
 | --- | --- | --- |
 | **Adapt the controller** | PlatformIO firmware, CRSF parser, PCA9685 routing, LIVE calibration, CAD-derived control geometry | Validate the new chassis, servo map, power system, and limits |
-| **Reproduce the prototype direction** | Above plus current STEP/STL/URDF references and PCB V1.1B Gerbers | Measure print settings, fasteners, rods, bearings/inserts, servo variants, wiring, clearances, and mass |
+| **Reproduce the prototype direction** | Above plus current STEP/STL/URDF references and PCB V1.2B files | Measure print settings, fasteners, rods, bearings/inserts, servo variants, wiring, clearances, and mass |
 
 The repository does not claim that ordering the PCB and printing the CAD creates
 a validated clone without those measurements.
@@ -43,11 +43,11 @@ a validated clone without those measurements.
 | Repository-confirmed artifact | Location | Use |
 | --- | --- | --- |
 | ESP32 firmware | [`platformio.ini`](../platformio.ini), [`src`](../src) | Controller behavior and safety limits |
-| Robot CAD | [CAD download index](../cad/README.md) | Full assembly and separate leg files |
+| Robot CAD | [CAD download index](../cad/README.md) | Full assembly, separate leg files and print files. Checked on the computer, not test printed |
 | Older CAD reference | [`cad/step/combined/Domino_URDF_Parts_Combined_Final.step`](../cad/step/combined/Domino_URDF_Parts_Combined_Final.step) | Assembly inspection and measurement |
 | Older leg/body STEP exports | [`cad/step/parts`](../cad/step/parts) | Mirroring, clearance, module inspection |
 | Render/simulation meshes | [`simulation/urdf/generated`](../simulation/urdf/generated) | Virtual Lab and kinematics, not slicer-ready manufacturing proof |
-| PCB prototype package | [`hardware/pcb/domino-quadruped-pcb-v1.1b`](../hardware/pcb/domino-quadruped-pcb-v1.1b) | Gerber inspection and prototype manufacture |
+| PCB package | [`hardware/pcb/domino-quadruped-pcb-v1.2b`](../hardware/pcb/domino-quadruped-pcb-v1.2b) | KiCad project, Gerber files, parts list and limits |
 | Virtual Lab | [`simulation/standalone`](../simulation/standalone) | Simulation, LIVE telemetry, calibration, logging |
 | Native safety harness | [`simulation/sil`](../simulation/sil) | Production control logic before hardware power |
 
@@ -59,16 +59,16 @@ numbers and ratings in the build record.
 | Subsystem | Design reference | Evidence required before use |
 | --- | --- | --- |
 | Controller | ESP32 DevKit-style board | Board/revision, USB/UART behavior, logic supply |
-| Servo PWM | PCA9685 or Domino PCB V1.1B | I2C address, oscillator, connector polarity |
+| Servo PWM | PCA9685 on Domino PCB V1.2B | I2C address, oscillator, connector polarity |
 | Radio | CRSF/ExpressLRS receiver | Model, supply, bound transmitter, signal voltage |
 | IMU | MPU6050 | Module identity, orientation, I2C address |
 | Actuators | Twelve 270° servos: four DS3240 hips (40 kg-class) and eight DS3230 leg drives (30 kg-class) | Voltage, no-load/stall current, spline, travel |
-| Servo supply | External regulator/BEC | Input/output, continuous/peak rating, cooling, transients |
+| Servo supply | SZBK07 converter, 6.5 V | Input/output, continuous/peak rating, cooling, transients |
 | Battery | See the [BOM](bill-of-materials.md#power) for the intended assembly; simulation mass uses its own configuration | Actual count, chemistry, capacity, C rating, connector, condition |
-| Protection | Fuse/current limit and isolation | Rating, interrupt capability, location, tested disconnect |
+| Protection | Fuse F1, 15 A, in the battery lead; fuse F2, 3 A, for amplifier and antennas | Rating, interrupt capability, location, tested disconnect |
 | Harness | Power, servo, receiver, I2C wiring | Gauge, connector, polarity, strain relief, ground plan |
 | Mechanics | Printed parts, carbon members, pivots, rods, inserts/bearings, feet, fasteners | Material, settings, dimensions, quantities |
-| Required current sensing | Current sensor module; INA226 with an external shunt is supported, but the module is not yet selected | Shunt resistance, current range, dissipation, calibration |
+| Current sensing | ACS712 module, 30 A type | Zero point, scale, heat |
 
 ## 5. Mechanical preparation
 

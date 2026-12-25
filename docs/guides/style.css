@@ -1,0 +1,208 @@
+/* Domino build guides: plain technical-manual style. */
+@page {
+  size: A4;
+  margin: 18mm 17mm 18mm 17mm;
+  @bottom-left { font: 7.5pt "Segoe UI", Arial, sans-serif; color: #555; }
+  @bottom-right { font: 7.5pt "Segoe UI", Arial, sans-serif; color: #555; }
+}
+@page cover {
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.45;
+  color: #111;
+  margin: 0;
+}
+main { counter-reset: h2; }
+
+/* ---------------------------------------------------------------- cover */
+.cover { page: cover; height: 258mm; position: relative; break-after: page; }
+.cover .brand { font-size: 9pt; letter-spacing: 0.28em; font-weight: 600; border-bottom: 1.4pt solid #111; padding-bottom: 4pt; }
+.cover .docno { font-size: 9pt; color: #555; margin-top: 18mm; letter-spacing: 0.08em; }
+.cover h1.title { display: block; font-size: 30pt; font-weight: 300; margin: 2mm 0 0; line-height: 1.1; }
+.cover .applies { font-size: 9.5pt; color: #444; margin-top: 4mm; max-width: 140mm; }
+.cover .art { position: absolute; top: 85mm; left: 0; right: 0; text-align: center; }
+.cover .art img { max-width: 100%; max-height: 120mm; }
+.cover .meta { position: absolute; bottom: 0; left: 0; right: 0; border-top: 0.6pt solid #111; padding-top: 3pt;
+               font-size: 8pt; color: #333; display: flex; justify-content: space-between; }
+
+/* ---------------------------------------------------------------- contents */
+.toc { break-after: page; }
+.toc h2 { border: none; }
+.toc h2::before { content: none; }
+.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+.toc li { counter-increment: toc; display: flex; border-bottom: 0.4pt dotted #999; padding: 3pt 0; font-size: 10pt; }
+.toc li::before { content: counter(toc); width: 10mm; font-weight: 600; }
+.toc li.plain::before { content: ""; }
+.toc a { color: #111; text-decoration: none; }
+.toc .pg { margin-left: auto; }
+
+/* ---------------------------------------------------------------- headings */
+h1 { display: none; }
+h2 {
+  counter-increment: h2;
+  counter-reset: h3 step;
+  font-size: 15pt;
+  font-weight: 600;
+  margin: 0 0 8pt;
+  padding-bottom: 3pt;
+  border-bottom: 1.2pt solid #111;
+  break-after: avoid;
+}
+/* every chapter starts at the top of a page */
+main > h2 { margin-top: 0; break-before: page; }
+main > h2:first-child { break-before: auto; }
+h2::before { content: counter(h2) "  "; color: #888; font-weight: 400; }
+h2.plain::before { content: ""; }
+h3 {
+  counter-increment: h3;
+  font-size: 11pt;
+  font-weight: 600;
+  margin: 16pt 0 5pt;
+  break-after: avoid;
+}
+h3::before { content: counter(h2) "." counter(h3) "  "; color: #888; font-weight: 400; }
+/* assembly steps: "### Step: ..." headings become numbered steps */
+h3.step { counter-increment: step; margin-top: 18pt; padding-top: 4pt; border-top: 0.6pt solid #bbb; }
+h3.step::before { content: "Step " counter(step) "   "; color: #111; }
+h4 { font-size: 9.8pt; margin: 10pt 0 3pt; }
+
+p { margin: 0 0 6pt; }
+ol, ul { margin: 2pt 0 8pt; padding-left: 18pt; }
+li { margin: 0 0 3pt; break-inside: avoid; }
+main ol > li:first-child:not(:last-child), main ul > li:first-child:not(:last-child) { break-after: avoid; }
+main li:last-child:not(:first-child) { break-before: avoid; }
+p, li { orphans: 3; widows: 3; }
+tbody tr:last-child { break-before: avoid; }
+tbody tr:first-child:not(:last-child) { break-after: avoid; }
+ol > li::marker { font-weight: 600; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; }
+pre {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8.4pt;
+  background: #f3f3f3;
+  padding: 5pt 7pt;
+  margin: 4pt 0 8pt;
+  white-space: pre-wrap;
+  break-inside: avoid;
+}
+pre code { font-size: 8.4pt; }
+
+/* "You need:" line under a step heading */
+p.need { font-size: 9pt; background: #f3f3f3; padding: 3pt 7pt; margin: 0 0 7pt; }
+p.need strong:first-child { font-weight: 600; margin-right: 4pt; }
+
+/* ---------------------------------------------------------------- tables */
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+th, td { padding: 3pt 6pt 3pt 0; vertical-align: top; text-align: left; border-bottom: 0.4pt solid #ccc; }
+th { font-weight: 600; border-bottom: 0.9pt solid #111; }
+thead tr { border-top: 0.9pt solid #111; }
+tbody tr:last-child td { border-bottom: 0.9pt solid #111; }
+tr { break-inside: avoid; }
+
+/* ---------------------------------------------------------------- figures */
+figure { margin: 8pt 0 12pt; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 100mm; }
+figure img[src*="fig_face_wiring"] { max-height: 200mm; }
+figure.small img { max-height: 80mm; }
+figcaption { font-size: 8.3pt; color: #444; margin-top: 4pt; }
+figcaption b { color: #111; font-weight: 600; }
+
+/* ---------------------------------------------------------------- notes */
+blockquote { margin: 6pt 0 9pt; padding: 3pt 0 3pt 9pt; border-left: 2.2pt solid #111; break-inside: avoid; }
+blockquote p { margin: 0 0 3pt; }
+blockquote strong:first-child { font-weight: 700; letter-spacing: 0.04em; margin-right: 4pt; }
+blockquote.note { border-left-color: #999; }
+
+.tbd { font-weight: 700; font-size: 8.2pt; letter-spacing: 0.03em; }
+.tbd sup { font-weight: 400; }
+.todo-table td:first-child { width: 12mm; font-weight: 600; }
+.todo-table td:last-child { width: 38mm; }
+a { color: #111; }
+
+p.tbdline { font-size: 8.4pt; color: #444; margin: 2pt 0 8pt; }
+p.tbdline .tbd { color: #111; margin-right: 4pt; }
+h3.step, p.need { break-after: avoid; }
+
+/* parts list at the top of a step; short tables stay on one page */
+table { break-inside: avoid; }
+table.parts { width: 100mm; margin-left: 0; }
+table.parts td, table.parts th { padding-top: 1.1mm; padding-bottom: 1.1mm; }
+
+/* DQ-03 beginner draft: SVG line drawings at full text width */
+figure img[src$=".svg"] { width: 100%; max-height: 150mm; }
+.cover .art { top: 72mm; }
+p:has(+ table), p:has(+ figure), ol:has(+ table), p:has(+ ol) { break-after: avoid; }
+
+/* wire schedule */
+table.sched { font-size: 8.4pt; break-inside: auto; table-layout: fixed; }
+table.sched tr { break-inside: avoid; }
+table.sched th:nth-child(1) { width: 9mm; } table.sched th:nth-child(2) { width: 46mm; } table.sched th:nth-child(3) { width: 46mm; } table.sched th:nth-child(5) { width: 30mm; }
+/* pending leads: six columns */
+table.sched:has(th:nth-child(6)) th:nth-child(2) { width: 42mm; } table.sched:has(th:nth-child(6)) th:nth-child(3) { width: 38mm; } table.sched:has(th:nth-child(6)) th:nth-child(5) { width: 22mm; } table.sched th:nth-child(6) { width: 19mm; }
+
+/* one page for each overview drawing in DQ-02 */
+h3[id^="overview"] { break-before: page; margin-top: 0; }
+h3[id^="step-connect-it"]:not([id$="_1"]):not([id$="-1"]) { break-before: page; }
+ol:has(+ pre), p:has(+ pre) { break-after: avoid; }
+figure img[src*="fig_all_leg"], figure img[src*="fig_all_body"] { max-height: 158mm; }
+figure img[src$="fig_all_head.png"] { max-height: 130mm; }
+figure img[src$="fig_all_head_rear.png"] { max-height: 48mm; }
+figure img[src*="fig_all_leg"] { max-height: 146mm; }
+figure img[src$="fig_all_head.png"] { max-height: 116mm; }
+figure img[src$="fig_all_head_rear.png"] { max-height: 56mm; }
+table.stock { table-layout: fixed; font-size: 8.4pt; }
+table.stock th:nth-child(1) { width: 25%; } table.stock th:nth-child(2) { width: 30%; } table.stock th:nth-child(3) { width: 9%; }
+table.stock td { padding-top: 2pt; padding-bottom: 2pt; }
+figure img[src$="system.svg"] { max-height: 208mm; }
+figure img[src$="strain_relief.svg"], figure img[src$="sleeve_fit.svg"], figure img[src$="servo_plug.svg"], figure img[src$="converter_side.svg"] { max-height: 48mm; }
+figure img[src$="motion_sensor_direction.svg"], figure img[src$="connect_receiver.svg"], figure img[src$="set_accessory.svg"] { max-height: 66mm; }
+figure img[src$="set_65.svg"], figure img[src$="set_50.svg"] { max-height: 74mm; }
+blockquote:has(+ figure) { break-after: avoid; }
+table:not(:has(tr:nth-child(13))) { break-inside: avoid; }
+td:last-child { overflow-wrap: normal; }
+table:has(tbody tr:nth-child(26)) { break-inside: auto; }
+td:first-child { white-space: nowrap; }
+td:first-child:nth-last-child(2) { white-space: normal; }
+table.parts:has(tbody tr:nth-child(26)) td { padding-top: 0.85mm; padding-bottom: 0.85mm; }
+h2#pin-list + table td { padding-top: 0.9pt; padding-bottom: 0.9pt; font-size: 8.3pt; }
+
+/* DQ-01: one picture box for every part, 30 x 22 mm, picture fitted inside without stretching */
+td:has(> img) { width: 30mm; padding: 0.5mm 0 0.5mm 4mm; text-align: center; }
+td > img + small { display: block; font-size: 6pt; line-height: 1.1; color: #777; margin-top: 0.3mm; }
+td > img { display: block; width: 30mm; height: 22mm; object-fit: contain; object-position: center; }
+tr:has(td > img) td { vertical-align: middle; }
+table:has(td > img) { break-inside: auto !important; table-layout: fixed; }
+table:has(td > img) th:first-child { width: 14mm; } table:has(td > img) th:last-child { width: 34mm; padding-left: 4mm; box-sizing: border-box; }
+table:has(td > img) th:nth-child(2) { width: 52mm; }
+table:has(td > img) td:last-child { width: 34mm; box-sizing: border-box; }
+table:has(td > img) thead { display: table-header-group; }
+table:has(td > img) th:nth-child(2), table:has(td > img) td:nth-child(2) { padding-left: 2.5mm; }
+
+/* Studio screenshots */
+figure img[src*="studio_"] { max-height: 118mm; }
+figure img[src$="studio_sim.png"] { max-height: 94mm; }
+figure img[src$="studio_firmware.png"] { max-height: 134mm; }
+figure img[src$="studio_pair.png"], figure img[src$="studio_screens.png"] { max-height: 104mm; }
+figure img[src$="studio_gaits.png"], figure img[src$="studio_emotes.png"] { max-height: 88mm; }
+figure img[src$="studio_pose.png"], figure img[src$="studio_cal_save.png"] { max-width: 88mm; }
+figure img[src$="studio_live.png"] { max-width: 120mm; }
+figure img[src$="studio_cal_response.png"], figure img[src$="studio_cal_limits.png"], figure img[src$="studio_cal_start.png"], figure img[src$="studio_cal_select.png"] { max-width: 132mm; }
+
+/* DQ-01: cost tables */
+table.cost { width: 136mm; margin-left: 0; }
+table.cost th:not(:first-child), table.cost td:not(:first-child) { width: 18mm; }
+table.cost td:first-child { white-space: normal; }
+table.cost tbody tr:last-child td { font-weight: 600; border-top: 0.6pt solid #111; }
+table.cost th, table.cost td { padding-top: 2.2pt; padding-bottom: 2.2pt; }
+
+h3#tools { break-before: page; }
+h3#parts + table td, h3#parts + table th { padding-top: 1.6pt; padding-bottom: 1.6pt; }
+
+/* the paper template must print at its true size */
+img[src$="template.svg"] { width: 172mm !important; max-width: none !important; max-height: none !important; }

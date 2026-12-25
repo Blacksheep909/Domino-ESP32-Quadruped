@@ -1428,7 +1428,7 @@ function applyLiveView(view) {
   const enteringGaits = liveViewState.selected !== LIVE_VIEW_GAITS && view === LIVE_VIEW_GAITS;
   const enteringEmotes = liveViewState.selected !== LIVE_VIEW_EMOTES && view === LIVE_VIEW_EMOTES;
   if (view === LIVE_VIEW_EMOTES || view === LIVE_VIEW_SCREENS) emoteCameraPending = true;
-  if (view !== LIVE_VIEW_EMOTES && view !== LIVE_VIEW_SCREENS) hideEmoteAntennas();
+  if (view !== LIVE_VIEW_EMOTES && view !== LIVE_VIEW_SCREENS) restEmoteAntennas();
   const enteringSensors = liveViewState.selected !== LIVE_VIEW_SENSORS && view === LIVE_VIEW_SENSORS;
   if (!selectLiveView(liveViewState, view)) return false;
   if (view !== LIVE_VIEW_SENSORS && document.body.dataset.livePlannerFocus === "true") {
@@ -12654,9 +12654,9 @@ function updatePhysics(delta) {
   document.querySelector("#physics-engine").textContent = "RAPIER + CAD / ASSISTED";
   const massModel = physicsState.massModel || dominoMassModel;
   const massReadout = document.querySelector("#mass-model");
-  massReadout.textContent = `${massModel.totalMassKg.toFixed(2)} kg / 2x 4S`;
+  massReadout.textContent = `${massModel.totalMassKg.toFixed(2)} kg / ${massModel.batteryCount}x 4S`;
   massReadout.title =
-    `Two CNHL 1500 mAh 4S packs at ${(massModel.packMassKg * 1000).toFixed(0)} g each`;
+    `${massModel.batteryCount} CNHL 1500 mAh 4S pack${massModel.batteryCount === 1 ? "" : "s"} (rear holder) at ${(massModel.packMassKg * 1000).toFixed(0)} g each`;
   const bodyClearance = physicsState.bodyClearance ?? physicsState.bodyHeight;
   document.querySelector("#body-height").textContent = `${(bodyClearance * 1000).toFixed(0)} mm`;
   document.querySelector("#foot-contacts").textContent = `${physicsState.contactCount} / 4`;
@@ -12864,7 +12864,7 @@ function animate(now) {
   // hide them every frame so they never linger in SIM or other LIVE pages.
   gaitTreadmillPivot.visible = false;
   if (applicationState.workspace !== WORKSPACE_SIMULATION) {
-    if (![LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS].includes(liveViewState.selected)) hideEmoteAntennas();
+    if (![LIVE_VIEW_EMOTES, LIVE_VIEW_SCREENS].includes(liveViewState.selected)) restEmoteAntennas();
     updateLiveTwinPose(delta);
     // Keep the same glowing foot trails used by the Simulation gait-tune
     // inspector available in LIVE Compare, GPS/LiDAR, and Gaits views.
@@ -13139,9 +13139,9 @@ function livePersonalityPreviewPose() {
 // top plate) exported from the Fusion assembly into meshes/v7/: every
 // visible body except the legs, plus manifest.json (Fusion appearance per
 // body). The files share base_link's frame, so they load in place under
-// cadRoot. On LIVE / EMOTES this whole body replaces base_link (the body_v6
-// build, which still has the old front end plate and top plate); everywhere
-// else the robot model is unchanged.
+// cadRoot. This whole body replaces base_link (the body_v6 build, with the
+// old front end plate) on every page; base_link is only kept, hidden, for the
+// CAD clearance screen.
 // Antenna pivot: the MG90S output shaft (cad/fusion/body_v7_generate.py),
 // mm in the CAD frame. Rotation is about CAD +Y; + leans toward the nose.
 const V7_ANTENNA_PIVOT_MM = [389.8, 0, 42.9];
@@ -13240,18 +13240,26 @@ function buildV7Face() {
 }
 
 function updateEmoteAntennas(pose) {
-  if (!emoteAntennas) emoteAntennas = buildV7Face();
+  showV7Body();
   updateEmoteFaceScreens();
-  emoteAntennas.group.visible = true;
-  if (baseLinkCollisionMesh) baseLinkCollisionMesh.visible = false;  // body_v7 replaces it here
   // Meshes were exported at the rest pose, so rotate by the change from rest.
   emoteAntennas.left.rotation.y = (pose.left - V7_ANTENNA_REST_DEG) * Math.PI / 180;
   emoteAntennas.right.rotation.y = (pose.right - V7_ANTENNA_REST_DEG) * Math.PI / 180;
 }
 
-function hideEmoteAntennas() {
-  if (emoteAntennas) emoteAntennas.group.visible = false;
-  if (baseLinkCollisionMesh) baseLinkCollisionMesh.visible = true;
+// body_v7 (the face body) is the only robot Studio shows. The old base_link
+// chassis mesh stays loaded, hidden, for the CAD clearance screen only.
+function showV7Body() {
+  if (!emoteAntennas) emoteAntennas = buildV7Face();
+  emoteAntennas.group.visible = true;
+  if (baseLinkCollisionMesh) baseLinkCollisionMesh.visible = false;
+}
+
+// Pages without emote or face animation: the face stays, ears at rest.
+function restEmoteAntennas() {
+  showV7Body();
+  emoteAntennas.left.rotation.y = 0;
+  emoteAntennas.right.rotation.y = 0;
 }
 
 function setupLivePersonalityUi() {
@@ -13264,8 +13272,9 @@ function setupLivePersonalityUi() {
   for (let ch = 5; ch <= 16; ch += 1) {
     const option = document.createElement("option");
     option.value = String(ch);
-    const taken = { 5: " (SA: arm)", 6: " (SB: policy)", 7: " (SC: walk)" }[ch] || "";
-    option.textContent = `CH${ch}${ch === 8 ? " (Boxer SH, default)" : taken}`;
+    const taken = { 5: " (SA: arm)", 6: " (SB: policy)", 7: " (SC: walk)", 8: " (SD: tilt)" }[ch] || "";
+    option.textContent = `CH${ch}${ch === 9 ? " (Boxer SH, default)" : taken}`;
+    option.disabled = Boolean(taken);
     channel.append(option);
   }
   const fixed = document.querySelector("#live-emotes-fixed");
@@ -13656,24 +13665,12 @@ setupLiveScreensUi();
 // same springs as the firmware (ear-dynamics.js, perk up and follow the body
 // in tilt mode, fold back when sitting) and the eyes on the face engine, both
 // fed from the simulated firmware's state.
-let simFaceEnabled = true;
-try { simFaceEnabled = localStorage.getItem("domino.sim.v7-face") !== "off"; } catch { /* storage blocked */ }
 const simEars = [createEarSpring(), createEarSpring()];
 const simFaceEngine = createFaceEngine(faceEmoteTracks, 21);
 const simFaceBuffers = [null, null];
 
 function updateSimFace(delta) {
-  const button = document.querySelector("#sim-face-button");
-  if (button && button.getAttribute("aria-pressed") !== String(simFaceEnabled)) {
-    button.setAttribute("aria-pressed", String(simFaceEnabled));
-  }
-  if (!simFaceEnabled) {
-    hideEmoteAntennas();
-    return;
-  }
-  if (!emoteAntennas) emoteAntennas = buildV7Face();
-  emoteAntennas.group.visible = true;
-  if (baseLinkCollisionMesh) baseLinkCollisionMesh.visible = false;
+  showV7Body();
   const fs = firmwareState || {};
   const lying = fs.mode === "STOW" || !fs.mode;
   const tilt = fs.tilt_active === true || fs.mode === "TILT";
@@ -13699,11 +13696,6 @@ function updateSimFace(delta) {
     texture.needsUpdate = true;
   });
 }
-
-document.querySelector("#sim-face-button")?.addEventListener("click", () => {
-  simFaceEnabled = !simFaceEnabled;
-  try { localStorage.setItem("domino.sim.v7-face", simFaceEnabled ? "on" : "off"); } catch { /* storage blocked */ }
-});
 
 // ?demo=playful-tilt: a choreographed tilt routine for the simulator (and the
 // showcase reel). Every move eases in and out; nothing is a held key.

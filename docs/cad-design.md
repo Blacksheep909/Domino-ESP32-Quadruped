@@ -2,13 +2,13 @@
 
 Domino is built around a carbon-and-printed composite structure, modular 3-DoF legs, and a serviceable central electronics cage. The CAD files are included because the mechanical design is a major part of the project: firmware geometry, servo calibration, electronics packaging, and simulation work all depend on the physical layout.
 
-> Work in progress: these CAD exports are prototype reference files. They are suitable for inspection, measurement, and adaptation, but they are not yet a complete manufacturing package. Servo fit, fastener sizes, rod lengths, print tolerances, and safe joint travel still need builder-side validation.
+> Work in progress: these CAD exports are reference files. They are suitable for inspection, measurement, and adaptation, but they are not yet a complete manufacturing package. Servo fit, fastener sizes, rod lengths, print tolerances, and safe joint travel still need builder-side validation.
 
 ## Included STEP Exports
 
 The STEP files live under [`cad/step`](../cad/step).
 
-**Current CAD:** The [CAD download index](../cad/README.md) lists the full assembly and separate leg and frame STEP files. The stress analysis of the generative knee bracket is in [`cad/fea_generative_bracket`](../cad/fea_generative_bracket). The table below lists the older exports used by the URDF and simulation work.
+**Current CAD:** The [CAD download index](../cad/README.md) lists the full assembly, the separate leg STEP files and the STL print files. The stress analysis of the generative knee bracket is in [`cad/fea_generative_bracket`](../cad/fea_generative_bracket). The table below lists the older exports used by the URDF and simulation work.
 
 | File | Role |
 | --- | --- |

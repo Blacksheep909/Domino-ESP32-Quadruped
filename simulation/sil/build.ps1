@@ -1,5 +1,7 @@
 param(
-    [string]$OutputName = "domino_sil.exe"
+    [string]$OutputName = "domino_sil.exe",
+    # Extra defines, e.g. -Defines DOMINO_SERVO_RELAY_ENABLED=1,DOMINO_IMU_MOUNT_HEAD=1
+    [string[]]$Defines = @()
 )
 
 $ErrorActionPreference = "Stop"
@@ -55,6 +57,8 @@ $arguments = @(
     "-o",
     $outputPath
 )
+
+$arguments += @($Defines | ForEach-Object { "-D$_" })
 
 # Windows PowerShell 5.1 turns compiler warnings on stderr into terminating
 # errors under "Stop". Only the exit code decides whether the build failed.

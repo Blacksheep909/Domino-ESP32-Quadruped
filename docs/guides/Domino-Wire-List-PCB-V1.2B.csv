@@ -1,0 +1,88 @@
+No.,Group,From,To,Carries,Wire
+P1,Battery and power switch,Battery +,Fuse F1 in,Battery +,14 AWG
+P2,Battery and power switch,Fuse F1 out,XT60 +,Battery +,14 AWG
+P3,Battery and power switch,Battery -,XT60 -,Battery -,14 AWG
+P4,Battery and power switch,Power switch C,SWITCH C,Battery +,14 AWG
+P5,Battery and power switch,Power switch NO,SWITCH NO,Battery +,14 AWG
+P6,Battery and power switch,Power switch LED+,SWITCH LED+,"Signal, 3.3 V",26 AWG
+P7,Battery and power switch,Power switch LED-,SWITCH LED-,Ground,26 AWG
+V1,Converter and servo driver,6.5 V converter IN+,"Converter pads, battery +",Battery +,14 AWG
+V2,Converter and servo driver,6.5 V converter IN-,"Converter pads, battery -",Battery -,14 AWG
+V3,Converter and servo driver,6.5 V converter OUT+,"Converter pads, 6.5 V +",6.5 V,14 AWG
+V4,Converter and servo driver,6.5 V converter OUT-,"Converter pads, 6.5 V -",6.5 V ground,14 AWG
+V5,Converter and servo driver,Servo driver V+ terminal,SERVO +,6.5 V,14 AWG
+V6,Converter and servo driver,Servo driver GND terminal,SERVO -,6.5 V ground,14 AWG
+S1,Leg servos,FL hip signal,Channel 0 PWM,"Signal, 3.3 V",Servo lead
+S2,Leg servos,FL hip plus,Channel 0 V+,6.5 V,Servo lead
+S3,Leg servos,FL hip ground,Channel 0 GND,6.5 V ground,Servo lead
+S4,Leg servos,FL lower signal,Channel 1 PWM,"Signal, 3.3 V",Servo lead
+S5,Leg servos,FL lower plus,Channel 1 V+,6.5 V,Servo lead
+S6,Leg servos,FL lower ground,Channel 1 GND,6.5 V ground,Servo lead
+S7,Leg servos,FL upper signal,Channel 2 PWM,"Signal, 3.3 V",Servo lead
+S8,Leg servos,FL upper plus,Channel 2 V+,6.5 V,Servo lead
+S9,Leg servos,FL upper ground,Channel 2 GND,6.5 V ground,Servo lead
+S10,Leg servos,FR hip signal,Channel 3 PWM,"Signal, 3.3 V",Servo lead
+S11,Leg servos,FR hip plus,Channel 3 V+,6.5 V,Servo lead
+S12,Leg servos,FR hip ground,Channel 3 GND,6.5 V ground,Servo lead
+S13,Leg servos,FR lower signal,Channel 4 PWM,"Signal, 3.3 V",Servo lead
+S14,Leg servos,FR lower plus,Channel 4 V+,6.5 V,Servo lead
+S15,Leg servos,FR lower ground,Channel 4 GND,6.5 V ground,Servo lead
+S16,Leg servos,FR upper signal,Channel 15 PWM,"Signal, 3.3 V",Servo lead
+S17,Leg servos,FR upper plus,Channel 15 V+,6.5 V,Servo lead
+S18,Leg servos,FR upper ground,Channel 15 GND,6.5 V ground,Servo lead
+S19,Leg servos,BL hip signal,Channel 14 PWM,"Signal, 3.3 V",Servo lead
+S20,Leg servos,BL hip plus,Channel 14 V+,6.5 V,Servo lead
+S21,Leg servos,BL hip ground,Channel 14 GND,6.5 V ground,Servo lead
+S22,Leg servos,BL lower signal,Channel 7 PWM,"Signal, 3.3 V",Servo lead
+S23,Leg servos,BL lower plus,Channel 7 V+,6.5 V,Servo lead
+S24,Leg servos,BL lower ground,Channel 7 GND,6.5 V ground,Servo lead
+S25,Leg servos,BL upper signal,Channel 8 PWM,"Signal, 3.3 V",Servo lead
+S26,Leg servos,BL upper plus,Channel 8 V+,6.5 V,Servo lead
+S27,Leg servos,BL upper ground,Channel 8 GND,6.5 V ground,Servo lead
+S28,Leg servos,BR hip signal,Channel 9 PWM,"Signal, 3.3 V",Servo lead
+S29,Leg servos,BR hip plus,Channel 9 V+,6.5 V,Servo lead
+S30,Leg servos,BR hip ground,Channel 9 GND,6.5 V ground,Servo lead
+S31,Leg servos,BR lower signal,Channel 10 PWM,"Signal, 3.3 V",Servo lead
+S32,Leg servos,BR lower plus,Channel 10 V+,6.5 V,Servo lead
+S33,Leg servos,BR lower ground,Channel 10 GND,6.5 V ground,Servo lead
+S34,Leg servos,BR upper signal,Channel 11 PWM,"Signal, 3.3 V",Servo lead
+S35,Leg servos,BR upper plus,Channel 11 V+,6.5 V,Servo lead
+S36,Leg servos,BR upper ground,Channel 11 GND,6.5 V ground,Servo lead
+R1,Receiver,Receiver GND,CRSF GND,Ground,26 AWG
+R2,Receiver,Receiver 5V,CRSF 5V,5 V,26 AWG
+R3,Receiver,Receiver RX,CRSF RX,"Signal, 3.3 V",26 AWG
+R4,Receiver,Receiver TX,CRSF TX,"Signal, 3.3 V",26 AWG
+G1,Motion sensor,Motion sensor VCC,GYRO 3V3,3.3 V,26 AWG
+G2,Motion sensor,Motion sensor GND,GYRO GND,Ground,26 AWG
+G3,Motion sensor,Motion sensor SDA,GYRO SDA,"Signal, 3.3 V",26 AWG
+G4,Motion sensor,Motion sensor SCL,GYRO SCL,"Signal, 3.3 V",26 AWG
+E1,Left screen,Left screen VCC,EYE 1 3V3,3.3 V,26 AWG
+E2,Left screen,Left screen GND,EYE 1 GND,Ground,26 AWG
+E3,Left screen,Left screen SDA,EYE 1 SDA,"Signal, 3.3 V",26 AWG
+E4,Left screen,Left screen SCL,EYE 1 SCL,"Signal, 3.3 V",26 AWG
+H1,Right screen,Right screen VCC,EYE 2 3V3,3.3 V,26 AWG
+H2,Right screen,Right screen GND,EYE 2 GND,Ground,26 AWG
+H3,Right screen,Right screen SDA,EYE 2 SDA,"Signal, 3.3 V",26 AWG
+H4,Right screen,Right screen SCL,EYE 2 SCL,"Signal, 3.3 V",26 AWG
+D1,Depth sensor,Depth sensor VIN,DEPTH 3V3,3.3 V,26 AWG
+D2,Depth sensor,Depth sensor GND,DEPTH GND,Ground,26 AWG
+D3,Depth sensor,Depth sensor SDA,DEPTH SDA,"Signal, 3.3 V",26 AWG
+D4,Depth sensor,Depth sensor SCL,DEPTH SCL,"Signal, 3.3 V",26 AWG
+D5,Depth sensor,Depth sensor INT,DEPTH INT,"Signal, 3.3 V",26 AWG
+D6,Depth sensor,Depth sensor LPn,DEPTH LPn,"Signal, 3.3 V",26 AWG
+A1,5 V for the amplifier and antennas,5 V regulator OUT+,Fuse F2 in,5 V,18 AWG
+A2,5 V for the amplifier and antennas,Fuse F2 out,5VA IN +,"5 V, after fuse F2",18 AWG
+A3,5 V for the amplifier and antennas,5 V regulator OUT-,5VA IN -,Ground,18 AWG
+M1,Sound,Amplifier LRC,AMP LRC,"Signal, 3.3 V",26 AWG
+M2,Sound,Amplifier BCLK,AMP BCK,"Signal, 3.3 V",26 AWG
+M3,Sound,Amplifier DIN,AMP DIN,"Signal, 3.3 V",26 AWG
+M4,Sound,Amplifier GND,AMP GND,Ground,22 AWG
+M5,Sound,Amplifier VIN,AMP 5VA,"5 V, after fuse F2",22 AWG
+M6,Sound,Amplifier OUT+,Speaker +,"Speaker, no ground",22 AWG
+M7,Sound,Amplifier OUT-,Speaker -,"Speaker, no ground",22 AWG
+N1,Antennas,Left antenna signal,Channel 12 PWM,"Signal, 3.3 V",Servo lead
+N2,Antennas,Left antenna plus,ANTENNAS 5VA,"5 V, after fuse F2",Servo lead
+N3,Antennas,Left antenna ground,ANTENNAS GND,Ground,Servo lead
+N4,Antennas,Right antenna signal,Channel 13 PWM,"Signal, 3.3 V",Servo lead
+N5,Antennas,Right antenna plus,"ANTENNAS 5VA, second pin","5 V, after fuse F2",Servo lead
+N6,Antennas,Right antenna ground,"ANTENNAS GND, second pin",Ground,Servo lead

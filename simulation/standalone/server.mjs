@@ -11,6 +11,7 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer } from "ws";
+import { isTrustedLocalRequest } from "./local-origin.mjs";
 
 import { CrsfTransmitterHidInput } from "./boxer-hid.mjs";
 import { CompanionService } from "./companion-service.mjs";
@@ -405,6 +406,11 @@ async function handleCompanionApi(request, response, url) {
 }
 
 const server = createServer(async (request, response) => {
+  if (!isTrustedLocalRequest(request.headers)) {
+    response.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
+    response.end("Domino Studio only accepts requests from its own window.");
+    return;
+  }
   const url = new URL(request.url || "/", `http://${request.headers.host || "127.0.0.1"}`);
   if (url.pathname.startsWith("/api/firmware/")) {
     await handleFirmwareApi(request, response, url);
@@ -450,7 +456,11 @@ const server = createServer(async (request, response) => {
   sendFile(response, path.join(distRoot, "index.html"));
 });
 
-const sockets = new WebSocketServer({ server, path: "/control" });
+const sockets = new WebSocketServer({
+  server,
+  path: "/control",
+  verifyClient: ({ req }) => isTrustedLocalRequest(req.headers),
+});
 let activeControlSocket = null;
 let browserInput = { source: "none", name: "", axes: [], physics: null };
 let controlsSource = "safe";

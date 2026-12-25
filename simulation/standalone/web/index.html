@@ -114,7 +114,6 @@
       <div class="toolbar-group pose-control" role="group" aria-label="Body pose">
         <button id="stand-button" type="button" title="Stand Domino">SITTING</button>
         <button id="tilt-button" type="button" title="Tilt Domino">LEVEL</button>
-        <button id="sim-face-button" type="button" aria-pressed="true" title="Show the body_v7 face: OLED eyes and ears that react to the simulated robot">FACE V7</button>
       </div>
       <div class="toolbar-group walk-control" role="group" aria-label="Channel 7 walk mode">
         <span>WALK<small>CH7 / SC</small></span>
@@ -632,13 +631,13 @@
             <div class="live-sensor-guide">
               <ol>
                 <li class="active"><b>01</b><div><strong>Make the robot safe</strong><span>Support the chassis, keep servo power isolated, and leave the robot motionless.</span></div></li>
-                <li><b>02</b><div><strong>Verify the axes</strong><span>+X points forward, +Y points left and +Z points upward in the body frame.</span></div></li>
+                <li><b>02</b><div><strong>Verify the axes</strong><span>Body frame: +X forward, +Y left, +Z up. The firmware expects the sensor board in the head mount: its X arrow points forward and its chip side points to the robot's left. A level robot then reads RAW AY near -1 g.</span></div></li>
                 <li><b>03</b><div><strong>Capture level</strong><span>Place the body on a measured level reference, then capture roll and pitch zero.</span></div></li>
                 <li><b>04</b><div><strong>Validate and persist</strong><span>Check nose-up and left-up motion. Robot-side persistence will unlock with the sensor-calibration capability.</span></div></li>
               </ol>
               <div class="live-sensor-calibration-workspace">
                 <label><input id="live-sensor-safe-check" type="checkbox"> Robot supported, stationary and servo power isolated</label>
-                <label><input id="live-sensor-axis-check" type="checkbox"> I verified +X forward, +Y left and +Z up against the physical mounting</label>
+                <label><input id="live-sensor-axis-check" type="checkbox"> I checked that the sensor board sits as described: X arrow forward, chip side to the robot's left</label>
                 <div class="live-sensor-axis-values">
                   <div><span>RAW AX</span><strong id="live-sensor-ax">-.--- g</strong></div>
                   <div><span>RAW AY</span><strong id="live-sensor-ay">-.--- g</strong></div>
@@ -1163,7 +1162,7 @@
                 <select id="live-emotes-fixed" aria-label="Which emote the switch plays"><option value="random">A random emote (never the same twice)</option></select>
               </label>
             </div>
-            <p class="live-emotes-hint">Boxer: in EdgeTX, mix the momentary <b>SH</b> switch to a spare channel (CH8 by default) as -100 / +100. Each press plays one emote; holding it does nothing more.</p>
+            <p class="live-emotes-hint">Boxer: in EdgeTX, mix the momentary <b>SH</b> switch to a spare channel (CH9 by default) as -100 / +100. CH5-CH8 are taken by SA-SD. Each press plays one emote; holding it does nothing more.</p>
             <div class="live-emotes-actions">
               <button id="live-emotes-read" type="button">READ FROM ROBOT</button>
               <button id="live-emotes-save" type="button" class="primary">SAVE TO ROBOT</button>

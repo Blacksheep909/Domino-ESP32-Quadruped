@@ -20,10 +20,12 @@
 <table>
   <tr>
     <td width="33%"><img src="docs/images/domino-master.jpg" alt="Domino from the front-left, showing the printed frame, carbon rods and servo-driven leg linkage" width="100%"><br><sub><b>Front-left.</b> Printed chassis, carbon rods, 4-bar leg linkages.</sub></td>
-    <td width="33%"><img src="docs/images/domino-electronics-cage.jpg" alt="Top-down view of Domino showing the custom green PCB inside the open electronics cage" width="100%"><br><sub><b>From above.</b> Serviceable electronics cage with the custom PCB.</sub></td>
+    <td width="33%"><img src="docs/images/domino-electronics-cage.jpg" alt="Top-down view of Domino showing the custom green PCB inside the open electronics cage" width="100%"><br><sub><b>From above.</b> Electronics cage of the first robot, with its older board.</sub></td>
     <td width="33%"><img src="docs/images/robot-dog-v10-build.jpg" alt="Domino mid-build on a bed with its legs extended and the electronics powered on" width="100%"><br><sub><b>Mid-build.</b> Legs on, electronics powered up for the first time.</sub></td>
   </tr>
 </table>
+
+<sub>The photos show the first robot, before the new face, legs and PCB V1.2B.</sub>
 
 ## The robot
 
@@ -36,20 +38,20 @@ Domino is a robot dog with three powered joints in each leg. I built the frame f
 | **Actuators** | Twelve 270° servos (40 kg-class shoulders, 30 kg-class leg drives) on a PCA9685 driver |
 | **Brain** | ESP32 running PlatformIO / Arduino firmware |
 | **Radio** | ExpressLRS receiver, with a hand-written CRSF parser on the ESP32 |
-| **Power** | 4S LiPo, with an onboard buck converter, voltage and current sensing, and a servo-power relay |
-| **Electronics** | Custom PCB (V1.1B Gerbers included), successor to my earlier SpotMicro Nitro board |
+| **Power** | One 4S LiPo, two step-down converters (6.5 V for the servos, 5 V for the rest), voltage and current sensing, and a servo-power relay |
+| **Electronics** | Custom PCB, V1.2B, with KiCad project and Gerbers |
 
 ## What I designed and built
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/cad-full-side.png" alt="CAD model of Domino's frame and four leg linkages" width="100%"><br><sub><b>Mechanical design.</b> The full CAD model: frame, leg linkages and servo mounts. STEP, URDF and USD exports are included.</sub></td>
-    <td width="50%"><img src="docs/images/domino-pcb-1.png" alt="Domino PCB layout with ESP32, PCA9685, buck converter, relay, current sensor and CRSF header" width="100%"><br><sub><b>Custom PCB.</b> ESP32, PCA9685 servo driver, SZBK07 buck converter, relay, current sensing and receiver header on one board.</sub></td>
+    <td width="50%"><img src="docs/images/cad-v9-front.jpg" alt="CAD model of Domino from the front: frame, four leg linkages, eyes and antennas" width="100%"><br><sub><b>Mechanical design.</b> The full CAD model: frame, leg linkages and servo mounts. STEP, URDF and USD exports are included.</sub></td>
+    <td width="50%"><img src="docs/images/domino-pcb-v1.2b.jpg" alt="Domino PCB V1.2B, the bare board" width="100%"><br><sub><b>Custom PCB V1.2B.</b> ESP32, servo driver, power converters, relay, current sensing and plugs for the head on one board.</sub></td>
   </tr>
 </table>
 
 - **Mechanics.** Carbon tubes carry the loads and printed joints hold everything together. See the [CAD design notes](docs/cad-design.md).
-- **Electronics.** One board connects the controller, radio and servo driver. It also handles power distribution and sensing. See [electronics](docs/electronics.md) and the [Gerber package](hardware/pcb/domino-quadruped-pcb-v1.1b).
+- **Electronics.** One board connects the controller, radio and servo driver. It also handles power distribution and sensing. See [electronics](docs/electronics.md) and the [PCB V1.2B files](hardware/pcb/domino-quadruped-pcb-v1.2b).
 - **Firmware.** Per-leg kinematics for a custom linkage, a CRSF/ExpressLRS parser with link-loss handling, stand, stow, tilt and gait modes, per-servo safety limits, a watchdog and a power-fault guard. See the [engineering overview](docs/engineering-overview.md) and [control notes](docs/control-notes.md).
 - **Calibration.** Every servo needs a centre, a direction and travel limits. The profile is stored in the robot's flash as a versioned, checksummed record with a backup, Studio reads it back after every save, and the robot reports where its profile came from so a robot running defaults is flagged immediately. See the [calibration guide](docs/calibration-guide.md).
 
@@ -61,7 +63,7 @@ The knee bracket is a generative design printed in PETG. I checked it with a lin
 
 ## Quadruped Studio: the software side
 
-I built **Quadruped Studio** so I could see what the robot was doing and tune it without guessing. On Windows x64 and Macs with Apple silicon, Studio lets me run the firmware’s movement calculations against the CAD model before connecting to the robot for calibration, gait tuning, diagnostics and recording.
+I built **Quadruped Studio** so I could see what the robot was doing and tune it without guessing. On Windows, Mac and Linux, Studio lets me run the firmware’s movement calculations against the CAD model before connecting to the robot for calibration, gait tuning, diagnostics and recording.
 
 <p align="center">
   <img src="docs/images/studio-simulation-standing.jpg" alt="Domino standing on four feet in Quadruped Studio's Simulation workspace" width="820">
@@ -87,9 +89,15 @@ Mechanical design for a closed-linkage leg, PCB design, embedded C++ firmware on
 
 ## Get started
 
-1. Download **Domino Quadruped Studio** for Windows (`.exe`) or Macs with Apple silicon (`.dmg`) from the [releases page](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). Simulation works offline with no robot attached. Mac first-launch steps are in the [Studio guide](docs/quadruped-studio.md#macos-apple-silicon).
+1. Download **Domino Quadruped Studio 0.5.10** from the [releases page](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/latest). Simulation works offline with no robot attached.
 2. To drive hardware, follow the [LIVE hardware bring-up procedure](docs/live-hardware-bring-up.md) and the [calibration guide](docs/calibration-guide.md) before enabling any motion.
-3. To build one, start with the [build guide](docs/build-guide.md) and the [bill of materials](docs/bill-of-materials.md). It is a prototype and not yet a finished kit; the [project overview](docs/project-overview.md#build-and-bring-up-status) lists what is and is not validated.
+3. To build one, work through the [five build guides](#build-guides).
+
+| System | File on the releases page | Good to know |
+| --- | --- | --- |
+| Windows, 64-bit | `Domino-Quadruped-Studio-0.5.10-Windows-x64.exe`, or the portable `.zip` | Not signed, so Windows shows a warning the first time |
+| Mac with Apple silicon | `Domino-Quadruped-Studio-0.5.10-macOS-arm64.dmg` | Not notarized. See the [first start on a Mac](docs/quadruped-studio.md#macos-apple-silicon) |
+| Linux, 64-bit | `Domino-Quadruped-Studio-0.5.10-Linux-x86_64.AppImage`, or the `.tar.gz` | New in this version. See [Linux](docs/quadruped-studio.md#linux-x86_64) |
 
 ### Build from source
 
@@ -109,6 +117,32 @@ npm run desktop:start
 ./simulation/sil/test.ps1
 ./simulation/sil/test-calibration-storage.ps1
 ```
+
+## Build guides
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/guides/figures/fig_all_body.png" alt="Exploded drawing of the body frame" width="100%"><br><sub><b>DQ-02.</b> Every screw of the frame, pulled out along its own line.</sub></td>
+    <td width="33%"><img src="docs/guides/figures/board.svg" alt="PCB V1.2B with its modules" width="100%"><br><sub><b>DQ-03.</b> The PCB with its modules.</sub></td>
+    <td width="33%"><img src="docs/guides/figures/system.svg" alt="Wiring drawing of the whole robot" width="100%"><br><sub><b>DQ-03.</b> Every wire of the robot in one drawing.</sub></td>
+  </tr>
+</table>
+
+| Guide | What it covers | View | Download |
+| --- | --- | --- | --- |
+| **DQ-01 Parts List** | What to buy and print | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/pdf/Domino-DQ-01-Parts-List-PCB-V1.2B.pdf) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/pdf/Domino-DQ-01-Parts-List-PCB-V1.2B.pdf) |
+| **DQ-02 Mechanical Assembly** | Legs, frame and head | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/pdf/Domino-DQ-02-Mechanical-Assembly-CAD-v9.pdf) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/pdf/Domino-DQ-02-Mechanical-Assembly-CAD-v9.pdf) |
+| **DQ-03 Electronics and Wiring** | The PCB and every wire | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/pdf/Domino-DQ-03-Electronics-and-Wiring-PCB-V1.2B.pdf) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/pdf/Domino-DQ-03-Electronics-and-Wiring-PCB-V1.2B.pdf) |
+| **DQ-04 Software and Operation** | Studio, firmware, radio and driving | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/pdf/Domino-DQ-04-Software-and-Operation-Studio-0.5.10.pdf) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/pdf/Domino-DQ-04-Software-and-Operation-Studio-0.5.10.pdf) |
+| **DQ-05 Calibration and First Power-Up** | First-use checks, calibration and fault finding | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/pdf/Domino-DQ-05-Calibration-and-First-Power-Up-PCB-V1.2B.pdf) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/pdf/Domino-DQ-05-Calibration-and-First-Power-Up-PCB-V1.2B.pdf) |
+| **Wiring drawing, A2** | The whole wiring on one page | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/pdf/Domino-Wiring-Drawing-A2-PCB-V1.2B.pdf) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/pdf/Domino-Wiring-Drawing-A2-PCB-V1.2B.pdf) |
+| **Shopping list** | Every part, what to search for, and a rough price | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/Domino-Shopping-List-PCB-V1.2B.csv) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/Domino-Shopping-List-PCB-V1.2B.csv) |
+| **Wire list** | All 87 leads | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/Domino-Wire-List-PCB-V1.2B.csv) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/Domino-Wire-List-PCB-V1.2B.csv) |
+| **Screw list** | Every screw, with its step, length and nut | [View](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/main/docs/guides/Domino-Fastener-List-CAD-v9.csv) | [Download](https://raw.githubusercontent.com/Blacksheep909/Domino-ESP32-Quadruped/main/docs/guides/Domino-Fastener-List-CAD-v9.csv) |
+
+All of them are also in one file, `Domino-Manual-Pack-PCB-V1.2B.zip`, on the releases page. The parts for one robot cost about USD 625 before tax and shipping: see the [cost overview](docs/cost-overview.md).
+
+> **Status:** PCB V1.2B, CAD v9 and firmware 0.8.32 are design-checked, not yet bench-tested. Do the first-use checks in DQ-05 from a current-limited bench supply before you connect a battery.
 
 ## Documentation
 

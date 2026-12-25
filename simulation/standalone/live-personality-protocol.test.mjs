@@ -17,11 +17,11 @@ test("emote names match the firmware table", () => {
   assert.deepEqual(PERSONALITY_EMOTES.map((emote) => emote.id), ["curious", "happy", "bow", "look", "shy"]);
 });
 
-test("defaults are valid: on, sound on, rare idle sounds, Boxer SH on CH8, random emote", () => {
+test("defaults are valid: on, sound on, rare idle sounds, Boxer SH on CH9, random emote", () => {
   assert.equal(validPersonalitySettings(DEFAULT_PERSONALITY_SETTINGS), true);
-  assert.equal(DEFAULT_PERSONALITY_SETTINGS.emoteChannel, 8);
+  assert.equal(DEFAULT_PERSONALITY_SETTINGS.emoteChannel, 9);
   assert.equal(DEFAULT_PERSONALITY_SETTINGS.fixedEmote, "random");
-  assert.match(describePersonalitySettings(DEFAULT_PERSONALITY_SETTINGS), /^On: CH8 switch plays a random emote/);
+  assert.match(describePersonalitySettings(DEFAULT_PERSONALITY_SETTINGS), /^On: CH9 switch plays a random emote/);
 });
 
 test("turning everything off is a valid saved state and reads as silent", () => {
@@ -36,6 +36,15 @@ test("sanitising clamps out-of-range values and unknown names", () => {
     [s.volumePercent, s.emoteChannel, s.idleChatter, s.fixedEmote],
     [100, 16, "rare", "random"],
   );
+});
+
+test("the emote switch cannot sit on a stick or SA-SD channel (CH8 is SD tilt)", () => {
+  for (let ch = 1; ch <= 8; ch += 1) {
+    assert.equal(validPersonalitySettings({ ...DEFAULT_PERSONALITY_SETTINGS, emoteChannel: ch }), false);
+    assert.equal(sanitizePersonalitySettings({ emoteChannel: ch }).emoteChannel, 9);
+  }
+  assert.equal(sanitizePersonalitySettings({ emoteChannel: 0 }).emoteChannel, 0);
+  assert.equal(sanitizePersonalitySettings({ emoteChannel: 12 }).emoteChannel, 12);
 });
 
 test("commands are validated per action", () => {

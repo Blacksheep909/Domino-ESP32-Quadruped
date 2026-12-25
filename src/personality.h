@@ -40,9 +40,14 @@ struct PersonalitySettings {
   bool soundEnabled = true;     // emotes still move when false
   uint8_t volumePercent = 45;   // 0..100
   PersonalityChatter idleChatter = PersonalityChatter::Rare;
-  uint8_t emoteChannel = 8;     // 1-based CRSF channel of the momentary emote switch (Boxer SH); 0 = none
+  // 1-based CRSF channel of the momentary emote switch (Boxer SH mixed to CH9); 0 = none.
+  // CH1-CH8 are taken by the sticks and SA-SD (CH8 = SD tilt), so only 0 or 9..16 is valid.
+  uint8_t emoteChannel = 9;
   int8_t fixedEmote = -1;       // -1 = a random one each press, else that emote's index
 };
+
+// True for 0 (no switch) and CH9-CH16. CH1-CH8 carry the sticks and SA-SD.
+bool personalityEmoteChannelUsable(int channel);
 
 constexpr uint8_t kPersonalityEmoteCount = 5;
 // Stable names shared with Studio: curious, happy, bow, look, shy.

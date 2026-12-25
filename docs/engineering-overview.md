@@ -77,8 +77,9 @@ shoulders (DS3240) and 30 kg-class DS3230 units for the remaining leg drives. Th
 mechanical design inputs, not a substitute for measured stall-current,
 temperature, or loaded gait testing.
 
-The current CAD reference package contains the full assembly, body, and
-individual leg exports under [`cad/step`](../cad/step). The mechanical design
+The current CAD reference package contains the full assembly and individual leg
+exports under [`cad/step`](../cad/step) and print files under
+[`cad/print`](../cad/print). The mechanical design
 notes explain which exports to start with and how CAD changes affect the
 firmware constants: [`cad-design.md`](cad-design.md).
 
@@ -295,13 +296,13 @@ headers are kept accessible inside the central electronics cage.
 
 The first Domino prototype reused the older SpotMicro ESP32 Nitro PCB. Adding
 the CRSF receiver was a small practical modification: receiver power, ground,
-and TX were routed into the ESP32 serial input used by the firmware. The newer
-Domino PCB V1.1B keeps the same core architecture while adding headers,
-improving connector and silkscreen layout, and addressing issues found on the
-older board.
+and TX were routed into the ESP32 serial input used by the firmware. Domino
+PCB V1.2B keeps the same core architecture and adds plugs for the head, sound
+and antennas, relay control and current sensing. It has not yet been physically
+verified.
 
 The manufacturing package and PCB screenshots are under
-[`hardware/pcb/domino-quadruped-pcb-v1.1b`](../hardware/pcb/domino-quadruped-pcb-v1.1b).
+[`hardware/pcb/domino-quadruped-pcb-v1.2b`](../hardware/pcb/domino-quadruped-pcb-v1.2b).
 Servo power must remain separate from logic power, with a common ground and a
 regulator/BEC sized for realistic servo stall current.
 
@@ -320,7 +321,7 @@ These are the files worth opening when reviewing the project:
 | [`simulation/standalone/server.mjs`](../simulation/standalone/server.mjs) | Boxer HID input, firmware process control, state snapshots, and debug recording. |
 | [`simulation/standalone/web/src/physics.js`](../simulation/standalone/web/src/physics.js) | Rapier proxy bodies, contacts, servo motors, and the real-time sandbox loop. |
 | [`simulation/isaac/prototypes/pin_linkage/domino_cad_linkage_builder.py`](../simulation/isaac/prototypes/pin_linkage/domino_cad_linkage_builder.py) | CAD pivot extraction and explicit closed-linkage construction for Isaac experiments. |
-| [`hardware/pcb/domino-quadruped-pcb-v1.1b`](../hardware/pcb/domino-quadruped-pcb-v1.1b) | The board package that connects the mechanical and firmware architecture to real hardware. |
+| [`hardware/pcb/domino-quadruped-pcb-v1.2b`](../hardware/pcb/domino-quadruped-pcb-v1.2b) | The board package that connects the mechanical and firmware architecture to real hardware. |
 
 ## What Is Complete And What Is Not
 

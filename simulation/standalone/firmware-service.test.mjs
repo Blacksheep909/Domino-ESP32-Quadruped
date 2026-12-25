@@ -230,7 +230,7 @@ test("Domino PCB voltage telemetry uses the routed GPIO36 divider", () => {
   const endpointSource = readFileSync(path.join(repoRoot, "src", "live_robot_endpoint.cpp"), "utf8");
 
   assert.match(projectConfig, /DOMINO_VOLTAGE_ADC_PIN=36/);
-  assert.match(projectConfig, /DOMINO_VOLTAGE_DIVIDER_RATIO_MILLI=5000/);
+  assert.match(projectConfig, /DOMINO_VOLTAGE_DIVIDER_RATIO_MILLI=8000/);
   assert.match(monitorSource, /analogReadMilliVolts\(DOMINO_VOLTAGE_ADC_PIN\)/);
   assert.match(endpointSource, /if \(power\.voltageValid\) powerJson\["voltageV"\]/);
 });

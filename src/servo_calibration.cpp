@@ -17,18 +17,16 @@ constexpr int8_t kDefaultDirection[DOMINO_SERVO_CHANNEL_COUNT] = {
     -1, 1, 1, 1, 0, 0, 1, 1,
 };
 
-// Verified baseline for the installed Domino hardware: the profile read back from
-// the robot on 2026-10-10 with roll and tilt confirmed correct. kDefaultDirection
-// above is the CAD basis, NOT what this robot's shafts need: the left hips
-// (CH0 and CH14) are mounted inverted and the horns need small neutral trims.
-// Using the CAD basis as the profile default made every reset or fallback
-// silently drop those, which broke tilt. Indexed by channel; the matching
-// Studio table is DOMINO_BASELINE_CALIBRATION in live-calibration-state.js and
-// a test keeps the two identical.
+// Built-in baseline for a robot that has no saved calibration. Trims are zero:
+// they belong to one robot (its horns), so they are set in Studio and stored on
+// that robot. Directions follow from the design: the left hip servos (CH0 and
+// CH14) are mounted the other way round than in the CAD basis above. Indexed by
+// channel; the matching Studio table is DOMINO_BASELINE_CALIBRATION in
+// live-calibration-state.js and a test keeps the two identical.
 constexpr float kBaselineOffsetDeg[DOMINO_SERVO_CHANNEL_COUNT] = {
-    0.0f, 4.0f, 0.0f, 12.0f,
-    0.0f, 0.0f, 0.0f, -6.0f,
-    6.0f, 12.0f, -3.0f, 12.0f,
+    0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.0f,
+    0.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 0.0f, 0.0f, 0.0f,
 };
 constexpr int8_t kBaselineDirection[DOMINO_SERVO_CHANNEL_COUNT] = {

@@ -1,7 +1,7 @@
 # Domino Quadruped Studio
 
-Domino Quadruped Studio is the project's Windows x64 and Apple-silicon macOS application for simulation,
-robot inspection, calibration, telemetry, gait development and route planning.
+Domino Quadruped Studio is the desktop application for Windows, Macs with Apple
+silicon and Linux. It covers simulation, robot inspection, calibration, telemetry, gait development and route planning.
 It brings the Domino CAD, native firmware simulator, local service and robot
 companion tools into one workspace.
 
@@ -24,14 +24,14 @@ list what each version changes.
 
 ### Windows (x64)
 
-Run `Domino-Quadruped-Studio-<version>-x64.exe`, then open **Domino Quadruped
+Run `Domino-Quadruped-Studio-<version>-Windows-x64.exe`, then open **Domino Quadruped
 Studio** from the Start menu. A portable `.zip` is also published: extract it to
 a normal folder and run `DominoQuadrupedStudio.exe`. Installed copies update
 themselves: a banner offers **RESTART & UPDATE** when a new version is ready.
 
 ### macOS (Apple silicon)
 
-1. Download `Domino-Quadruped-Studio-<version>-arm64.dmg`, open it, and drag
+1. Download `Domino-Quadruped-Studio-<version>-macOS-arm64.dmg`, open it, and drag
    **Domino Quadruped Studio** into **Applications**.
 2. The app is not signed with an Apple Developer ID, so the first time macOS
    blocks a double-click. **Right-click (or Control-click) the app > Open**, then
@@ -53,8 +53,25 @@ themselves: a banner offers **RESTART & UPDATE** when a new version is ready.
 
 The robot's USB serial port appears on macOS as `/dev/cu.usbserial-…` or
 `/dev/cu.SLAB_USBtoUART`; Studio picks it automatically. The simulator, CAD
-preview, LIVE connection, calibration and gait tools work the same on both
-platforms.
+preview, LIVE connection, calibration and gait tools are the same on every
+platform.
+
+### Linux (x86_64)
+
+1. Download `Domino-Quadruped-Studio-<version>-Linux-x86_64.AppImage`, allow it
+   to run as a program, and open it:
+
+   ```bash
+   chmod +x Domino-Quadruped-Studio-*-Linux-x86_64.AppImage
+   ./Domino-Quadruped-Studio-*-Linux-x86_64.AppImage
+   ```
+
+   If it does not start, unpack the `.tar.gz` and run the program inside.
+2. **USB and firmware upload** need PlatformIO: on Linux, Studio finds the
+   serial port through it. If the port cannot be opened, add yourself to the
+   `dialout` group and log in again.
+3. **Updates:** Studio does not check for updates on Linux. Download the new
+   file from the releases page.
 
 The application bundles its runtime dependencies, so ordinary use does not
 need a separate Node terminal.

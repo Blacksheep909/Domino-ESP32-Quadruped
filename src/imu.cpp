@@ -1,5 +1,9 @@
 #include "face.h"
+#include "depth_sensor.h"
+#include "head_bus.h"
 #include "imu.h"
+#include "board_pins.h"
+#include "imu_mount.h"
 
 #include <Wire.h>
 #ifndef DOMINO_SIL
@@ -24,12 +28,7 @@
 // pins; -DDOMINO_IMU_OWN_BUS_PROBE=0 skips the own-bus probe (shared bus only).
 // -DDOMINO_IMU_POWER_PIN=<gpio> feeds the MPU6050's VCC from a GPIO (it draws
 // ~4 mA) so a wedged IMU can be power-cycled during recovery.
-#ifndef DOMINO_IMU_SDA_PIN
-#define DOMINO_IMU_SDA_PIN 32
-#endif
-#ifndef DOMINO_IMU_SCL_PIN
-#define DOMINO_IMU_SCL_PIN 33
-#endif
+// The pins default in board_pins.h.
 #ifndef DOMINO_IMU_OWN_BUS_PROBE
 #define DOMINO_IMU_OWN_BUS_PROBE 1
 #endif
@@ -343,9 +342,10 @@ bool readSampleInto(ImuState &st) {
     st.gz_dps_filt += a * (st.gz_dps - st.gz_dps_filt);
   }
 
-  // Domino's mounted body yaw axis (+Z up) maps to negative sensor X.
+  // Rate about the body's up axis (imu_mount.h); turning left is positive.
   // Gravity cannot provide heading, so this remains a relative gyro heading.
-  const float mountedYawRateDps = -st.gx_dps_filt;
+  const float mountedYawRateDps =
+      imuToBody(st.gx_dps_filt, st.gy_dps_filt, st.gz_dps_filt).up;
   if (!st.yaw_initialized) {
     st.yaw_initialized = true;
     st.yaw_sample_ms = nowMs;
@@ -371,7 +371,12 @@ bool readSampleInto(ImuState &st) {
 #if DOMINO_IMU_OWN_BUS_SUPPORTED
 void imuTask(void *) {
   for (;;) {
-    if (readSampleInto(taskState)) {
+    bool sampled;
+    {
+      HeadBusLock lock;  // the depth sensor shares this bus
+      sampled = readSampleInto(taskState);
+    }
+    if (sampled) {
       portENTER_CRITICAL(&stateMux);
       latestState = taskState;
       latestFresh = true;
@@ -384,7 +389,10 @@ void imuTask(void *) {
       portEXIT_CRITICAL(&stateMux);
     }
     // OLED face pages share this bus; one changed page per pass (~3 ms).
-    faceServiceBus();
+    {
+      HeadBusLock lock;
+      faceServiceBus();
+    }
     vTaskDelay(pdMS_TO_TICKS(2));
   }
 }

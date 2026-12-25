@@ -1,0 +1,878 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 566" width="1000" height="566" font-family="Arial, Helvetica, sans-serif">
+<title>Screens on EYE 1 and EYE 2</title>
+<rect width="1000" height="566" fill="#fff"/>
+<clipPath id="c_connect_eyes_0"><rect x="210" y="30" width="540.0" height="145.8"/></clipPath><g clip-path="url(#c_connect_eyes_0)">
+<rect x="-1536.0" y="-1203.0" width="2610.0" height="1638.0" rx="3" fill="#eef3ea" stroke="#111" stroke-width="2.4" />
+<circle cx="-1321.8" cy="-547.4" r="15.3" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-1321.8" cy="-304.4" r="15.3" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-20.7" cy="-425.1" r="27.0" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-994.5" cy="-425.1" r="27.0" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-994.5" cy="-1136.0" r="27.0" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-20.7" cy="-1136.0" r="27.0" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-973.3" cy="-155.9" r="27.0" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-973.3" cy="366.4" r="27.0" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-1369.3" cy="366.4" r="27.0" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-1369.3" cy="-155.6" r="27.0" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-1460.8" cy="-1147.5" r="30.6" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="-1463.1" cy="356.7" r="30.6" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="1010.3" cy="-1147.5" r="30.6" fill="#fff" stroke="#555" stroke-width="1.2" />
+<circle cx="1014.9" cy="359.0" r="30.6" fill="#fff" stroke="#555" stroke-width="1.2" />
+<rect x="-1500.0" y="-565.8" width="343.8" height="280.8" rx="0" fill="#fff" stroke="#777" stroke-width="1.2" />
+<rect x="-1046.4" y="-1190.4" width="1077.7" height="819.7" rx="0" fill="#fff" stroke="#777" stroke-width="1.2" />
+<rect x="76.8" y="-1185.0" width="376.2" height="775.8" rx="0" fill="#fff" stroke="#777" stroke-width="1.2" />
+<rect x="483.6" y="-1096.8" width="514.8" height="873.0" rx="0" fill="#fff" stroke="#777" stroke-width="1.2" />
+<rect x="-882.6" y="-36.6" width="1119.6" height="457.2" rx="0" fill="#fff" stroke="#777" stroke-width="1.2" />
+<rect x="-1321.8" y="-1185.0" width="237.6" height="567.0" rx="0" fill="#fff" stroke="#777" stroke-width="1.2" />
+<rect x="-401.1" y="-292.2" width="549.0" height="180.0" rx="0" fill="#fff" stroke="#777" stroke-width="1.2" />
+<rect x="-1404.6" y="-191.4" width="468.0" height="594.0" rx="0" fill="#fff" stroke="#777" stroke-width="1.2" />
+<circle cx="-726.0" cy="-182.4" r="118.8" fill="#fff" stroke="#777" stroke-width="1.2" />
+<rect x="259.1" y="336.5" width="182.9" height="45.7" rx="0" fill="#fff" stroke="#555" stroke-width="1.0" />
+<rect x="455.3" y="336.5" width="137.2" height="45.7" rx="0" fill="#f1f1f1" stroke="#555" stroke-width="1.0" />
+<rect x="606.5" y="336.5" width="137.2" height="45.7" rx="0" fill="#f1f1f1" stroke="#555" stroke-width="1.0" />
+<rect x="259.1" y="206.9" width="182.9" height="45.7" rx="0" fill="#f1f1f1" stroke="#555" stroke-width="1.0" />
+<rect x="457.1" y="206.9" width="182.9" height="45.7" rx="0" fill="#f1f1f1" stroke="#555" stroke-width="1.0" />
+<rect x="259.1" y="77.3" width="182.9" height="45.7" rx="0" fill="#fff" stroke="#555" stroke-width="1.0" />
+<rect x="464.3" y="77.3" width="182.9" height="45.7" rx="0" fill="#fff" stroke="#555" stroke-width="1.0" />
+<rect x="669.5" y="77.3" width="182.9" height="45.7" rx="0" fill="#f1f1f1" stroke="#555" stroke-width="1.0" />
+<rect x="998.9" y="-189.1" width="45.7" height="182.9" rx="0" fill="#fff" stroke="#555" stroke-width="1.0" />
+<rect x="998.9" y="-0.1" width="45.7" height="274.3" rx="0" fill="#fff" stroke="#555" stroke-width="1.0" />
+<rect x="259.1" y="-52.3" width="228.6" height="45.7" rx="0" fill="#fff" stroke="#555" stroke-width="1.0" />
+<rect x="500.3" y="-52.3" width="182.9" height="45.7" rx="0" fill="#fff" stroke="#555" stroke-width="1.0" />
+<rect x="655.1" y="206.9" width="274.3" height="45.7" rx="0" fill="#f1f1f1" stroke="#555" stroke-width="1.0" />
+<rect x="757.7" y="336.5" width="182.9" height="45.7" rx="0" fill="#f1f1f1" stroke="#555" stroke-width="1.0" />
+<rect x="-151.3" y="-106.3" width="182.9" height="45.7" rx="0" fill="#f1f1f1" stroke="#555" stroke-width="1.0" />
+<g class="pad" data-pad="XT60.+" data-net="battery plus" data-x="-1213.8" data-y="-490.7">
+<rect x="-1263.3" y="-540.2" width="99.0" height="99.0" rx="49.5" fill="#b3261e" stroke="#111" stroke-width="1.4" />
+<circle cx="-1213.8" cy="-490.7" r="23.8" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="XT60.-" data-net="battery minus" data-x="-1213.8" data-y="-361.1">
+<rect x="-1263.3" y="-410.6" width="99.0" height="99.0" rx="49.5" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-1213.8" cy="-361.1" r="23.8" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SWITCH.C" data-net="battery plus" data-x="-1442.4" data-y="-688.2">
+<rect x="-1482.0" y="-727.8" width="79.2" height="79.2" rx="39.6" fill="#b3261e" stroke="#111" stroke-width="1.4" />
+<circle cx="-1442.4" cy="-688.2" r="19.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SWITCH.NO" data-net="battery plus, after the switch" data-x="-1442.4" data-y="-893.4">
+<rect x="-1482.0" y="-933.0" width="79.2" height="79.2" rx="39.6" fill="#b3261e" stroke="#111" stroke-width="1.4" />
+<circle cx="-1442.4" cy="-893.4" r="19.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SWITCH.LED+" data-net="LED GPIO2" data-x="-1363.2" data-y="-810.6">
+<rect x="-1378.5" y="-825.9" width="30.6" height="30.6" rx="0" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="-1363.2" cy="-810.6" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SWITCH.LED-" data-net="ground" data-x="-1363.2" data-y="-763.8">
+<rect x="-1378.5" y="-779.1" width="30.6" height="30.6" rx="15.299999999999999" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-1363.2" cy="-763.8" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="CURRENT-SENSOR.IN+" data-net="battery plus, after the sensor" data-x="-1156.4" data-y="-1107.7">
+<rect x="-1178.9" y="-1130.2" width="45.0" height="45.0" rx="0" fill="#b3261e" stroke="#111" stroke-width="1.4" />
+<circle cx="-1156.4" cy="-1107.7" r="10.8" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="CURRENT-SENSOR.IN-" data-net="battery plus, after the switch" data-x="-1247.9" data-y="-1107.7">
+<rect x="-1270.4" y="-1130.2" width="45.0" height="45.0" rx="22.494600000000002" fill="#b3261e" stroke="#111" stroke-width="1.4" />
+<circle cx="-1247.9" cy="-1107.7" r="10.8" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="CURRENT-SENSOR.VCC" data-net="5 V" data-x="-1156.4" data-y="-650.5">
+<rect x="-1169.0" y="-663.1" width="25.2" height="25.2" rx="0" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="-1156.4" cy="-650.5" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="CURRENT-SENSOR.S" data-net="IBAT RAW" data-x="-1202.1" data-y="-650.5">
+<rect x="-1214.7" y="-663.1" width="25.2" height="25.2" rx="12.5955" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="-1202.1" cy="-650.5" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="CURRENT-SENSOR.GND" data-net="ground" data-x="-1247.9" data-y="-650.5">
+<rect x="-1260.5" y="-663.1" width="25.2" height="25.2" rx="12.5955" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-1247.9" cy="-650.5" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="V-SENSOR.VIN" data-net="battery plus, after the sensor" data-x="-310.3" data-y="-161.4">
+<rect x="-346.3" y="-197.4" width="72.0" height="72.0" rx="0" fill="#b3261e" stroke="#111" stroke-width="1.4" />
+<circle cx="-310.3" cy="-161.4" r="17.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="V-SENSOR.GND(in)" data-net="ground" data-x="-310.3" data-y="-248.2">
+<rect x="-346.3" y="-284.2" width="72.0" height="72.0" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-310.3" cy="-248.2" r="17.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="V-SENSOR.S" data-net="VBAT ADC GPIO36" data-x="101.2" data-y="-248.2">
+<rect x="80.5" y="-268.9" width="41.4" height="41.4" rx="20.7" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="101.2" cy="-248.2" r="9.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="V-SENSOR.VCC" data-net="5 V" data-x="101.2" data-y="-202.5">
+<rect x="80.5" y="-223.2" width="41.4" height="41.4" rx="20.7" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="101.2" cy="-202.5" r="9.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="V-SENSOR.GND" data-net="ground" data-x="101.2" data-y="-156.8">
+<rect x="80.5" y="-177.5" width="41.4" height="41.4" rx="20.7" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="101.2" cy="-156.8" r="9.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SZBK07 BATTERY POWER.+" data-net="battery plus, after the sensor" data-x="-75.5" data-y="-848.0">
+<rect x="-120.5" y="-893.0" width="90.0" height="90.0" rx="45.0" fill="#b3261e" stroke="#111" stroke-width="1.4" />
+<circle cx="-75.5" cy="-848.0" r="21.6" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SZBK07 BATTERY POWER.-" data-net="battery minus" data-x="-75.5" data-y="-710.8">
+<rect x="-120.5" y="-755.8" width="90.0" height="90.0" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-75.5" cy="-710.8" r="21.6" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SZBK07 OUT.+" data-net="6.5 V" data-x="-939.6" data-y="-585.1">
+<rect x="-984.6" y="-630.1" width="90.0" height="90.0" rx="45.0" fill="#d86a00" stroke="#111" stroke-width="1.4" />
+<circle cx="-939.6" cy="-585.1" r="21.6" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SZBK07 OUT.-" data-net="ground" data-x="-939.6" data-y="-722.3">
+<rect x="-984.6" y="-767.3" width="90.0" height="90.0" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-939.6" cy="-722.3" r="21.6" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="V-REGULATOR.IN+" data-net="6.5 V" data-x="109.4" data-y="-440.3">
+<rect x="86.9" y="-462.8" width="45.0" height="45.0" rx="0" fill="#d86a00" stroke="#111" stroke-width="1.4" />
+<circle cx="109.4" cy="-440.3" r="10.8" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="V-REGULATOR.IN-" data-net="ground" data-x="420.3" data-y="-440.3">
+<rect x="397.8" y="-462.8" width="45.0" height="45.0" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="420.3" cy="-440.3" r="10.8" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="V-REGULATOR.OUT+" data-net="5 V" data-x="109.4" data-y="-1153.6">
+<rect x="86.9" y="-1176.1" width="45.0" height="45.0" rx="0" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="109.4" cy="-1153.6" r="10.8" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="V-REGULATOR.OUT-" data-net="ground" data-x="420.3" data-y="-1153.6">
+<rect x="397.8" y="-1176.1" width="45.0" height="45.0" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="420.3" cy="-1153.6" r="10.8" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="RELAY.IN" data-net="RELAY GPIO27" data-x="-1165.9" data-y="333.9">
+<rect x="-1181.2" y="306.9" width="30.6" height="54.0" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="-1165.9" cy="333.9" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="RELAY.VCC" data-net="5 V" data-x="-1120.2" data-y="333.9">
+<rect x="-1135.5" y="306.9" width="30.6" height="54.0" rx="15.299999999999999" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="-1120.2" cy="333.9" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="RELAY.GND" data-net="ground" data-x="-1074.5" data-y="333.9">
+<rect x="-1089.8" y="306.9" width="30.6" height="54.0" rx="15.299999999999999" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-1074.5" cy="333.9" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="RELAY.COM" data-net="6.5 V" data-x="-1171.0" data-y="-98.5">
+<rect x="-1198.0" y="-125.5" width="54.0" height="54.0" rx="27.0" fill="#d86a00" stroke="#111" stroke-width="1.4" />
+<circle cx="-1171.0" cy="-98.5" r="13.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="RELAY.NO" data-net="6.5 V, after the relay" data-x="-1081.0" data-y="-98.5">
+<rect x="-1108.0" y="-125.5" width="54.0" height="54.0" rx="27.0" fill="#d86a00" stroke="#111" stroke-width="1.4" />
+<circle cx="-1081.0" cy="-98.5" r="13.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="RELAY.NC" data-net="not connected" data-x="-1260.1" data-y="-97.9">
+<rect x="-1287.1" y="-124.9" width="54.0" height="54.0" rx="27.0" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="-1260.1" cy="-97.9" r="13.0" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M-1279.5,-117.4 L-1240.7,-78.5" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-1279.5,-78.5 L-1240.7,-117.4" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="SERVO.-" data-net="ground" data-x="-501.0" data-y="-182.4">
+<rect x="-533.4" y="-214.8" width="64.8" height="64.8" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-501.0" cy="-182.4" r="15.6" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SERVO.+" data-net="6.5 V, after the relay" data-x="-501.0" data-y="-99.6">
+<rect x="-533.4" y="-132.0" width="64.8" height="64.8" rx="32.4" fill="#d86a00" stroke="#111" stroke-width="1.4" />
+<circle cx="-501.0" cy="-99.6" r="15.6" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="C3.1" data-net="6.5 V, after the relay" data-x="-726.0" data-y="-137.4">
+<rect x="-747.6" y="-159.0" width="43.2" height="43.2" rx="0" fill="#d86a00" stroke="#111" stroke-width="1.4" />
+<circle cx="-726.0" cy="-137.4" r="10.4" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="C3.2" data-net="ground" data-x="-726.0" data-y="-227.4">
+<rect x="-747.6" y="-249.0" width="43.2" height="43.2" rx="21.599999999999998" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-726.0" cy="-227.4" r="10.4" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.3.3V" data-net="3.3 V" data-x="969.2" data-y="-246.8">
+<rect x="954.8" y="-261.2" width="28.8" height="28.8" rx="14.4" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-246.8" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.EN" data-net="not connected" data-x="969.2" data-y="-292.5">
+<rect x="954.8" y="-306.9" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-292.5" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M958.8,-302.9 L979.6,-282.1" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M958.8,-282.1 L979.6,-302.9" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO36" data-net="VBAT ADC GPIO36" data-x="969.2" data-y="-338.2">
+<rect x="954.8" y="-352.6" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-338.2" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO39" data-net="IBAT ADC GPIO39" data-x="969.2" data-y="-383.9">
+<rect x="954.8" y="-398.3" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-383.9" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO34" data-net="FOOT3 GPIO34" data-x="969.2" data-y="-429.7">
+<rect x="954.8" y="-444.1" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-429.7" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO35" data-net="FOOT4 GPIO35" data-x="969.2" data-y="-475.4">
+<rect x="954.8" y="-489.8" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-475.4" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO32" data-net="HEAD SDA GPIO32" data-x="969.2" data-y="-521.1">
+<rect x="954.8" y="-535.5" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-521.1" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO33" data-net="HEAD SCL GPIO33" data-x="969.2" data-y="-566.8">
+<rect x="954.8" y="-581.2" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-566.8" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO25" data-net="AMP LRC GPIO25" data-x="969.2" data-y="-612.5">
+<rect x="954.8" y="-626.9" width="28.8" height="28.8" rx="14.4" fill="#6a3d9a" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-612.5" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO26" data-net="AMP BCLK GPIO26" data-x="969.2" data-y="-658.3">
+<rect x="954.8" y="-672.7" width="28.8" height="28.8" rx="14.4" fill="#6a3d9a" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-658.3" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO27" data-net="RELAY GPIO27" data-x="969.2" data-y="-704.0">
+<rect x="954.8" y="-718.4" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-704.0" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO14" data-net="TRIGA GPIO14" data-x="969.2" data-y="-749.7">
+<rect x="954.8" y="-764.1" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-749.7" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO12" data-net="not connected" data-x="969.2" data-y="-795.4">
+<rect x="954.8" y="-809.8" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-795.4" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M958.8,-805.8 L979.6,-785.1" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M958.8,-785.1 L979.6,-805.8" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="ESP32.GND" data-net="ground" data-x="969.2" data-y="-841.1">
+<rect x="954.8" y="-855.5" width="28.8" height="28.8" rx="14.4" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-841.1" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO13" data-net="TRIGB FOOT1 GPIO13" data-x="969.2" data-y="-886.9">
+<rect x="954.8" y="-901.3" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-886.9" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO9" data-net="not connected" data-x="969.2" data-y="-932.6">
+<rect x="954.8" y="-947.0" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-932.6" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M958.8,-943.0 L979.6,-922.2" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M958.8,-922.2 L979.6,-943.0" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO10" data-net="not connected" data-x="969.2" data-y="-978.3">
+<rect x="954.8" y="-992.7" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-978.3" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M958.8,-988.7 L979.6,-967.9" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M958.8,-967.9 L979.6,-988.7" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO11" data-net="not connected" data-x="969.2" data-y="-1024.0">
+<rect x="954.8" y="-1038.4" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-1024.0" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M958.8,-1034.4 L979.6,-1013.7" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M958.8,-1013.7 L979.6,-1034.4" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="ESP32.5V" data-net="5 V" data-x="969.2" data-y="-1069.7">
+<rect x="954.8" y="-1084.1" width="28.8" height="28.8" rx="14.4" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="969.2" cy="-1069.7" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GND.3" data-net="ground" data-x="512.0" data-y="-246.8">
+<rect x="497.6" y="-261.2" width="28.8" height="28.8" rx="14.4" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-246.8" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO23" data-net="AMP DIN GPIO23" data-x="512.0" data-y="-292.5">
+<rect x="497.6" y="-306.9" width="28.8" height="28.8" rx="14.4" fill="#6a3d9a" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-292.5" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO22" data-net="SCL GPIO22" data-x="512.0" data-y="-338.2">
+<rect x="497.6" y="-352.6" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-338.2" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO1" data-net="not connected" data-x="512.0" data-y="-383.9">
+<rect x="497.6" y="-398.3" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-383.9" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M501.6,-394.3 L522.4,-373.6" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M501.6,-373.6 L522.4,-394.3" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO3" data-net="IBUS GPIO3" data-x="512.0" data-y="-429.7">
+<rect x="497.6" y="-444.1" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-429.7" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO21" data-net="SDA GPIO21" data-x="512.0" data-y="-475.4">
+<rect x="497.6" y="-489.8" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-475.4" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GND.2" data-net="ground" data-x="512.0" data-y="-521.1">
+<rect x="497.6" y="-535.5" width="28.8" height="28.8" rx="14.4" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-521.1" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO19" data-net="TOF INT GPIO19" data-x="512.0" data-y="-566.8">
+<rect x="497.6" y="-581.2" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-566.8" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO18" data-net="TOF LPN GPIO18" data-x="512.0" data-y="-612.5">
+<rect x="497.6" y="-626.9" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-612.5" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO5" data-net="IO5" data-x="512.0" data-y="-658.3">
+<rect x="497.6" y="-672.7" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-658.3" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO17" data-net="CRSF RX GPIO17" data-x="512.0" data-y="-704.0">
+<rect x="497.6" y="-718.4" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-704.0" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO16" data-net="CRSF TX GPIO16" data-x="512.0" data-y="-749.7">
+<rect x="497.6" y="-764.1" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-749.7" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO4" data-net="BUZZER FOOT2 GPIO4" data-x="512.0" data-y="-795.4">
+<rect x="497.6" y="-809.8" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-795.4" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO0" data-net="not connected" data-x="512.0" data-y="-841.1">
+<rect x="497.6" y="-855.5" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-841.1" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M501.6,-851.5 L522.4,-830.8" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M501.6,-830.8 L522.4,-851.5" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO2" data-net="LED GPIO2" data-x="512.0" data-y="-886.9">
+<rect x="497.6" y="-901.3" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-886.9" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO15" data-net="IO15" data-x="512.0" data-y="-932.6">
+<rect x="497.6" y="-947.0" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-932.6" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO8" data-net="not connected" data-x="512.0" data-y="-978.3">
+<rect x="497.6" y="-992.7" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-978.3" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M501.6,-988.7 L522.4,-967.9" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M501.6,-967.9 L522.4,-988.7" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO7" data-net="not connected" data-x="512.0" data-y="-1024.0">
+<rect x="497.6" y="-1038.4" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-1024.0" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M501.6,-1034.4 L522.4,-1013.7" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M501.6,-1013.7 L522.4,-1034.4" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="ESP32.GPIO6" data-net="not connected" data-x="512.0" data-y="-1069.7">
+<rect x="497.6" y="-1084.1" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="512.0" cy="-1069.7" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M501.6,-1080.1 L522.4,-1059.4" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M501.6,-1059.4 L522.4,-1080.1" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="PCA9685 left.GND" data-net="ground" data-x="-847.8" data-y="75.5">
+<rect x="-862.2" y="61.1" width="28.8" height="28.8" rx="14.4" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-847.8" cy="75.5" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PCA9685 left.OE" data-net="not connected" data-x="-847.8" data-y="121.3">
+<rect x="-862.2" y="106.9" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="-847.8" cy="121.3" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M-858.2,110.9 L-837.4,131.6" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-858.2,131.6 L-837.4,110.9" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="PCA9685 left.SCL" data-net="SCL GPIO22" data-x="-847.8" data-y="167.0">
+<rect x="-862.2" y="152.6" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="-847.8" cy="167.0" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PCA9685 left.SDA" data-net="SDA GPIO21" data-x="-847.8" data-y="212.7">
+<rect x="-862.2" y="198.3" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="-847.8" cy="212.7" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PCA9685 left.VCC" data-net="3.3 V" data-x="-847.8" data-y="258.4">
+<rect x="-862.2" y="244.0" width="28.8" height="28.8" rx="14.4" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="-847.8" cy="258.4" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PCA9685 left.V+" data-net="not connected" data-x="-847.8" data-y="304.1">
+<rect x="-862.2" y="289.7" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="-847.8" cy="304.1" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M-858.2,293.8 L-837.4,314.5" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M-858.2,314.5 L-837.4,293.8" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="PCA9685 right.GND" data-net="ground" data-x="203.8" data-y="75.5">
+<rect x="189.4" y="61.1" width="28.8" height="28.8" rx="14.4" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="203.8" cy="75.5" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PCA9685 right.OE" data-net="not connected" data-x="203.8" data-y="121.3">
+<rect x="189.4" y="106.9" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="203.8" cy="121.3" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M193.4,110.9 L214.1,131.6" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M193.4,131.6 L214.1,110.9" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="PCA9685 right.SCL" data-net="SCL GPIO22" data-x="203.8" data-y="167.0">
+<rect x="189.4" y="152.6" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="203.8" cy="167.0" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PCA9685 right.SDA" data-net="SDA GPIO21" data-x="203.8" data-y="212.7">
+<rect x="189.4" y="198.3" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="203.8" cy="212.7" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PCA9685 right.VCC" data-net="3.3 V" data-x="203.8" data-y="258.4">
+<rect x="189.4" y="244.0" width="28.8" height="28.8" rx="14.4" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="203.8" cy="258.4" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PCA9685 right.V+" data-net="not connected" data-x="203.8" data-y="304.1">
+<rect x="189.4" y="289.7" width="28.8" height="28.8" rx="14.4" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="203.8" cy="304.1" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+<path d="M193.4,293.8 L214.1,314.5" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M193.4,314.5 L214.1,293.8" fill="none" stroke="#8a8a8a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<g class="pad" data-pad="CRSF.GND" data-net="ground" data-x="282.0" data-y="359.4">
+<rect x="269.4" y="343.2" width="25.2" height="32.4" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="282.0" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="CRSF.5V" data-net="5 V" data-x="327.7" data-y="359.4">
+<rect x="315.1" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="327.7" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="CRSF.RX" data-net="CRSF RX GPIO17" data-x="373.4" data-y="359.4">
+<rect x="360.8" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="373.4" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="CRSF.TX" data-net="CRSF TX GPIO16" data-x="419.2" data-y="359.4">
+<rect x="406.6" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="419.2" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="IBUS.GND" data-net="ground" data-x="478.2" data-y="359.4">
+<rect x="465.6" y="343.2" width="25.2" height="32.4" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="478.2" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="IBUS.5V" data-net="5 V" data-x="523.9" data-y="359.4">
+<rect x="511.3" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="523.9" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="IBUS.S" data-net="IBUS GPIO3" data-x="569.6" data-y="359.4">
+<rect x="557.0" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="569.6" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="BUZZER.GND" data-net="ground" data-x="629.4" data-y="359.4">
+<rect x="616.8" y="343.2" width="25.2" height="32.4" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="629.4" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="BUZZER.3V3" data-net="3.3 V" data-x="675.1" data-y="359.4">
+<rect x="662.5" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="675.1" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="BUZZER.S" data-net="BUZZER FOOT2 GPIO4" data-x="720.8" data-y="359.4">
+<rect x="708.2" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="720.8" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SONAR A.5V" data-net="5 V" data-x="282.0" data-y="229.8">
+<rect x="269.4" y="213.6" width="25.2" height="32.4" rx="0" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="282.0" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SONAR A.TRG" data-net="TRIGA GPIO14" data-x="327.7" data-y="229.8">
+<rect x="315.1" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="327.7" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SONAR A.ECH" data-net="ECHOA 5V" data-x="373.4" data-y="229.8">
+<rect x="360.8" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="373.4" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SONAR A.GND" data-net="ground" data-x="419.2" data-y="229.8">
+<rect x="406.6" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="419.2" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SONAR B.5V" data-net="5 V" data-x="480.0" data-y="229.8">
+<rect x="467.4" y="213.6" width="25.2" height="32.4" rx="0" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="480.0" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SONAR B.TRG" data-net="TRIGB FOOT1 GPIO13" data-x="525.7" data-y="229.8">
+<rect x="513.1" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="525.7" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SONAR B.ECH" data-net="ECHOB 5V" data-x="571.4" data-y="229.8">
+<rect x="558.8" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="571.4" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SONAR B.GND" data-net="ground" data-x="617.2" data-y="229.8">
+<rect x="604.6" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="617.2" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="EYE 1.3V3" data-net="3.3 V" data-x="282.0" data-y="100.2">
+<rect x="269.4" y="84.0" width="25.2" height="32.4" rx="0" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="282.0" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="EYE 1.GND" data-net="ground" data-x="327.7" data-y="100.2">
+<rect x="315.1" y="84.0" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="327.7" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="EYE 1.SDA" data-net="HEAD SDA GPIO32" data-x="373.4" data-y="100.2">
+<rect x="360.8" y="84.0" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="373.4" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="EYE 1.SCL" data-net="HEAD SCL GPIO33" data-x="419.2" data-y="100.2">
+<rect x="406.6" y="84.0" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="419.2" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="GYRO.3V3" data-net="3.3 V" data-x="1021.8" data-y="-166.2">
+<rect x="1005.6" y="-178.8" width="32.4" height="25.2" rx="0" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="-166.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="GYRO.GND" data-net="ground" data-x="1021.8" data-y="-120.5">
+<rect x="1005.6" y="-133.1" width="32.4" height="25.2" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="-120.5" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="GYRO.SDA" data-net="HEAD SDA GPIO32" data-x="1021.8" data-y="-74.8">
+<rect x="1005.6" y="-87.4" width="32.4" height="25.2" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="-74.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="GYRO.SCL" data-net="HEAD SCL GPIO33" data-x="1021.8" data-y="-29.0">
+<rect x="1005.6" y="-41.6" width="32.4" height="25.2" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="-29.0" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="DEPTH.3V3" data-net="3.3 V" data-x="1021.8" data-y="22.8">
+<rect x="1005.6" y="10.2" width="32.4" height="25.2" rx="0" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="22.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="DEPTH.GND" data-net="ground" data-x="1021.8" data-y="68.5">
+<rect x="1005.6" y="55.9" width="32.4" height="25.2" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="68.5" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="DEPTH.SDA" data-net="HEAD SDA GPIO32" data-x="1021.8" data-y="114.2">
+<rect x="1005.6" y="101.6" width="32.4" height="25.2" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="114.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="DEPTH.SCL" data-net="HEAD SCL GPIO33" data-x="1021.8" data-y="160.0">
+<rect x="1005.6" y="147.4" width="32.4" height="25.2" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="160.0" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="DEPTH.INT" data-net="TOF INT GPIO19" data-x="1021.8" data-y="205.7">
+<rect x="1005.6" y="193.1" width="32.4" height="25.2" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="205.7" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="DEPTH.LPn" data-net="TOF LPN GPIO18" data-x="1021.8" data-y="251.4">
+<rect x="1005.6" y="238.8" width="32.4" height="25.2" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="1021.8" cy="251.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="EYE 2.3V3" data-net="3.3 V" data-x="487.2" data-y="100.2">
+<rect x="474.6" y="84.0" width="25.2" height="32.4" rx="0" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="487.2" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="EYE 2.GND" data-net="ground" data-x="532.9" data-y="100.2">
+<rect x="520.3" y="84.0" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="532.9" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="EYE 2.SDA" data-net="HEAD SDA GPIO32" data-x="578.6" data-y="100.2">
+<rect x="566.0" y="84.0" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="578.6" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="EYE 2.SCL" data-net="HEAD SCL GPIO33" data-x="624.4" data-y="100.2">
+<rect x="611.8" y="84.0" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="624.4" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="AUX I2C.3V3" data-net="3.3 V" data-x="692.4" data-y="100.2">
+<rect x="679.8" y="84.0" width="25.2" height="32.4" rx="0" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="692.4" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="AUX I2C.GND" data-net="ground" data-x="738.1" data-y="100.2">
+<rect x="725.5" y="84.0" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="738.1" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="AUX I2C.SDA" data-net="SDA GPIO21" data-x="783.8" data-y="100.2">
+<rect x="771.2" y="84.0" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="783.8" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="AUX I2C.SCL" data-net="SCL GPIO22" data-x="829.6" data-y="100.2">
+<rect x="817.0" y="84.0" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="829.6" cy="100.2" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="AMP.LRC" data-net="AMP LRC GPIO25" data-x="282.0" data-y="-29.4">
+<rect x="269.4" y="-45.6" width="25.2" height="32.4" rx="0" fill="#6a3d9a" stroke="#111" stroke-width="1.4" />
+<circle cx="282.0" cy="-29.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="AMP.BCK" data-net="AMP BCLK GPIO26" data-x="327.7" data-y="-29.4">
+<rect x="315.1" y="-45.6" width="25.2" height="32.4" rx="12.6" fill="#6a3d9a" stroke="#111" stroke-width="1.4" />
+<circle cx="327.7" cy="-29.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="AMP.DIN" data-net="AMP DIN GPIO23" data-x="373.4" data-y="-29.4">
+<rect x="360.8" y="-45.6" width="25.2" height="32.4" rx="12.6" fill="#6a3d9a" stroke="#111" stroke-width="1.4" />
+<circle cx="373.4" cy="-29.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="AMP.GND" data-net="ground" data-x="419.2" data-y="-29.4">
+<rect x="406.6" y="-45.6" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="419.2" cy="-29.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="AMP.5VA" data-net="accessory 5 V" data-x="464.9" data-y="-29.4">
+<rect x="452.3" y="-45.6" width="25.2" height="32.4" rx="12.6" fill="#c2185b" stroke="#111" stroke-width="1.4" />
+<circle cx="464.9" cy="-29.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ANTENNAS.5VA" data-net="accessory 5 V" data-x="523.2" data-y="-29.4">
+<rect x="510.6" y="-45.6" width="25.2" height="32.4" rx="0" fill="#c2185b" stroke="#111" stroke-width="1.4" />
+<circle cx="523.2" cy="-29.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ANTENNAS.GND" data-net="ground" data-x="568.9" data-y="-29.4">
+<rect x="556.3" y="-45.6" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="568.9" cy="-29.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ANTENNAS.GND.2" data-net="ground" data-x="614.6" data-y="-29.4">
+<rect x="602.0" y="-45.6" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="614.6" cy="-29.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="ANTENNAS.5VA.2" data-net="accessory 5 V" data-x="660.4" data-y="-29.4">
+<rect x="647.8" y="-45.6" width="25.2" height="32.4" rx="12.6" fill="#c2185b" stroke="#111" stroke-width="1.4" />
+<circle cx="660.4" cy="-29.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="5VA IN.+" data-net="accessory 5 V" data-x="732.0" data-y="-29.4">
+<rect x="705.0" y="-56.4" width="54.0" height="54.0" rx="27.0" fill="#c2185b" stroke="#111" stroke-width="1.4" />
+<circle cx="732.0" cy="-29.4" r="13.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="5VA IN.-" data-net="ground" data-x="807.6" data-y="-29.4">
+<rect x="780.6" y="-56.4" width="54.0" height="54.0" rx="0" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="807.6" cy="-29.4" r="13.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="FEET.3V3" data-net="3.3 V" data-x="678.0" data-y="229.8">
+<rect x="665.4" y="213.6" width="25.2" height="32.4" rx="0" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="678.0" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="FEET.F1" data-net="FOOT1 IN" data-x="723.7" data-y="229.8">
+<rect x="711.1" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="723.7" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="FEET.F2" data-net="FOOT2 IN" data-x="769.4" data-y="229.8">
+<rect x="756.8" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="769.4" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="FEET.F3" data-net="FOOT3 GPIO34" data-x="815.2" data-y="229.8">
+<rect x="802.6" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="815.2" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="FEET.F4" data-net="FOOT4 GPIO35" data-x="860.9" data-y="229.8">
+<rect x="848.3" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="860.9" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="FEET.GND" data-net="ground" data-x="906.6" data-y="229.8">
+<rect x="894.0" y="213.6" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="906.6" cy="229.8" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SPARE IO.3V3" data-net="3.3 V" data-x="780.6" data-y="359.4">
+<rect x="768.0" y="343.2" width="25.2" height="32.4" rx="0" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="780.6" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SPARE IO.IO5" data-net="IO5" data-x="826.3" data-y="359.4">
+<rect x="813.7" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="826.3" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SPARE IO.I15" data-net="IO15" data-x="872.0" data-y="359.4">
+<rect x="859.4" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="872.0" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="SPARE IO.GND" data-net="ground" data-x="917.8" data-y="359.4">
+<rect x="905.2" y="343.2" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="917.8" cy="359.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PWR.5V" data-net="5 V" data-x="-128.4" data-y="-83.4">
+<rect x="-141.0" y="-99.6" width="25.2" height="32.4" rx="0" fill="#a87900" stroke="#111" stroke-width="1.4" />
+<circle cx="-128.4" cy="-83.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PWR.GND" data-net="ground" data-x="-82.7" data-y="-83.4">
+<rect x="-95.3" y="-99.6" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="-82.7" cy="-83.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PWR.3V3" data-net="3.3 V" data-x="-37.0" data-y="-83.4">
+<rect x="-49.6" y="-99.6" width="25.2" height="32.4" rx="12.6" fill="#2e7d32" stroke="#111" stroke-width="1.4" />
+<circle cx="-37.0" cy="-83.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="PWR.GND.2" data-net="ground" data-x="8.8" data-y="-83.4">
+<rect x="-3.8" y="-99.6" width="25.2" height="32.4" rx="12.6" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="8.8" cy="-83.4" r="6.0" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R1.1" data-net="IBAT RAW" data-x="202.8" data-y="-367.8">
+<rect x="187.5" y="-383.1" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="202.8" cy="-367.8" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R1.2" data-net="IBAT ADC GPIO39" data-x="385.7" data-y="-367.8">
+<rect x="370.4" y="-383.1" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="385.7" cy="-367.8" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R2.1" data-net="ground" data-x="202.8" data-y="-321.0">
+<rect x="187.5" y="-336.3" width="30.6" height="30.6" rx="15.299999999999999" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="202.8" cy="-321.0" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R2.2" data-net="IBAT ADC GPIO39" data-x="385.7" data-y="-321.0">
+<rect x="370.4" y="-336.3" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="385.7" cy="-321.0" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R4.1" data-net="ECHOB 5V" data-x="202.8" data-y="-274.2">
+<rect x="187.5" y="-289.5" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="202.8" cy="-274.2" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R4.2" data-net="FOOT3 GPIO34" data-x="385.7" data-y="-274.2">
+<rect x="370.4" y="-289.5" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="385.7" cy="-274.2" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R5.1" data-net="ground" data-x="202.8" data-y="-227.4">
+<rect x="187.5" y="-242.7" width="30.6" height="30.6" rx="15.299999999999999" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="202.8" cy="-227.4" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R5.2" data-net="FOOT3 GPIO34" data-x="385.7" data-y="-227.4">
+<rect x="370.4" y="-242.7" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="385.7" cy="-227.4" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R6.1" data-net="ECHOA 5V" data-x="202.8" data-y="-180.6">
+<rect x="187.5" y="-195.9" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="202.8" cy="-180.6" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R6.2" data-net="FOOT4 GPIO35" data-x="385.7" data-y="-180.6">
+<rect x="370.4" y="-195.9" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="385.7" cy="-180.6" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R7.1" data-net="ground" data-x="202.8" data-y="-133.8">
+<rect x="187.5" y="-149.1" width="30.6" height="30.6" rx="15.299999999999999" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="202.8" cy="-133.8" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R7.2" data-net="FOOT4 GPIO35" data-x="385.7" data-y="-133.8">
+<rect x="370.4" y="-149.1" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="385.7" cy="-133.8" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R8.1" data-net="FOOT1 IN" data-x="-607.2" data-y="-268.8">
+<rect x="-622.5" y="-284.1" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="-607.2" cy="-268.8" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R8.2" data-net="TRIGB FOOT1 GPIO13" data-x="-424.3" data-y="-268.8">
+<rect x="-439.6" y="-284.1" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="-424.3" cy="-268.8" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R9.1" data-net="FOOT2 IN" data-x="-416.4" data-y="-76.2">
+<rect x="-431.7" y="-91.5" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="-416.4" cy="-76.2" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R9.2" data-net="BUZZER FOOT2 GPIO4" data-x="-233.5" data-y="-76.2">
+<rect x="-248.8" y="-91.5" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="-233.5" cy="-76.2" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R3.1" data-net="ground" data-x="56.1" data-y="-76.2">
+<rect x="40.8" y="-91.5" width="30.6" height="30.6" rx="15.299999999999999" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="56.1" cy="-76.2" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="R3.2" data-net="VBAT ADC GPIO36" data-x="239.0" data-y="-76.2">
+<rect x="223.7" y="-91.5" width="30.6" height="30.6" rx="15.299999999999999" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="239.0" cy="-76.2" r="7.3" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="C1.1" data-net="ground" data-x="447.6" data-y="-367.8">
+<rect x="433.2" y="-382.2" width="28.8" height="28.8" rx="14.4" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="447.6" cy="-367.8" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="C1.2" data-net="IBAT ADC GPIO39" data-x="447.6" data-y="-277.8">
+<rect x="433.2" y="-292.2" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="447.6" cy="-277.8" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="C2.1" data-net="ground" data-x="447.6" data-y="-223.8">
+<rect x="433.2" y="-238.2" width="28.8" height="28.8" rx="14.4" fill="#111111" stroke="#111" stroke-width="1.4" />
+<circle cx="447.6" cy="-223.8" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+<g class="pad" data-pad="C2.2" data-net="VBAT ADC GPIO36" data-x="447.6" data-y="-133.8">
+<rect x="433.2" y="-148.2" width="28.8" height="28.8" rx="14.4" fill="#1559a8" stroke="#111" stroke-width="1.4" />
+<circle cx="447.6" cy="-133.8" r="6.9" fill="#fff" stroke="#111" stroke-width="1" />
+</g>
+</g>
+<rect x="210.0" y="30.0" width="540.0" height="145.8" rx="0" fill="none" stroke="#888" stroke-width="1.3" stroke-dasharray="3 4" />
+<g class="part" data-part="oled">
+<rect x="60.0" y="300.0" width="374.4" height="226.2" rx="3.1" fill="#d5d9e0" stroke="#111" stroke-width="1.4" />
+<rect x="89.6" y="323.9" width="314.6" height="179.9" rx="0.0" fill="#2a2a2a" stroke="#111" stroke-width="1.1" />
+<rect x="101.6" y="334.3" width="290.7" height="147.7" rx="0.0" fill="#111" stroke="#111" stroke-width="0.8" />
+<rect x="210.8" y="365.5" width="72.8" height="83.2" rx="20.8" fill="#f4f4f4" stroke="none" stroke-width="0" />
+<circle cx="73.5" cy="313.5" r="7.28" fill="#fff" stroke="#555" stroke-width="0.9" />
+<circle cx="73.5" cy="512.7" r="7.28" fill="#fff" stroke="#555" stroke-width="0.9" />
+<circle cx="420.9" cy="313.5" r="7.28" fill="#fff" stroke="#555" stroke-width="0.9" />
+<circle cx="420.9" cy="512.7" r="7.28" fill="#fff" stroke="#555" stroke-width="0.9" />
+<circle cx="227.4" cy="310.4" r="4.42" fill="#111111" stroke="#111" stroke-width="0.9" />
+<circle cx="227.4" cy="310.4" r="1.68" fill="#fff" stroke="#111" stroke-width="0.5" />
+<circle cx="240.6" cy="310.4" r="4.42" fill="#2e7d32" stroke="#111" stroke-width="0.9" />
+<circle cx="240.6" cy="310.4" r="1.68" fill="#fff" stroke="#111" stroke-width="0.5" />
+<circle cx="253.8" cy="310.4" r="4.42" fill="#1559a8" stroke="#111" stroke-width="0.9" />
+<circle cx="253.8" cy="310.4" r="1.68" fill="#fff" stroke="#111" stroke-width="0.5" />
+<circle cx="267.0" cy="310.4" r="4.42" fill="#1559a8" stroke="#111" stroke-width="0.9" />
+<circle cx="267.0" cy="310.4" r="1.68" fill="#fff" stroke="#111" stroke-width="0.5" />
+</g>
+<path d="M282.0,100.2 L282.0,246.0 L240.6,246.0 L240.6,310.4" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M282.0,100.2 L282.0,246.0 L240.6,246.0 L240.6,310.4" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="lead" data-id="E1" data-from="EYE 1.3V3" data-to="Left screen.VCC" data-kind="v33"/>
+<circle cx="282.0" cy="100.2" r="2.6" fill="#2e7d32" stroke="#111" stroke-width="0.7" />
+<circle cx="240.6" cy="310.4" r="2.6" fill="#2e7d32" stroke="#111" stroke-width="0.7" />
+<path d="M327.7,100.2 L327.7,230.0 L227.4,230.0 L227.4,310.4" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M327.7,100.2 L327.7,230.0 L227.4,230.0 L227.4,310.4" fill="none" stroke="#111111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="lead" data-id="E2" data-from="EYE 1.GND" data-to="Left screen.GND" data-kind="gnd"/>
+<circle cx="327.7" cy="100.2" r="2.6" fill="#111111" stroke="#111" stroke-width="0.7" />
+<circle cx="227.4" cy="310.4" r="2.6" fill="#111111" stroke="#111" stroke-width="0.7" />
+<path d="M373.4,100.2 L373.4,214.0 L267.0,214.0 L267.0,310.4" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M373.4,100.2 L373.4,214.0 L267.0,214.0 L267.0,310.4" fill="none" stroke="#1559a8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="lead" data-id="E3" data-from="EYE 1.SDA" data-to="Left screen.SDA" data-kind="sig"/>
+<circle cx="373.4" cy="100.2" r="2.6" fill="#1559a8" stroke="#111" stroke-width="0.7" />
+<circle cx="267.0" cy="310.4" r="2.6" fill="#1559a8" stroke="#111" stroke-width="0.7" />
+<path d="M419.2,100.2 L419.2,198.0 L253.8,198.0 L253.8,310.4" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M419.2,100.2 L419.2,198.0 L253.8,198.0 L253.8,310.4" fill="none" stroke="#1559a8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="lead" data-id="E4" data-from="EYE 1.SCL" data-to="Left screen.SCL" data-kind="sig"/>
+<circle cx="419.2" cy="100.2" r="2.6" fill="#1559a8" stroke="#111" stroke-width="0.7" />
+<circle cx="253.8" cy="310.4" r="2.6" fill="#1559a8" stroke="#111" stroke-width="0.7" />
+<g class="part" data-part="oled">
+<rect x="560.0" y="300.0" width="374.4" height="226.2" rx="3.1" fill="#d5d9e0" stroke="#111" stroke-width="1.4" />
+<rect x="589.6" y="323.9" width="314.6" height="179.9" rx="0.0" fill="#2a2a2a" stroke="#111" stroke-width="1.1" />
+<rect x="601.6" y="334.3" width="290.7" height="147.7" rx="0.0" fill="#111" stroke="#111" stroke-width="0.8" />
+<rect x="710.8" y="365.5" width="72.8" height="83.2" rx="20.8" fill="#f4f4f4" stroke="none" stroke-width="0" />
+<circle cx="573.5" cy="313.5" r="7.28" fill="#fff" stroke="#555" stroke-width="0.9" />
+<circle cx="573.5" cy="512.7" r="7.28" fill="#fff" stroke="#555" stroke-width="0.9" />
+<circle cx="920.9" cy="313.5" r="7.28" fill="#fff" stroke="#555" stroke-width="0.9" />
+<circle cx="920.9" cy="512.7" r="7.28" fill="#fff" stroke="#555" stroke-width="0.9" />
+<circle cx="727.4" cy="310.4" r="4.42" fill="#111111" stroke="#111" stroke-width="0.9" />
+<circle cx="727.4" cy="310.4" r="1.68" fill="#fff" stroke="#111" stroke-width="0.5" />
+<circle cx="740.6" cy="310.4" r="4.42" fill="#2e7d32" stroke="#111" stroke-width="0.9" />
+<circle cx="740.6" cy="310.4" r="1.68" fill="#fff" stroke="#111" stroke-width="0.5" />
+<circle cx="753.8" cy="310.4" r="4.42" fill="#1559a8" stroke="#111" stroke-width="0.9" />
+<circle cx="753.8" cy="310.4" r="1.68" fill="#fff" stroke="#111" stroke-width="0.5" />
+<circle cx="767.0" cy="310.4" r="4.42" fill="#1559a8" stroke="#111" stroke-width="0.9" />
+<circle cx="767.0" cy="310.4" r="1.68" fill="#fff" stroke="#111" stroke-width="0.5" />
+</g>
+<path d="M487.2,100.2 L487.2,198.0 L740.6,198.0 L740.6,310.4" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M487.2,100.2 L487.2,198.0 L740.6,198.0 L740.6,310.4" fill="none" stroke="#2e7d32" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="lead" data-id="H1" data-from="EYE 2.3V3" data-to="Right screen.VCC" data-kind="v33"/>
+<circle cx="487.2" cy="100.2" r="2.6" fill="#2e7d32" stroke="#111" stroke-width="0.7" />
+<circle cx="740.6" cy="310.4" r="2.6" fill="#2e7d32" stroke="#111" stroke-width="0.7" />
+<path d="M532.9,100.2 L532.9,214.0 L727.4,214.0 L727.4,310.4" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M532.9,100.2 L532.9,214.0 L727.4,214.0 L727.4,310.4" fill="none" stroke="#111111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="lead" data-id="H2" data-from="EYE 2.GND" data-to="Right screen.GND" data-kind="gnd"/>
+<circle cx="532.9" cy="100.2" r="2.6" fill="#111111" stroke="#111" stroke-width="0.7" />
+<circle cx="727.4" cy="310.4" r="2.6" fill="#111111" stroke="#111" stroke-width="0.7" />
+<path d="M578.6,100.2 L578.6,230.0 L767.0,230.0 L767.0,310.4" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M578.6,100.2 L578.6,230.0 L767.0,230.0 L767.0,310.4" fill="none" stroke="#1559a8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="lead" data-id="H3" data-from="EYE 2.SDA" data-to="Right screen.SDA" data-kind="sig"/>
+<circle cx="578.6" cy="100.2" r="2.6" fill="#1559a8" stroke="#111" stroke-width="0.7" />
+<circle cx="767.0" cy="310.4" r="2.6" fill="#1559a8" stroke="#111" stroke-width="0.7" />
+<path d="M624.4,100.2 L624.4,246.0 L753.8,246.0 L753.8,310.4" fill="none" stroke="#fff" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M624.4,100.2 L624.4,246.0 L753.8,246.0 L753.8,310.4" fill="none" stroke="#1559a8" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" class="lead" data-id="H4" data-from="EYE 2.SCL" data-to="Right screen.SCL" data-kind="sig"/>
+<circle cx="624.4" cy="100.2" r="2.6" fill="#1559a8" stroke="#111" stroke-width="0.7" />
+<circle cx="753.8" cy="310.4" r="2.6" fill="#1559a8" stroke="#111" stroke-width="0.7" />
+<rect x="850.0" y="40.0" width="130.5" height="81.9" rx="2" fill="#eef3ea" stroke="#111" stroke-width="1.4" />
+<rect x="851.8" y="71.9" width="17.2" height="14.0" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="874.5" y="40.6" width="53.9" height="41.0" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="930.6" y="40.9" width="18.8" height="38.8" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="951.0" y="45.3" width="25.7" height="43.6" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="856.6" y="90.6" width="23.4" height="29.7" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="882.7" y="98.3" width="56.0" height="22.9" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="906.7" y="85.5" width="27.4" height="9.0" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="860.7" y="40.9" width="11.9" height="28.4" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="939.7" y="117.0" width="9.2" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="949.5" y="117.0" width="6.9" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="957.1" y="117.0" width="6.9" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="939.7" y="110.5" width="9.2" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="949.6" y="110.5" width="9.2" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="939.7" y="104.0" width="9.2" height="2.3" rx="0" fill="#b3261e" stroke="#b3261e" stroke-width="0.8" />
+<rect x="950.0" y="104.0" width="9.2" height="2.3" rx="0" fill="#b3261e" stroke="#b3261e" stroke-width="0.8" />
+<rect x="960.2" y="104.0" width="9.2" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="976.7" y="90.7" width="2.3" height="9.2" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="976.7" y="100.1" width="2.3" height="13.8" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="939.7" y="97.5" width="11.5" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="951.8" y="97.5" width="9.2" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="959.5" y="110.5" width="13.8" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="964.7" y="117.0" width="9.2" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="919.2" y="94.8" width="9.2" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="962.2" y="97.5" width="6.1" height="2.3" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="900.6" y="89.9" width="2.3" height="6.5" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<rect x="853.5" y="54.3" width="6.3" height="12.6" rx="0" fill="#fff" stroke="#999" stroke-width="0.8" />
+<text x="850.0" y="33.0" font-size="13" text-anchor="start" font-weight="normal" fill="#444" >On the board</text>
+<text x="282.0" y="144.7" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >3V3</text>
+<text x="327.7" y="144.7" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >GND</text>
+<text x="373.4" y="144.7" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >SDA</text>
+<text x="419.2" y="144.7" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >SCL</text>
+<text x="350.6" y="65.9" font-size="17.1" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >EYE 1</text>
+<text x="487.2" y="144.7" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >3V3</text>
+<text x="532.9" y="144.7" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >GND</text>
+<text x="578.6" y="144.7" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >SDA</text>
+<text x="624.4" y="144.7" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >SCL</text>
+<text x="555.8" y="65.9" font-size="17.1" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >EYE 2</text>
+<text x="692.4" y="144.7" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#333" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >3V3</text>
+<text x="247.2" y="547.2" font-size="17" text-anchor="middle" font-weight="bold" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >Left screen, address 0x3C</text>
+<text x="230.9" y="342.4" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#fff" transform="rotate(-90 230.9 342.4)" >GND</text>
+<text x="244.1" y="342.4" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#fff" transform="rotate(-90 244.1 342.4)" >VCC</text>
+<text x="257.3" y="342.4" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#fff" transform="rotate(-90 257.3 342.4)" >SCL</text>
+<text x="270.5" y="342.4" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#fff" transform="rotate(-90 270.5 342.4)" >SDA</text>
+<text x="747.2" y="547.2" font-size="17" text-anchor="middle" font-weight="bold" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >Right screen, address 0x3D</text>
+<text x="730.9" y="342.4" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#fff" transform="rotate(-90 730.9 342.4)" >GND</text>
+<text x="744.1" y="342.4" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#fff" transform="rotate(-90 744.1 342.4)" >VCC</text>
+<text x="757.3" y="342.4" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#fff" transform="rotate(-90 757.3 342.4)" >SCL</text>
+<text x="770.5" y="342.4" font-size="9.5" text-anchor="middle" font-weight="bold" fill="#fff" transform="rotate(-90 770.5 342.4)" >SDA</text>
+</svg>

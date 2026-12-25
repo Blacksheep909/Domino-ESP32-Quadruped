@@ -4,6 +4,8 @@
 
 Use the shopping list to sort the hardware, then the assembly tables to find which hole it goes in. Sizes and counts are from the Domino prototype assembly instructions. Check the fit on one unpowered leg before building all four. Front and rear are from the robot's point of view; **outside** faces away from the chassis. Left and right legs are mirror images.
 
+The counts are for the [v9 CAD](../cad/README.md). The motion sensor mount in the head needs four more M3 × 10 socket-head screws.
+
 ## Shopping list
 
 Quantities are for one robot. The converter mounting kit is listed separately from the chassis hardware.
@@ -12,10 +14,10 @@ Quantities are for one robot. The converter mounting kit is listed separately fr
 | ---: | --- | --- |
 | 4 | M3 × 8 low-head screw, head no taller than 1.7 mm | Lower-drive servo clamp to its horn |
 | 4 | M3 × 14 socket-head screw | Passive hip pivots |
-| 60 | M3 × 18 socket-head screw, grade 12.9 | 48 on legs and hip horns, 8 on end rail clamps, 4 on PCB |
-| 12 | M3 × 20 socket-head screw, grade 12.9 | 8 push-rod pins, 4 servo-clamp pinch screws |
+| 50 | M3 × 18 socket-head screw, grade 12.9 | 40 on legs and hip horns, 6 on end rail clamps, 4 on PCB |
+| 14 | M3 × 20 socket-head screw, grade 12.9 | 8 push-rod pins, 4 servo-clamp pinch screws, 2 on the switch bracket |
 | 6 | M3 × 20 countersunk screw | Front end plate to face plate |
-| 40 | M3 × 30 socket-head screw | 32 drive-servo mounts, 8 top and lower plates |
+| 44 | M3 × 30 socket-head screw | 32 drive-servo mounts, 8 top and lower plates, 4 leg pivots |
 | 8 | M3 × 40 socket-head screw, grade 12.9 | Two knee pins per leg |
 | 6 | M2.5 × 6 button-head screw | OLED bezel |
 | 2 | M2 × 5 pan-head screw | Optional depth-sensor board |
@@ -23,7 +25,7 @@ Quantities are for one robot. The converter mounting kit is listed separately fr
 | 8 | Screws supplied with the two MG90S servos | One ear, two horn-to-antenna and one centre screw per servo |
 | 92 | M3 nyloc nut | 76 on the legs and 16 on the chassis |
 | 4 | M3 nylon nut | PCB to top plate; do not substitute metal |
-| 216 | 3.5 × 8 × 0.5 mm flat washer | Nominal quantity; see the exceptions below |
+| 210 | 3.5 × 8 × 0.5 mm flat washer | Nominal quantity; see the exceptions below |
 | 32 | M3 aluminium spacer, 3 mm long and no more than 5.7 mm OD | Seven per leg and four under the top plate |
 | 4 | M3 tube bushing, 5.6 mm OD and no more than 5 mm long | Passive hip pivots |
 | 4 | MR63ZZ shielded ball bearing, 3 × 6 × 2.5 mm | Lower-drive pivots |
@@ -38,10 +40,10 @@ Quantities are for one robot. The converter mounting kit is listed separately fr
 | Hip servo ears to hub | 4 | Supplied hip-servo screw, up to 13 mm | Through ears, washer under each head, into the plastic hub; no nut |
 | Drive servo ears to hub | 8 | M3 × 30 | Outside to inside; M3 nylocs. Omit the nut-side washer where it fouls the servo case |
 | Carbon linkage rod clamps | 2 | M3 × 18 | Rod-clamp screw from inside; rod-side knee-clamp screw from outside. Both use M3 nylocs |
-| Pivot to rod-clamp fork | 1 | M3 × 18 | Inside, through a head washer; threads into the far side of the clamp, no nut |
+| Pivot to rod-clamp fork | 1 | M3 × 30 | Inside; washer under the head, washer and M3 nyloc outside. Tighten until the play is gone and the pivot still turns |
 | Lower-drive servo clamp to horn | 1 | M3 × 8 low head | From inside the tube socket into the second horn hole. Fit it before inserting the tube and check the head clears it |
 | Servo-clamp pinch | 1 | M3 × 20 | Outside; M3 nyloc |
-| Spring-clamp pinch and upper-tube knee-clamp pinch | 2 | M3 × 18 | Outside; one M3 nyloc each |
+| Upper-tube knee-clamp pinch | 1 | M3 × 18 | Outside; M3 nyloc |
 | Pivot to lower drive shaft | 1 | M3 × 18 | Outside, through MR63ZZ bearing and servo clamp into shaft; no washer or nut |
 | Upper drive arm to shaft and horn | 2 | M3 × 18 | Outside, washer under each head. Lower screw into shaft, upper into second horn hole; check the upper screw clears the servo |
 | Push rod to upper drive arm and to lower pivot | 2 | M3 × 20 | Outside; washer under head and M3 nyloc on the inside, without a nut-side washer |
@@ -61,10 +63,11 @@ Use one washer under each head and nut for the standard through-bolted clamps un
 | --- | ---: | --- | --- |
 | Hip horn to frame plate | 8 | M3 × 18 | Through the plate towards the hip with a washer under each head. Lower hole goes into the shaft, upper into the horn; check it clears the servo. Rear hips face the rear plate; front hips face the middle-front plate |
 | Passive end of each hip | 4 | M3 × 14 with tube bushing | Through the lower plate hole from the side away from the leg. Screw threads into the plate, tip runs in the bushing in the hub. No nut or threadlocker; front pair are reached through the eye openings |
-| Front and rear rail-end clamps | 8 | M3 × 18 | Heads above the top rails and below the bottom rails; washers and M3 nylocs |
+| Front and rear rail-end clamps | 6 | M3 × 18 | Heads above the top rails and below the bottom rails; washers and M3 nylocs. The two rear top clamps are in the next row |
+| Switch bracket on the two rear top clamps | 2 | M3 × 20 | From above through the bracket and the clamp; M3 nyloc and washer below. Without the bracket, use M3 × 18 as on the other clamps |
 | Top plate into top middle clamps | 4 | M3 × 30 | Down through the corners; washer and M3 nyloc under each clamp |
 | Lower plate into bottom middle clamps | 4 | M3 × 30 | Up through the corners; washer and M3 nyloc above each clamp |
-| PCB to top plate | 4 | M3 × 18 | Down through a washer and the top plate; 3 mm spacer before the PCB, nylon nut below. PCB components face down; compare actual hole spacing before drilling or slotting |
+| PCB to top plate | 4 | M3 × 18 | Down through a washer and the top plate; 3 mm spacer before the PCB, nylon nut below. PCB components face down. The v9 top plate has slots for the board's hole spacing |
 
 [Rail clamp positions](images/fasteners/rails.png) · [Exploded top plate](images/fasteners/top-plate.png) · [Exploded PCB stack](images/fasteners/pcb.png)
 

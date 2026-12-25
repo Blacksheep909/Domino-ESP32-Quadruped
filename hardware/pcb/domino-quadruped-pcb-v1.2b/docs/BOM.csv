@@ -1,0 +1,39 @@
+Ref,Qty,Value,Description,Part or type,Optional
+CN1,1,XT60PW-M,"Battery inlet, plug from the rear",AMASS XT60PW-M,
+SW1,1,Main switch wires,"Solder pads for the panel switch wires: 14 AWG on C and NO, thin wire on the LED",,
+U9,1,ACS712-30A module,"Current sensor module, 30 A type",ACS712 30A module,
+U7,1,0-25V sensor module,Voltage divider module 30k / 7.5k,0-25 V sensor module,
+R1,1,6.8k 1%,"Current signal divider, upper",1/4 W 1% metal film,
+R2,1,5.1k 1%,"Current signal divider, lower",1/4 W 1% metal film,
+R3,1,10k 1%,Battery divider: makes the 5:1 module 8:1,1/4 W 1% metal film,
+C1,1,100nF,ADC filter,"100 nF 50 V X7R, 5 mm pitch",
+C2,1,100nF,ADC filter,"100 nF 50 V X7R, 5 mm pitch",
+U11,1,SZBK07 converter,"Step-down converter set to 6.5 V, turned 180 degrees on its four original holes",SZBK07,
+LM1,1,LM2596 module 5.0V,"Step-down module fed from 6.5 V, set to 5.0 V",LM2596 module,
+U5,1,KY-019 relay module,"5 V relay module, 10 A contact",KY-019,
+J5,1,PCA9685 POWER,14 AWG wires to the PCA9685 screw terminal,,
+C3,1,1500uF 16V,"Servo rail capacitor, low ESR, standing","1500 uF 16 V low ESR, 12.5 mm, 5 mm pitch",
+U2,1,ESP32-DevKitC-32E,"Main controller, in sockets",ESP32-DevKitC-32E,
+U10,1,PCA9685 board,"16-channel servo driver, in sockets",PCA9685 16-channel board,
+J1,1,CRSF,"Radio receiver, V1.1B pin order",2.54 mm pin header 1x4,
+J2,1,IBUS,V1.1B pin order. GPIO3 is shared with USB: unplug it to upload firmware,2.54 mm pin header 1x3,
+J3,1,BUZZER,V1.1B pin order. Shares GPIO4 with FEET pin F2,2.54 mm pin header 1x3,
+U4,1,SONAR A,V1.1B pin order. ECHO now divided to 3.3 V for GPIO35,2.54 mm pin header 1x4,
+U3,1,SONAR B,V1.1B pin order. ECHO now divided to 3.3 V for GPIO34,2.54 mm pin header 1x4,
+J4,1,EYE 1,OLED eye on the head I2C bus (V1.1B OLED plug),2.54 mm pin header 1x4,
+J7,1,GYRO,Head-mounted MPU6050 on the head I2C bus. Only gyro connection on the board,2.54 mm pin header 1x4,
+J6,1,DEPTH,VL53L5CX depth sensor on the head I2C bus,2.54 mm pin header 1x6,
+J11,1,EYE 2,"Second OLED eye, same bus as EYE 1",2.54 mm pin header 1x4,yes
+J12,1,AUX I2C,OPTIONAL. Spare 3.3 V I2C on the servo bus. A fault here can stop the servos,2.54 mm pin header 1x4,yes
+J8,1,AMP,MAX98357A amplifier,2.54 mm pin header 1x5,
+J9,1,ANTENNAS,Antenna servo power only. Signals stay on PCA9685 channels 12 and 13,2.54 mm pin header 1x4,
+J10,1,5VA IN,From the LM2596 5 V output through fuse F2,,
+J13,1,FEET,OPTIONAL. Four foot switches that close to 3.3 V. Shares pins with SONAR and BUZZER,2.54 mm pin header 1x6,yes
+J14,1,SPARE IO,"OPTIONAL. The two free ESP32 pins. 3.3 V only, must not be pulled low at power-up",2.54 mm pin header 1x4,yes
+J15,1,PWR,"OPTIONAL. Regulated power for small sensors, 0.2 A in total",2.54 mm pin header 1x4,yes
+R4,1,1k,"SONAR B echo divider, upper",1/4 W 1% metal film,
+R5,1,2k,"SONAR B echo divider, lower. Also the pull-down for foot switch F3",1/4 W 1% metal film,
+R6,1,1k,"SONAR A echo divider, upper",1/4 W 1% metal film,
+R7,1,2k,"SONAR A echo divider, lower. Also the pull-down for foot switch F4",1/4 W 1% metal film,
+R8,1,1k,Protects the ESP32 output if foot switch F1 closes while the pin is driven,1/4 W 1% metal film,yes
+R9,1,1k,Protects the ESP32 output if foot switch F2 closes while the pin is driven,1/4 W 1% metal film,yes

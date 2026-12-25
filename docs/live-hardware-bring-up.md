@@ -5,7 +5,7 @@ a successful firmware build as proof of safe robot operation. Stop at the first
 failed gate. Keep the chassis supported, use current-limited power, and retain a
 physical means of isolating servo power.
 
-> These notes describe an earlier bring-up. They do not approve battery operation on the prototype V1.1B power path. Do not connect a battery until the power path and protection are verified.
+> These notes describe an earlier bring-up. For a robot with PCB V1.2B, use the first-use checks in [DQ-05](guides/pdf/Domino-DQ-05-Calibration-and-First-Power-Up-PCB-V1.2B.pdf).
 
 ## Before powering servos
 

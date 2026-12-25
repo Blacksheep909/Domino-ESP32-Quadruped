@@ -162,15 +162,21 @@ profile readback (`origin`). Studio shows a banner on the Calibration page:
 
 ### The built-in baseline (firmware 0.8.20 and later)
 
-The profile the firmware and Studio fall back to is **not** a blank CAD default.
-It is the verified profile for the installed hardware: the left hips (CH0 and
-CH14) inverted, and the horn trims (CH1 +4, CH3 +12, CH7 -6, CH8 +6, CH9 +12,
-CH10 -3, CH11 +12). A plain CAD-basis default does not invert the left hips,
-which breaks roll and tilt, so every reset or fallback used to wipe them.
-**Restore defaults** in Studio now restores this baseline too. The two tables
+The profile the firmware and Studio fall back to has every trim at zero and the
+servo directions of the standard build: the left hips (CH0 and CH14) are
+inverted, because their servos are mounted the other way round. A plain CAD
+default does not invert them, which breaks roll and tilt.
+
+Trims depend on how each servo horn sits on its spline, so they are different on
+every robot and are never built in. Set them with the calibration page and save
+them to the robot. Firmware 0.8.20 to 0.8.31 had the trims of one robot built in;
+firmware 0.8.32 removed them. A robot
+with a saved calibration keeps it.
+
+**Restore defaults** in Studio restores this baseline. The two tables
 (`kBaselineOffsetDeg` and `kBaselineDirection` in `src/servo_calibration.cpp`,
 and `DOMINO_BASELINE_CALIBRATION` in `live-calibration-state.js`) must stay
-identical; a test enforces it. If you recalibrate the robot, update both.
+identical; a test enforces it.
 
 ### Before every save
 

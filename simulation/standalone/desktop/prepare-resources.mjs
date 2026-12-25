@@ -37,7 +37,11 @@ cpSync(silSource, path.join(outputRoot, "sil", silName));
 cpSync(cadSource, path.join(outputRoot, "cad"), { recursive: true });
 for (const entry of ["platformio.ini", "src", "include", "lib"]) {
   const source = path.join(repoRoot, entry);
-  if (existsSync(source)) cpSync(source, path.join(outputRoot, "firmware", entry), { recursive: true });
+  // The builder's own Wi-Fi and link credentials never go into a package.
+  if (existsSync(source)) cpSync(source, path.join(outputRoot, "firmware", entry), {
+    recursive: true,
+    filter: (file) => path.basename(file) !== "live_robot_secrets.h",
+  });
 }
 for (const entry of [
   "companion-process.mjs",

@@ -7,20 +7,14 @@
 #include <math.h>
 #include <string.h>
 
+#include "board_pins.h"
+
 // MAX98357A wiring (I2S, not I2C):
-//   BCLK -> GPIO 26, LRC -> GPIO 25, DIN -> GPIO 27, VIN -> 5 V, GND -> GND.
+//   BCLK -> GPIO 26, LRC -> GPIO 25, DIN -> GPIO 23, VIN -> 5 V, GND -> GND.
 // Leave SD and GAIN unconnected (mono mix of both channels, 9 dB gain).
-// Move the pins with -DDOMINO_AUDIO_BCLK_PIN / _LRC_PIN / _DIN_PIN if PCB
-// V1.1B routes any of these GPIOs elsewhere.
-#ifndef DOMINO_AUDIO_BCLK_PIN
-#define DOMINO_AUDIO_BCLK_PIN 26
-#endif
-#ifndef DOMINO_AUDIO_LRC_PIN
-#define DOMINO_AUDIO_LRC_PIN 25
-#endif
-#ifndef DOMINO_AUDIO_DIN_PIN
-#define DOMINO_AUDIO_DIN_PIN 27
-#endif
+// DIN must not be on GPIO 27: the Domino PCB hard-wires that pin to the servo relay.
+// Move the pins with -DDOMINO_AUDIO_BCLK_PIN / _LRC_PIN / _DIN_PIN; the
+// defaults and the conflict checks are in board_pins.h.
 #ifndef DOMINO_AUDIO_DEFAULT_VOLUME
 #define DOMINO_AUDIO_DEFAULT_VOLUME 50
 #endif

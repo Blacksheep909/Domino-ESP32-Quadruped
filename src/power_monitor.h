@@ -17,3 +17,5 @@ struct PowerMonitorSample {
 void powerMonitorBegin();
 void powerMonitorUpdate(uint32_t now);
 PowerMonitorSample powerMonitorSample(uint32_t now);
+// The current sensor may only take its zero reading while servo power is off.
+void powerMonitorSetServoPowerOn(bool on);

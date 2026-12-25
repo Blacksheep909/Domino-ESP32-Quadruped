@@ -46,14 +46,20 @@
 #include "motion_smoothing.h"
 #include "i2c_bus.h"
 #include "imu.h"
+#include "imu_mount.h"
 #include "droid_reactions.h"
 #include "droid_voice.h"
 #include "personality.h"
 #include <string.h>
 #include "face.h"
+#include "depth_sensor.h"
 #include "power_monitor.h"
 #include "policy_runner.h"
+#include "servo_relay_guard.h"
+#include "status_light.h"
 #ifndef DOMINO_SIL
+#include <driver/gpio.h>
+#include "board_pins.h"
 #include "live_robot_endpoint.h"
 #include "loop_diagnostics.h"
 #endif
@@ -1713,18 +1719,20 @@ uint32_t policyInferLastUs = 0;
 uint32_t policyInferMaxUs = 0;
 uint32_t policyStepCount = 0;
 
-// MPU6050 sensor frame -> body frame (+x forward, +y left, +z up). Same
-// mounting transform as the balance mode: body = (ay, az, -ax).
+// MPU6050 sensor frame -> body frame (+x forward, +y left, +z up), with the
+// mounting transform every other consumer uses (imu_mount.h).
 PolicyImu readPolicyImu(uint32_t now) {
   PolicyImu imu{};
   constexpr float kDpsToRadps = kPi / 180.0f;
   imu.fresh = gImuState.online && gImuState.has_sample && imuSampleFresh(now);
-  imu.accelG[0] = gImuState.ay_g;
-  imu.accelG[1] = gImuState.az_g;
-  imu.accelG[2] = -gImuState.ax_g;
-  imu.gyroRadps[0] = gImuState.gy_dps * kDpsToRadps;
-  imu.gyroRadps[1] = gImuState.gz_dps * kDpsToRadps;
-  imu.gyroRadps[2] = -gImuState.gx_dps * kDpsToRadps;
+  const ImuBodyAxes accel = imuToBody(gImuState.ax_g, gImuState.ay_g, gImuState.az_g);
+  const ImuBodyAxes gyro = imuToBody(gImuState.gx_dps, gImuState.gy_dps, gImuState.gz_dps);
+  imu.accelG[0] = accel.forward;
+  imu.accelG[1] = accel.left;
+  imu.accelG[2] = accel.up;
+  imu.gyroRadps[0] = gyro.forward * kDpsToRadps;
+  imu.gyroRadps[1] = gyro.left * kDpsToRadps;
+  imu.gyroRadps[2] = gyro.up * kDpsToRadps;
   return imu;
 }
 
@@ -1829,7 +1837,114 @@ extern "C" void dominoPolicyTelemetry(uint32_t *lastUs, uint32_t *maxUs, uint32_
   *latched = policyFaultLatched;
 }
 
+#ifndef DOMINO_SIL
+#if !DOMINO_SERVO_RELAY_ENABLED
+#error "The Domino PCB feeds the servos through the relay on GPIO27: build with DOMINO_SERVO_RELAY_ENABLED=1."
+#endif
+static_assert(RX_PIN == kReceiverRxPin && TX_PIN == kReceiverTxPin &&
+              SDA == kServoSdaPin && SCL == kServoSclPin,
+              "board_pins.h does not match the receiver or servo I2C pins.");
+#endif
+
+// Servo-power relay (servo_relay_guard.h) and power-switch light
+// (status_light.h). The simulator runs the same guard without the pins.
+#if DOMINO_SERVO_RELAY_ENABLED
+ServoRelayGuard servoRelay;
+
+void writeServoRelay(bool on) {
+#ifndef DOMINO_SIL
+  gpio_set_level(static_cast<gpio_num_t>(kServoRelayPin),
+                 on == (DOMINO_SERVO_RELAY_ACTIVE_LEVEL == 1) ? 1 : 0);
+  powerMonitorSetServoPowerOn(on);
+  liveRobotEndpointSetServoPower(servoRelay.statusName());
+#else
+  (void)on;
+#endif
+}
+#endif
+
+void setStatusLight(bool on) {
+#if DOMINO_STATUS_LED_ENABLED && !defined(DOMINO_SIL)
+  gpio_set_level(static_cast<gpio_num_t>(DOMINO_STATUS_LED_PIN), on ? 1 : 0);
+#else
+  (void)on;
+#endif
+}
+
+// First thing in setup(): servo power off and light off. The level is latched
+// before the pin becomes an output, so the relay never sees a pulse.
+void boardOutputsBegin() {
+#if DOMINO_SERVO_RELAY_ENABLED
+  writeServoRelay(false);
+#ifndef DOMINO_SIL
+  pinMode(kServoRelayPin, OUTPUT);
+  writeServoRelay(false);
+#endif
+#endif
+#if DOMINO_STATUS_LED_ENABLED && !defined(DOMINO_SIL)
+  setStatusLight(false);
+  pinMode(DOMINO_STATUS_LED_PIN, OUTPUT);
+  // About 10 mA nominal: enough for the switch LED (12 mA at most).
+  gpio_set_drive_capability(static_cast<gpio_num_t>(DOMINO_STATUS_LED_PIN), GPIO_DRIVE_CAP_1);
+  setStatusLight(false);
+#endif
+}
+
+#ifndef DOMINO_SIL
+// Receiver passthrough stops the control loop, so nothing may stay powered.
+void boardOutputsForPassthrough() {
+#if DOMINO_SERVO_RELAY_ENABLED
+  servoRelay.forceOff(millis());
+  writeServoRelay(false);
+#endif
+  setStatusLight(true);
+}
+
+void updateStatusLight(uint32_t now) {
+#if DOMINO_STATUS_LED_ENABLED
+  static LowBatteryMonitor lowBattery(DOMINO_BATTERY_LOW_MV / 1000.0f);
+  const PowerMonitorSample power = powerMonitorSample(now);
+  const bool low = lowBattery.update(now, power.voltageValid, power.voltageV);
+  const LiveRobotState live = liveRobotEndpointState();
+  const bool fault = live == LiveRobotState::Estopped || live == LiveRobotState::Watchdog ||
+      live == LiveRobotState::Fault || motionIkFault;
+  setStatusLight(statusLightLevel(statusLightFor(true, low, fault), now));
+#else
+  (void)now;
+#endif
+}
+#endif
+
+#if DOMINO_SERVO_RELAY_ENABLED
+// Runs the relay guard and, until servo power is on and settled, holds the
+// robot in its stow pose by dropping every motion request.
+void updateServoPower(uint32_t now, MenuInputs *inputs) {
+  ServoRelayInputs relay;
+  relay.linkFresh = inputs->haveLink && inputs->motionCommandsFresh;
+  relay.failsafe = inputs->failsafeActive;
+  relay.saUs = ch_us[SA_CH_INDEX];
+  relay.stowed = outputMode == BODY_STOW && !modeTransitionActive() && sitBlend >= 0.98f &&
+      fabsf(lastPoseZ - kCloserPoseZ) <= kStandPoseToleranceMm;
+#ifndef DOMINO_SIL
+  relay.stowed = relay.stowed && servoOutputsEnabled();
+  relay.calibration = liveRobotEndpointCalibrationOwnsOutputs();
+  relay.hardStop = !relay.calibration && !liveRobotEndpointAllowsRadioControl();
+#if DOMINO_SERVO_RELAY_STUDIO_DRIVE
+  relay.studioDrive = activeManualControl.active && liveRobotEndpointAllowsLocomotion();
+#endif
+#endif
+  const ServoRelayGuard::State before = servoRelay.state();
+  writeServoRelay(servoRelay.update(now, relay));
+  if (servoRelay.state() != before) Serial.printf("Servo power: %s\n", servoRelay.statusName());
+  if (!servoRelay.motionAllowed(now)) {
+    inputs->standRequested = inputs->tiltSwitchDown = inputs->balanceRequested = false;
+    inputs->carefulWalkRequested = inputs->gaitRequested = inputs->policyRequested = false;
+  }
+}
+#endif
+
 void setup() {
+  boardOutputsBegin();
   // LIVE telemetry contains full controller, pose and servo snapshots. Use
   // large rings in both directions: profile-write commands are roughly 1.6 KB
   // and can otherwise overrun the ESP32's small default USB-UART RX buffer
@@ -1853,6 +1968,9 @@ void setup() {
 
 #if DOMINO_IMU_ENABLED
   imuInit();
+#endif
+#if DOMINO_DEPTH_ENABLED && !defined(DOMINO_SIL)
+  depthSensorBegin();  // shares the IMU's bus, so after it
 #endif
 
 #ifndef DOMINO_SIL
@@ -1902,6 +2020,13 @@ void setup() {
   Serial.println("All legs initialized at stow pose (waiting for CRSF link).");
   Serial.println("Debug logging ready.");
   logDebugState(millis(), false, false, false, false, false, false, tiltModeActive);
+#ifndef DOMINO_SIL
+  Serial.printf("Board: %s\n", DOMINO_BOARD_NAME);
+  // Reset the ESP32 if the control loop stops for 5 s. A reset releases GPIO27,
+  // which opens the relay, so a hung loop cannot keep the servos powered.
+  enableLoopWDT();
+#endif
+  setStatusLight(true);
 }
 
 // Telemetry mode for the OLED face: left screen power and link, right screen
@@ -1945,7 +2070,8 @@ void buildFaceTelemetry(char (*out)[kFaceTextLines][kFaceTextChars + 1], uint32_
   snprintf(out[1][1], kFaceTextChars + 1, "HEIGHT %d MM", static_cast<int>(lroundf(menuState.rideHeightMm)));
 #if DOMINO_IMU_ENABLED
   if (gImuState.online && gImuState.has_sample) {
-    snprintf(out[1][2], kFaceTextChars + 1, "IMU UP %.2fG", -gImuState.ax_g_filt);
+    snprintf(out[1][2], kFaceTextChars + 1, "IMU UP %.2fG",
+             imuToBody(gImuState.ax_g_filt, gImuState.ay_g_filt, gImuState.az_g_filt).up);
   } else {
     snprintf(out[1][2], kFaceTextChars + 1, "IMU OFFLINE");
   }
@@ -2005,7 +2131,10 @@ void loop() {
     ScopedLoopStage stage(LoopStage::Live);
     liveRobotEndpointLoop(now, pca);
   }
-  if (liveRobotEndpointReceiverPassthroughActive()) return;
+  if (liveRobotEndpointReceiverPassthroughActive()) {
+    boardOutputsForPassthrough();
+    return;
+  }
   activeManualControl = liveRobotEndpointManualControl();
   // A transport read may take time; schedule the servo pass against the
   // current clock rather than the timestamp captured before that read.
@@ -2030,6 +2159,10 @@ void loop() {
         (activeManualControl.height + 1.0f) * 0.5f *
         (kRideHeightMaxMm - kRideHeightMinMm);
   }
+  updateStatusLight(now);
+#endif
+#if DOMINO_SERVO_RELAY_ENABLED
+  updateServoPower(now, &inputs);
 #endif
   if (motionIkFault) {
     // Stop further gait/tilt requests after an unreachable target. Re-arm
@@ -2381,18 +2514,13 @@ void loop() {
         balanceRefValid = false;
       }
       if (menuState.mode == BODY_BALANCE && imuSampleFresh(now)) {
-        // Map IMU accel (sensor frame) into body frame and estimate roll/pitch
-        // from gravity. The IMU board is mounted with a 90-degree yaw offset,
-        // so first form an intermediate body-like vector and then rotate it
-        // -90 degrees about +Z to align with the body frame.
-        const float gx_body_meas = -gImuState.az_g_filt;   // intermediate forward
-        const float gy_body_meas =  gImuState.ay_g_filt;   // intermediate left
-        const float gz_body_meas = -gImuState.ax_g_filt;   // intermediate up
-
-        // Apply a -90 deg rotation about +Z: x' = y, y' = -x.
-        const float gx_body =  gy_body_meas;               // forward (+X_body)
-        const float gy_body = -gx_body_meas;               // left    (+Y_body)
-        const float gz_body =  gz_body_meas;               // up      (+Z_body)
+        // Map IMU accel (sensor frame) into body frame (imu_mount.h) and
+        // estimate roll/pitch from gravity.
+        const ImuBodyAxes gravity =
+            imuToBody(gImuState.ax_g_filt, gImuState.ay_g_filt, gImuState.az_g_filt);
+        const float gx_body = gravity.forward;             // forward (+X_body)
+        const float gy_body = gravity.left;                // left    (+Y_body)
+        const float gz_body = gravity.up;                  // up      (+Z_body)
 
         const float rollRad = atan2f(gy_body, gz_body);
         const float pitchRad = atan2f(-gx_body, sqrtf(gy_body * gy_body + gz_body * gz_body));
@@ -2504,6 +2632,10 @@ extern "C" int dominoSilBodyMode() {
 
 extern "C" int dominoSilRequestedMode() { return static_cast<int>(menuState.mode); }
 extern "C" int dominoSilTransitionStage() { return static_cast<int>(modeTransition.stage); }
+
+#if DOMINO_SERVO_RELAY_ENABLED
+extern "C" bool dominoSilServoPowerOn() { return servoRelay.powered(); }
+#endif
 
 extern "C" float dominoSilTargetZ() {
   if (modeTransitionActive()) return modeTransition.toHeight;

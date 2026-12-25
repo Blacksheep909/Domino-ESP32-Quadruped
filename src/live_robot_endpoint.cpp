@@ -56,6 +56,7 @@
 #include "droid_voice.h"
 #include "personality.h"
 #include "face.h"
+#include "depth_sensor.h"
 #include "calibration_lease.h"
 #include "gait_profile.h"
 #include "i2c_bus.h"
@@ -63,6 +64,8 @@
 #include "leg_controller.h"
 #include "loop_diagnostics.h"
 #include "motion_smoothing.h"
+#include "imu_mount.h"
+#include "board_pins.h"
 #include "power_monitor.h"
 #include "power_fault_guard.h"
 #include "policy_runner.h"
@@ -142,6 +145,7 @@ uint32_t bootId = 0;
 uint8_t controlBodyMode = 0;
 bool controlAwaitingStickCenter = false;
 bool benchMode = false;
+const char *servoPowerStatus = nullptr;  // null: built without the relay
 CalibrationLease calibrationLease;
 bool receiverPassthroughPending = false;
 bool receiverPassthroughActive = false;
@@ -264,7 +268,7 @@ CalibrationDecodeResult readCalibrationRecord(Preferences &preferences, const ch
 }
 
 // Load order: current record, previous record, then the firmware <= 0.8.15
-// raw blob. A usable record from any of them keeps the owner's calibration.
+// raw blob. A usable record from any of them keeps the robot's calibration.
 // Defaults are used only when nothing usable exists, and the reason is
 // recorded so Studio can warn instead of showing a stale or wrong profile.
 bool loadCalibrationProfile() {
@@ -802,7 +806,8 @@ void sendHello(bool bestEffort = false) {
   document["type"] = "robot-hello";
   document["robotId"] = "domino-esp32-quadruped";
   document["robotName"] = "Domino";
-  document["firmwareVersion"] = "0.8.31";
+  document["firmwareVersion"] = "0.8.32";
+  document["board"] = DOMINO_BOARD_NAME;
   document["robotState"] = stateName();
   addCalibrationOrigin(document["calibration"].to<JsonObject>());
   if (state == LiveRobotState::Fault && faultReason[0]) document["faultReason"] = faultReason;
@@ -833,8 +838,8 @@ void sendTelemetry(uint32_t now) {
     JsonObject powerJson = document["power"].to<JsonObject>();
     powerJson["timestampMs"] = power.timestampMs;
     if (power.voltageValid) powerJson["voltageV"] = power.voltageV;
-    if (power.currentValid) powerJson["currentA"] = power.currentA;
-    if (power.powerValid) powerJson["powerW"] = power.powerW;
+    if (power.currentValid) powerJson["currentA"] = roundf(power.currentA * 100.0f) / 100.0f;
+    if (power.powerValid) powerJson["powerW"] = roundf(power.powerW * 10.0f) / 10.0f;
   }
 
   JsonObject expected = document["expected"].to<JsonObject>();
@@ -877,9 +882,11 @@ void sendTelemetry(uint32_t now) {
   addBody(expected["body"].to<JsonObject>(), expectedPose);
 
   if (imuSampleFresh(now)) {
-    const float gx = gImuState.ay_g_filt;
-    const float gy = gImuState.az_g_filt;
-    const float gz = -gImuState.ax_g_filt;
+    const ImuBodyAxes gravity =
+        imuToBody(gImuState.ax_g_filt, gImuState.ay_g_filt, gImuState.az_g_filt);
+    const float gx = gravity.forward;
+    const float gy = gravity.left;
+    const float gz = gravity.up;
     JsonObject measured = document["measured"].to<JsonObject>();
     measured["timestampMs"] = now;
     JsonObject body = measured["body"].to<JsonObject>();
@@ -895,6 +902,22 @@ void sendTelemetry(uint32_t now) {
   if (state == LiveRobotState::Fault && faultReason[0]) diagnostics["faultReason"] = faultReason;
   diagnostics["outputsEnabled"] = servoOutputsEnabled();
   diagnostics["benchMode"] = benchMode;
+  // Left out of the once-a-second detailed line, which is already close to the
+  // 4 KB TX ring; a line that does not fit is skipped whole.
+  if (servoPowerStatus && !includeDetails) diagnostics["servoPower"] = servoPowerStatus;
+#if DOMINO_DEPTH_ENABLED
+  if (!includeDetails) {
+    const DepthReport depth = depthSensorReport(now);
+    JsonObject report = diagnostics["depth"].to<JsonObject>();
+    report["state"] = depth.state;
+    report["restarts"] = depth.restarts;
+    report["frames"] = depth.frames;
+    if (depth.fresh) {
+      report["zones"] = depth.validZones;
+      report["nearestMm"] = depth.nearestMm;
+    }
+  }
+#endif
   diagnostics["imuOnline"] = imuSampleFresh(now);
   if (gImuState.has_sample) diagnostics["imuSampleAgeMs"] = imuSampleAgeMs(now);
   diagnostics["imuConsecutiveErrors"] = imuConsecutiveErrorCount();
@@ -1555,7 +1578,7 @@ bool parsePersonalitySettings(JsonObjectConst in, PersonalitySettings *s) {
   out.soundEnabled = in["soundEnabled"];
   const int volume = in["volumePercent"];
   const int channel = in["emoteChannel"];
-  if (volume < 0 || volume > 100 || channel < 0 || channel > 16) return false;
+  if (volume < 0 || volume > 100 || !personalityEmoteChannelUsable(channel)) return false;
   out.volumePercent = static_cast<uint8_t>(volume);
   out.emoteChannel = static_cast<uint8_t>(channel);
   const char *chatter = in["idleChatter"] | "rare";
@@ -1993,6 +2016,8 @@ void liveRobotEndpointSetExpectedFootTarget(uint8_t legIndex, float xMm, float y
   expectedFootTargetsMm[legIndex][1] = yMm;
   expectedFootTargetsMm[legIndex][2] = zMm;
 }
+void liveRobotEndpointSetServoPower(const char *status) { servoPowerStatus = status; }
+
 LiveRobotState liveRobotEndpointState() { return state; }
 bool liveRobotEndpointAllowsLocomotion() { return state == LiveRobotState::Armed; }
 bool liveRobotEndpointAllowsRadioControl() {

@@ -61,6 +61,10 @@ export const LIVE_CALIBRATION_OUTPUTS = Object.freeze(
   }),
 );
 
+// The name every page shows for an output: the joint it moves on the robot.
+const calibrationOutputLabel = (channel) =>
+  LIVE_CALIBRATION_OUTPUTS.find((definition) => definition.channel === channel).label;
+
 export function calibrationOutputForModelChannel(modelChannel) {
   return LIVE_CALIBRATION_OUTPUTS.find((definition) => definition.modelChannel === Number(modelChannel));
 }
@@ -77,24 +81,23 @@ export function calibrationInspectionModelAngles(state, poseDeg = state?.jogOffs
 const finite = (value, fallback) => Number.isFinite(Number(value)) ? Number(value) : fallback;
 const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
 
-// Verified baseline for the installed hardware: the profile read back from the
-// robot on 2026-10-10 with roll and tilt confirmed correct. `defaultDirection`
-// is the CAD basis, not what this robot's shafts need (the left hips, CH0 and
-// CH14, are mounted inverted, and the horns need neutral trims). Defaulting to
-// the CAD basis made "Restore defaults" and any fallback silently drop those.
-// Keep identical to kBaselineOffsetDeg / kBaselineDirection in
-// src/servo_calibration.cpp; a test enforces it. Keyed by logical channel.
+// Built-in baseline for a robot without a saved calibration. Trims are zero:
+// they belong to one robot and are set on the Calibration page. Directions
+// follow from the design: the left hip servos (CH0 and CH14) are mounted the
+// other way round than in the CAD basis (`defaultDirection`). Keep identical to
+// kBaselineOffsetDeg / kBaselineDirection in src/servo_calibration.cpp; a test
+// enforces it. Keyed by logical channel.
 export const DOMINO_BASELINE_CALIBRATION = Object.freeze({
   0: Object.freeze({ offsetDeg: 0, direction: -1 }),
-  1: Object.freeze({ offsetDeg: 4, direction: -1 }),
+  1: Object.freeze({ offsetDeg: 0, direction: -1 }),
   2: Object.freeze({ offsetDeg: 0, direction: -1 }),
-  3: Object.freeze({ offsetDeg: 12, direction: 1 }),
+  3: Object.freeze({ offsetDeg: 0, direction: 1 }),
   4: Object.freeze({ offsetDeg: 0, direction: 1 }),
-  7: Object.freeze({ offsetDeg: -6, direction: -1 }),
-  8: Object.freeze({ offsetDeg: 6, direction: -1 }),
-  9: Object.freeze({ offsetDeg: 12, direction: 1 }),
-  10: Object.freeze({ offsetDeg: -3, direction: 1 }),
-  11: Object.freeze({ offsetDeg: 12, direction: 1 }),
+  7: Object.freeze({ offsetDeg: 0, direction: -1 }),
+  8: Object.freeze({ offsetDeg: 0, direction: -1 }),
+  9: Object.freeze({ offsetDeg: 0, direction: 1 }),
+  10: Object.freeze({ offsetDeg: 0, direction: 1 }),
+  11: Object.freeze({ offsetDeg: 0, direction: 1 }),
   14: Object.freeze({ offsetDeg: 0, direction: -1 }),
   15: Object.freeze({ offsetDeg: 0, direction: 1 }),
 });
@@ -332,7 +335,7 @@ export function calibrationChangeSummary(robotProfile, draft) {
     const before = robotProfile.joints.find((joint) => joint.logicalChannel === definition.channel);
     const after = draft.joints.find((joint) => joint.logicalChannel === definition.channel);
     if (!before || !after) continue;
-    const label = `${definition.label} (CH${definition.channel})`;
+    const label = `${calibrationOutputLabel(definition.channel)} (CH${definition.channel})`;
     if (before.direction !== after.direction) {
       summary.directionChanges.push({ label, from: sign(before.direction), to: sign(after.direction) });
       changed.add(definition.channel);
@@ -601,7 +604,7 @@ export function parseCalibrationProfileJson(text) {
         ![joint.offsetDeg, joint.minimumDeg, joint.maximumDeg].every(Number.isFinite) ||
         Math.abs(joint.offsetDeg) > 30 || joint.minimumDeg < -90 || joint.minimumDeg > 89 ||
         joint.maximumDeg > 90 || joint.maximumDeg < joint.minimumDeg + 1) {
-      throw new Error(`Invalid calibration values for ${definition.label}. Values were not imported.`);
+      throw new Error(`Invalid calibration values for ${calibrationOutputLabel(definition.channel)}. Values were not imported.`);
     }
     return { logicalChannel: definition.channel, channel: joint.channel, offsetDeg: joint.offsetDeg,
       direction: joint.direction, minimumDeg: joint.minimumDeg, maximumDeg: joint.maximumDeg };

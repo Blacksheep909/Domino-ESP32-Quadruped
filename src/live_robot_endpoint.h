@@ -28,6 +28,9 @@ void liveRobotEndpointReceiverPassthroughLoop();
 void liveRobotEndpointSetExpectedPose(const LiveRobotPoseSnapshot &pose);
 void liveRobotEndpointSetExpectedFootTarget(uint8_t legIndex, float xMm, float yMm, float zMm);
 void liveRobotEndpointSetControlState(uint8_t bodyMode, bool awaitingStickCenter);
+// Servo-power relay state for the telemetry diagnostics ("servoPower"): a
+// string literal from ServoRelayGuard::statusName().
+void liveRobotEndpointSetServoPower(const char *status);
 LiveRobotState liveRobotEndpointState();
 bool liveRobotEndpointAllowsLocomotion();
 // The CRSF receiver remains usable without a PC. LIVE can explicitly inhibit

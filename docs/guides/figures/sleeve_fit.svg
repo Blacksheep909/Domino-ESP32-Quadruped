@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" font-family="Arial, Helvetica, sans-serif">
+<title>Putting on the braided sleeve</title>
+<rect width="1000" height="250" fill="#fff"/>
+<text x="165.0" y="26.0" font-size="17" text-anchor="middle" font-weight="bold" fill="#111" >1. Slide on tube, sleeve, tube</text>
+<path d="M20.0,101.0 L266.0,101.0" fill="none" stroke="#8d6e63" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20.0,110.0 L266.0,110.0" fill="none" stroke="#b3261e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M20.0,119.0 L266.0,119.0" fill="none" stroke="#d86a00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="266.0" y="93.0" width="36.0" height="34.0" rx="3" fill="#333" stroke="#111" stroke-width="1.6" />
+<rect x="44.0" y="84.0" width="36.0" height="52.0" rx="3" fill="#bbb" stroke="#111" stroke-width="1.8" />
+<clipPath id="b6"><rect x="88" y="88" width="120" height="44"/></clipPath><g clip-path="url(#b6)">
+<rect x="88.0" y="88.0" width="120.0" height="44.0" rx="0" fill="#ececec" stroke="none" stroke-width="0" />
+<path d="M44.0,132.0 L88.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M44.0,88.0 L88.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M53.0,132.0 L97.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M53.0,88.0 L97.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M62.0,132.0 L106.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M62.0,88.0 L106.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M71.0,132.0 L115.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M71.0,88.0 L115.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M80.0,132.0 L124.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M80.0,88.0 L124.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M89.0,132.0 L133.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M89.0,88.0 L133.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M98.0,132.0 L142.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M98.0,88.0 L142.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M107.0,132.0 L151.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M107.0,88.0 L151.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M116.0,132.0 L160.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M116.0,88.0 L160.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M125.0,132.0 L169.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M125.0,88.0 L169.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M134.0,132.0 L178.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M134.0,88.0 L178.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M143.0,132.0 L187.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M143.0,88.0 L187.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M152.0,132.0 L196.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M152.0,88.0 L196.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M161.0,132.0 L205.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M161.0,88.0 L205.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M170.0,132.0 L214.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M170.0,88.0 L214.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M179.0,132.0 L223.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M179.0,88.0 L223.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M188.0,132.0 L232.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M188.0,88.0 L232.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M197.0,132.0 L241.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M197.0,88.0 L241.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M206.0,132.0 L250.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M206.0,88.0 L250.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M215.0,132.0 L259.0,88.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M215.0,88.0 L259.0,132.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="88.0" y="88.0" width="120.0" height="44.0" rx="0" fill="none" stroke="#111" stroke-width="1.8" />
+<rect x="216.0" y="84.0" width="36.0" height="52.0" rx="3" fill="#bbb" stroke="#111" stroke-width="1.8" />
+<text x="62.0" y="74.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >tube</text>
+<text x="148.0" y="74.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >sleeve</text>
+<text x="234.0" y="74.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >tube</text>
+<text x="284.0" y="150.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >plug</text>
+<text x="165.0" y="200.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >Push the sleeve together to open it.</text>
+<text x="165.0" y="218.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >Pass the plugs through one at a time.</text>
+<text x="500.0" y="26.0" font-size="17" text-anchor="middle" font-weight="bold" fill="#111" >2. Pull the sleeve long</text>
+<path d="M350.0,101.0 L650.0,101.0" fill="none" stroke="#8d6e63" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M350.0,110.0 L650.0,110.0" fill="none" stroke="#b3261e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M350.0,119.0 L650.0,119.0" fill="none" stroke="#d86a00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<clipPath id="b61"><rect x="396" y="94" width="208" height="32"/></clipPath><g clip-path="url(#b61)">
+<rect x="396.0" y="94.0" width="208.0" height="32.0" rx="0" fill="#ececec" stroke="none" stroke-width="0" />
+<path d="M364.0,126.0 L396.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M364.0,94.0 L396.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M372.0,126.0 L404.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M372.0,94.0 L404.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M380.0,126.0 L412.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M380.0,94.0 L412.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M388.0,126.0 L420.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M388.0,94.0 L420.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M396.0,126.0 L428.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M396.0,94.0 L428.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M404.0,126.0 L436.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M404.0,94.0 L436.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M412.0,126.0 L444.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M412.0,94.0 L444.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M420.0,126.0 L452.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M420.0,94.0 L452.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M428.0,126.0 L460.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M428.0,94.0 L460.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M436.0,126.0 L468.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M436.0,94.0 L468.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M444.0,126.0 L476.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M444.0,94.0 L476.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M452.0,126.0 L484.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M452.0,94.0 L484.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M460.0,126.0 L492.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M460.0,94.0 L492.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M468.0,126.0 L500.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M468.0,94.0 L500.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M476.0,126.0 L508.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M476.0,94.0 L508.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M484.0,126.0 L516.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M484.0,94.0 L516.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M492.0,126.0 L524.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M492.0,94.0 L524.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M500.0,126.0 L532.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M500.0,94.0 L532.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M508.0,126.0 L540.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M508.0,94.0 L540.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M516.0,126.0 L548.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M516.0,94.0 L548.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M524.0,126.0 L556.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M524.0,94.0 L556.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M532.0,126.0 L564.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M532.0,94.0 L564.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M540.0,126.0 L572.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M540.0,94.0 L572.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M548.0,126.0 L580.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M548.0,94.0 L580.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M556.0,126.0 L588.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M556.0,94.0 L588.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M564.0,126.0 L596.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M564.0,94.0 L596.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M572.0,126.0 L604.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M572.0,94.0 L604.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M580.0,126.0 L612.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M580.0,94.0 L612.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M588.0,126.0 L620.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M588.0,94.0 L620.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M596.0,126.0 L628.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M596.0,94.0 L628.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M604.0,126.0 L636.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M604.0,94.0 L636.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M612.0,126.0 L644.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M612.0,94.0 L644.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="396.0" y="94.0" width="208.0" height="32.0" rx="0" fill="none" stroke="#111" stroke-width="1.8" />
+<path d="M420.0,70.0 L378.0,70.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M372.0,70.0 L382.0,74.5 L382.0,65.5 L372.0,70.0" fill="#111" stroke="#111" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M580.0,70.0 L622.0,70.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M628.0,70.0 L618.0,65.5 L618.0,74.5 L628.0,70.0" fill="#111" stroke="#111" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="500.0" y="200.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >It becomes thinner and lies</text>
+<text x="500.0" y="218.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >close to the cables.</text>
+<text x="835.0" y="26.0" font-size="17" text-anchor="middle" font-weight="bold" fill="#111" >3. Shrink the tube over both ends</text>
+<path d="M685.0,101.0 L985.0,101.0" fill="none" stroke="#8d6e63" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M685.0,110.0 L985.0,110.0" fill="none" stroke="#b3261e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M685.0,119.0 L985.0,119.0" fill="none" stroke="#d86a00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+<clipPath id="b139"><rect x="736" y="94" width="198" height="32"/></clipPath><g clip-path="url(#b139)">
+<rect x="736.0" y="94.0" width="198.0" height="32.0" rx="0" fill="#ececec" stroke="none" stroke-width="0" />
+<path d="M704.0,126.0 L736.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M704.0,94.0 L736.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M712.0,126.0 L744.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M712.0,94.0 L744.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M720.0,126.0 L752.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M720.0,94.0 L752.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M728.0,126.0 L760.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M728.0,94.0 L760.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M736.0,126.0 L768.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M736.0,94.0 L768.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M744.0,126.0 L776.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M744.0,94.0 L776.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M752.0,126.0 L784.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M752.0,94.0 L784.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M760.0,126.0 L792.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M760.0,94.0 L792.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M768.0,126.0 L800.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M768.0,94.0 L800.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M776.0,126.0 L808.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M776.0,94.0 L808.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M784.0,126.0 L816.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M784.0,94.0 L816.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M792.0,126.0 L824.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M792.0,94.0 L824.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M800.0,126.0 L832.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M800.0,94.0 L832.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M808.0,126.0 L840.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M808.0,94.0 L840.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M816.0,126.0 L848.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M816.0,94.0 L848.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M824.0,126.0 L856.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M824.0,94.0 L856.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M832.0,126.0 L864.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M832.0,94.0 L864.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M840.0,126.0 L872.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M840.0,94.0 L872.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M848.0,126.0 L880.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M848.0,94.0 L880.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M856.0,126.0 L888.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M856.0,94.0 L888.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M864.0,126.0 L896.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M864.0,94.0 L896.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M872.0,126.0 L904.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M872.0,94.0 L904.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M880.0,126.0 L912.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M880.0,94.0 L912.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M888.0,126.0 L920.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M888.0,94.0 L920.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M896.0,126.0 L928.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M896.0,94.0 L928.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M904.0,126.0 L936.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M904.0,94.0 L936.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M912.0,126.0 L944.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M912.0,94.0 L944.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M920.0,126.0 L952.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M920.0,94.0 L952.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M928.0,126.0 L960.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M928.0,94.0 L960.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M936.0,126.0 L968.0,94.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M936.0,94.0 L968.0,126.0" fill="none" stroke="#444" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+<rect x="736.0" y="94.0" width="198.0" height="32.0" rx="0" fill="none" stroke="#111" stroke-width="1.8" />
+<rect x="711.0" y="91.0" width="50.0" height="38.0" rx="5" fill="#999" stroke="#111" stroke-width="1.8" />
+<rect x="909.0" y="91.0" width="50.0" height="38.0" rx="5" fill="#999" stroke="#111" stroke-width="1.8" />
+<path d="M711.0,78.0 L761.0,78.0" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M711.0,72.0 L711.0,84.0" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M761.0,72.0 L761.0,84.0" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="736.0" y="66.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >25 mm</text>
+<path d="M909.0,78.0 L959.0,78.0" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M909.0,72.0 L909.0,84.0" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M959.0,72.0 L959.0,84.0" fill="none" stroke="#111" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+<text x="934.0" y="66.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >25 mm</text>
+<text x="835.0" y="200.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >Half on the sleeve, half on the cables.</text>
+<text x="835.0" y="218.0" font-size="14" text-anchor="middle" font-weight="normal" fill="#111" >The cable ties go here.</text>
+</svg>

@@ -5,6 +5,7 @@ import { BODY_EULER_ORDER, bodyPoseQuaternion } from "./web/src/body-pose.js";
 
 import {
   batteryPacks,
+  facePayload,
   dominoMassModel,
   legs,
   standServoReference,
@@ -91,11 +92,15 @@ test("CAD contact error is relative to elevated terrain, not world zero", () => 
   );
 });
 
-test("mass model includes two CNHL 1500 mAh 4S packs", async () => {
-  assert.equal(batteryPacks.length, 2);
+test("mass model carries one CNHL 1500 mAh 4S pack in the rear holder", async () => {
+  assert.equal(batteryPacks.length, 1);
+  assert.equal(batteryPacks[0].id, "rear");
+  assert.ok(batteryPacks[0].center[0] < 0);
   assert.equal(dominoMassModel.packMassKg, 0.183);
-  assert.equal(dominoMassModel.batteryMassKg, 0.366);
-  assert.ok(Math.abs(dominoMassModel.totalMassKg - 2.966) < 1e-9);
+  assert.equal(dominoMassModel.batteryMassKg, 0.183);
+  assert.equal(dominoMassModel.faceKg, 0.165);
+  assert.ok(facePayload.center[0] > 0.2);
+  assert.ok(Math.abs(dominoMassModel.totalMassKg - 2.948) < 1e-9);
 
   const physics = await createDominoPhysics();
   const state = physics.update(0, null, legs, standServoReference);

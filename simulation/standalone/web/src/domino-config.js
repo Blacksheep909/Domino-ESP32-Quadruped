@@ -19,15 +19,10 @@ export const standServoReference = Object.freeze([
   0.0, 0.0, 119.88, 128.38,
 ]);
 
-// Two CNHL Black Series 1500 mAh 4S packs are mounted across the front and
-// rear electronics bays. Coordinates use the centered Domino CAD frame.
+// The robot runs on one CNHL Black Series 1500 mAh 4S pack, strapped in the
+// rear holder; the front holder stays empty (the second pack is a spare).
+// Coordinates use the centered Domino CAD frame.
 export const batteryPacks = [
-  {
-    id: "front",
-    center: [0.155, 0, 0.034],
-    size: [0.037, 0.075, 0.035],
-    massKg: 0.183,
-  },
   {
     id: "rear",
     center: [-0.155, 0, 0.034],
@@ -35,6 +30,17 @@ export const batteryPacks = [
     massKg: 0.183,
   },
 ];
+
+// body_v7 face (end plate, face plate, bezel, ToF cradle, speaker saddle, two
+// OLEDs, VL53L5CX, MG90S ear servos, TPU antennas, amp, speaker, harness).
+// Mass and centre come from the same CAD meshes and materials as the Isaac
+// model (simulation/isaac_lab/tools/build_urdf.py FACE_PARTS): 0.165 kg
+// centred 225 mm ahead of the hip centre on the body's centre line.
+export const facePayload = Object.freeze({
+  center: [0.2247, 0, 0.034],
+  size: [0.03, 0.12, 0.06],
+  massKg: 0.165,
+});
 
 const massPerLegKg = 0.1 + 0.12 + 0.1 + 0.03;
 const batteryMassKg = batteryPacks.reduce((sum, pack) => sum + pack.massKg, 0);
@@ -46,10 +52,11 @@ export const dominoMassModel = Object.freeze({
   lowerLinkKg: 0.1,
   footKg: 0.03,
   legCount: 4,
+  faceKg: facePayload.massKg,
   batteryCount: batteryPacks.length,
   batteryMassKg,
   packMassKg: batteryPacks[0].massKg,
-  totalMassKg: 1.2 + massPerLegKg * 4 + batteryMassKg,
+  totalMassKg: 1.2 + massPerLegKg * 4 + batteryMassKg + facePayload.massKg,
 });
 
 export const legs = [

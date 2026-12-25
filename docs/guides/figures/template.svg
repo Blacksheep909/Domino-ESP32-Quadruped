@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 112" width="172" height="112" font-family="Arial, Helvetica, sans-serif">
+<title>V1.2B, true size</title>
+<rect width="172" height="112" fill="#fff"/>
+<rect x="14.0" y="9.0" width="145.0" height="91.0" rx="0" fill="#fff" stroke="#111" stroke-width="0.35" />
+<circle cx="25.9" cy="45.4" r="0.85" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M23.5,45.4 L28.3,45.4" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M25.9,43.0 L25.9,47.8" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="25.9" cy="58.9" r="0.85" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M23.5,58.9 L28.3,58.9" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M25.9,56.5 L25.9,61.3" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="98.2" cy="52.2" r="1.5" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M95.8,52.2 L100.6,52.2" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M98.2,49.8 L98.2,54.6" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="44.1" cy="52.2" r="1.5" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M41.7,52.2 L46.5,52.2" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M44.1,49.8 L44.1,54.6" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="44.1" cy="12.7" r="1.5" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M41.7,12.7 L46.5,12.7" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M44.1,10.3 L44.1,15.1" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="98.2" cy="12.7" r="1.5" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M95.8,12.7 L100.6,12.7" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M98.2,10.3 L98.2,15.1" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="45.3" cy="67.2" r="1.5" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M42.9,67.2 L47.7,67.2" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M45.3,64.8 L45.3,69.6" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="45.3" cy="96.2" r="1.5" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M42.9,96.2 L47.7,96.2" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M45.3,93.8 L45.3,98.6" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="23.3" cy="96.2" r="1.5" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M20.9,96.2 L25.7,96.2" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M23.3,93.8 L23.3,98.6" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="23.3" cy="67.2" r="1.5" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M20.9,67.2 L25.7,67.2" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M23.3,64.8 L23.3,69.6" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="18.2" cy="12.1" r="1.7" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M15.8,12.1 L20.6,12.1" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M18.2,9.7 L18.2,14.5" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="18.0" cy="95.7" r="1.7" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M15.6,95.7 L20.4,95.7" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M18.0,93.3 L18.0,98.1" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="155.5" cy="12.1" r="1.7" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M153.1,12.1 L157.9,12.1" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M155.5,9.7 L155.5,14.5" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="155.7" cy="95.8" r="1.7" fill="#fff" stroke="#111" stroke-width="0.2" />
+<path d="M153.3,95.8 L158.1,95.8" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M155.7,93.4 L155.7,98.2" fill="none" stroke="#111" stroke-width="0.12" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="16.0" y="44.4" width="19.1" height="15.6" rx="0" fill="none" stroke="#111" stroke-width="0.25" />
+<rect x="41.2" y="9.7" width="59.9" height="45.5" rx="0" fill="none" stroke="#111" stroke-width="0.25" />
+<rect x="103.6" y="10.0" width="20.9" height="43.1" rx="0" fill="none" stroke="#111" stroke-width="0.25" />
+<rect x="126.2" y="14.9" width="28.6" height="48.5" rx="0" fill="none" stroke="#111" stroke-width="0.25" />
+<rect x="21.3" y="65.2" width="26.0" height="33.0" rx="0" fill="none" stroke="#111" stroke-width="0.25" />
+<rect x="50.3" y="73.8" width="62.2" height="25.4" rx="0" fill="none" stroke="#111" stroke-width="0.25" />
+<rect x="77.0" y="59.6" width="30.5" height="10.0" rx="0" fill="none" stroke="#111" stroke-width="0.25" />
+<rect x="25.9" y="10.0" width="13.2" height="31.5" rx="0" fill="none" stroke="#111" stroke-width="0.25" />
+<rect x="40.1" y="6.0" width="62.0" height="53.0" rx="0" fill="none" stroke="#b3261e" stroke-width="0.25" stroke-dasharray="1.2 .8" />
+<circle cx="59.0" cy="65.7" r="6.25" fill="none" stroke="#111" stroke-width="0.25" />
+<circle cx="31.9" cy="48.6" r="1.35" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="31.9" cy="55.8" r="1.35" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="19.2" cy="37.6" r="1.1" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="19.2" cy="26.2" r="1.1" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="23.6" cy="30.8" r="0.45" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="23.6" cy="33.4" r="0.45" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="35.1" cy="14.3" r="0.6" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="30.0" cy="14.3" r="0.6" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="35.1" cy="39.7" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="32.5" cy="39.7" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="30.0" cy="39.7" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="82.1" cy="66.9" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="82.1" cy="62.0" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="105.0" cy="62.0" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="105.0" cy="64.6" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="105.0" cy="67.1" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="95.1" cy="28.7" r="2.0" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="95.1" cy="36.3" r="2.0" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="47.1" cy="43.3" r="2.0" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="47.1" cy="35.7" r="2.0" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="105.4" cy="51.4" r="0.75" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="122.7" cy="51.4" r="0.75" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="105.4" cy="11.7" r="0.75" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="122.7" cy="11.7" r="0.75" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="34.6" cy="94.4" r="0.45" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="37.1" cy="94.4" r="0.45" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="39.6" cy="94.4" r="0.45" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="34.3" cy="70.4" r="0.6" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="39.3" cy="70.4" r="0.6" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="29.3" cy="70.4" r="0.6" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="71.5" cy="65.7" r="1.05" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="71.5" cy="70.3" r="1.05" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="59.0" cy="68.2" r="0.55" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="59.0" cy="63.2" r="0.55" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="62.1" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="59.6" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="57.0" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="54.5" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="52.0" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="49.4" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="46.9" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="44.3" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="41.8" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="39.3" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="36.7" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="34.2" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="31.6" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="29.1" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="26.6" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="24.0" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="21.5" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="18.9" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="153.2" cy="16.4" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="62.1" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="59.6" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="57.0" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="54.5" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="52.0" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="49.4" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="46.9" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="44.3" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="41.8" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="39.3" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="36.7" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="34.2" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="31.6" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="29.1" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="26.6" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="24.0" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="21.5" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="18.9" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="127.8" cy="16.4" r="0.46" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="52.2" cy="80.0" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="52.2" cy="82.6" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="52.2" cy="85.1" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="52.2" cy="87.7" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="52.2" cy="90.2" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="52.2" cy="92.7" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.7" cy="80.0" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.7" cy="82.6" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.7" cy="85.1" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.7" cy="87.7" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.7" cy="90.2" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.7" cy="92.7" r="0.51" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="115.0" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="117.5" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.1" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="122.6" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="125.9" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="128.4" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="131.0" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="134.3" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="136.8" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="139.4" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="115.0" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="117.5" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.1" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="122.6" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="126.0" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="128.5" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="131.1" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="133.6" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="115.0" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="117.5" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.1" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="122.6" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="66.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="69.1" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="71.7" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="77.1" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="79.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="82.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="84.7" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="87.3" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="156.1" cy="89.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="126.4" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="128.9" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="131.5" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="134.0" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="137.8" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="140.3" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="142.9" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="145.4" cy="81.4" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="115.0" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="117.5" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.1" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="122.6" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="125.2" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="128.4" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="130.9" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="133.5" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="136.0" cy="74.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="140.0" cy="74.2" r="0.85" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="144.2" cy="74.2" r="0.85" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="137.0" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="139.5" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="142.1" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="144.6" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="147.2" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="149.7" cy="88.6" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="142.7" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="145.2" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="147.8" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="150.3" cy="95.8" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="92.2" cy="71.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="94.7" cy="71.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="97.3" cy="71.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="99.8" cy="71.2" r="0.5" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.6" cy="55.4" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.8" cy="55.4" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.6" cy="58.0" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.8" cy="58.0" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.6" cy="60.6" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.8" cy="60.6" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.6" cy="63.2" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.8" cy="63.2" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.6" cy="65.8" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.8" cy="65.8" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="110.6" cy="68.4" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="120.8" cy="68.4" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="65.6" cy="60.9" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="75.8" cy="60.9" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="76.2" cy="71.6" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="86.4" cy="71.6" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="102.5" cy="71.6" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="112.6" cy="71.6" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="124.2" cy="55.4" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="124.2" cy="60.4" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="124.2" cy="63.4" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<circle cx="124.2" cy="68.4" r="0.4" fill="#fff" stroke="#111" stroke-width="0.18" />
+<text x="71.0" y="21.0" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >6.5 V converter</text>
+<text x="114.0" y="31.0" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >5 V regulator</text>
+<text x="140.5" y="43.0" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >ESP32</text>
+<text x="34.3" y="87.0" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >Relay</text>
+<text x="81.0" y="92.0" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >Servo driver</text>
+<text x="94.0" y="64.5" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >Voltage sensor</text>
+<text x="32.5" y="29.0" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >Current</text>
+<text x="32.5" y="32.0" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >sensor</text>
+<text x="25.5" y="53.0" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >XT60</text>
+<text x="59.0" y="66.5" font-size="2.4" text-anchor="middle" font-weight="normal" fill="#111" >C3</text>
+<text x="71.0" y="57.6" font-size="2.1" text-anchor="middle" font-weight="normal" fill="#b3261e" >heatsinks, about 53 mm wide</text>
+<text x="118.8" y="94.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >CRSF</text>
+<text x="128.4" y="94.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >IBUS</text>
+<text x="136.8" y="94.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >BUZZER</text>
+<text x="118.8" y="87.0" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >SONAR A</text>
+<text x="129.8" y="87.0" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >SONAR B</text>
+<text x="118.8" y="79.8" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >EYE 1</text>
+<text x="130.2" y="79.8" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >EYE 2</text>
+<text x="141.6" y="79.8" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >AUX I2C</text>
+<text x="153.1" y="70.4" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" transform="rotate(-90 153.1 70.4)" >GYRO</text>
+<text x="153.1" y="83.5" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" transform="rotate(-90 153.1 83.5)" >DEPTH</text>
+<text x="120.1" y="72.6" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >AMP</text>
+<text x="132.2" y="72.6" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >ANTENNAS</text>
+<text x="143.3" y="87.0" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >FEET</text>
+<text x="146.5" y="94.2" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >SPARE IO</text>
+<text x="96.0" y="69.6" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >PWR</text>
+<text x="142.1" y="72.6" font-size="1.7" text-anchor="middle" font-weight="normal" fill="#111" >5VA IN</text>
+<path d="M14.0,106.0 L114.0,106.0" fill="none" stroke="#111" stroke-width="0.3" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M14.0,104.5 L14.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M24.0,105.1 L24.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M34.0,105.1 L34.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M44.0,105.1 L44.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M54.0,105.1 L54.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M64.0,104.5 L64.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M74.0,105.1 L74.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M84.0,105.1 L84.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M94.0,105.1 L94.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M104.0,105.1 L104.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M114.0,104.5 L114.0,106.0" fill="none" stroke="#111" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round" />
+<text x="116.0" y="106.6" font-size="2.6" text-anchor="start" font-weight="normal" fill="#111" >100 mm. Measure this line first.</text>
+</svg>

@@ -21,6 +21,7 @@
 #include "gait_profile.h"
 #include "leg_controller.h"
 #include "manual_control_guard.h"
+#include "servo_relay_guard.h"
 #include "calibration_lease.h"
 #include "motion_smoothing.h"
 #include "power_monitor_math.h"
@@ -36,6 +37,9 @@ extern "C" int dominoSilBodyMode();
 extern "C" float dominoSilTargetZ();
 extern "C" float dominoSilPoseZ();
 extern "C" bool dominoSilTiltActive();
+#if DOMINO_SERVO_RELAY_ENABLED
+extern "C" bool dominoSilServoPowerOn();
+#endif
 extern "C" float dominoSilRideHeightMm();
 extern "C" bool dominoSilGaitActive();
 extern "C" bool dominoSilMotionInputArmed();
@@ -74,8 +78,8 @@ constexpr DWORD CREATE_WAITABLE_TIMER_HIGH_RESOLUTION = 0x00000002;
 constexpr uint8_t kServoChannels[12] = {0, 1, 2, 3, 4, 15, 14, 7, 8, 9, 10, 11};
 
 // Zero trims and the canonical CAD directions: the neutral reference the
-// transform tests below are written against. The compiled default profile is
-// the installed robot's verified baseline instead (inverted left hips, trims).
+// transform tests below are written against. The compiled default profile
+// also has zero trims, but turns the left hips the other way round.
 ServoCalibrationProfile cadBasisProfile() {
   ServoCalibrationProfile profile = defaultServoCalibrationProfile();
   for (ServoCalibrationJoint &joint : profile.joints) {
@@ -93,8 +97,8 @@ bool validateCalibrationMath() {
   }
   ServoCalibrationProfile reviewedProfile = defaultServoCalibrationProfile();
   const float reviewedOffsets[DOMINO_DRIVEN_JOINT_COUNT] = {
-      -5.0f, 5.0f, -3.0f, 7.0f, -0.5f, 1.0f,
-      3.0f, 8.5f, -9.0f, 0.0f, -6.0f, -3.0f,
+      -1.0f, 2.0f, -3.0f, 4.0f, -5.5f, 6.0f,
+      -7.0f, 8.5f, -9.0f, 0.0f, 10.0f, -11.0f,
   };
   for (uint8_t index = 0; index < DOMINO_DRIVEN_JOINT_COUNT; ++index) {
     reviewedProfile.joints[index].offsetDeg = reviewedOffsets[index];
@@ -260,7 +264,9 @@ bool validatePowerMonitorMath() {
   const bool unsafeScaleRejected = !makeIna226Scale(0.0f, 30.0f).valid &&
       !makeIna226Scale(0.002f, NAN).valid;
   const bool dividerMatches =
-      fabsf(dividerBatteryVoltageV(3168, 5.0f) - 15.84f) < 0.001f;
+      fabsf(dividerBatteryVoltageV(3168, 5.0f) - 15.84f) < 0.001f &&
+      // 10 kOhm added across the module's 7.5 kOhm leg: 8:1.
+      fabsf(dividerBatteryVoltageV(2100, 8.0f) - 16.80f) < 0.001f;
   if (!exampleMatches || !negativeCurrentWorks || !unsafeScaleRejected || !dividerMatches) {
     std::cerr << "FAIL: power-monitor calibration or register scaling failed\n";
   }
@@ -955,6 +961,10 @@ int main(int argc, char** argv) {
   bool carefulSupportViolation = false;
   bool sawCarefulSwing = false;
   bool sawFailsafeStow = false;
+#if DOMINO_SERVO_RELAY_ENABLED
+  bool sawServoPower = false;
+  bool servoPowerViolation = false;
+#endif
   bool tiltSlewViolation = false;
   bool tiltRollSampleValid = false;
   float lastTiltRollDeg = 0.0f;
@@ -987,6 +997,14 @@ int main(int argc, char** argv) {
 
     loop();
     const int mode = dominoSilBodyMode();
+#if DOMINO_SERVO_RELAY_ENABLED
+    // Power needs SA high (scenario: 1.5 s), and the robot may leave the stow
+    // pose only while it is on.
+    sawServoPower = sawServoPower || dominoSilServoPowerOn();
+    if (dominoSilServoPowerOn() ? (!interactiveControl && elapsedMs < 1500U) : mode != 0) {
+      servoPowerViolation = true;
+    }
+#endif
     if (mode == 2) {
       const float rollDeg = dominoSilBodyRollDeg();
       if (tiltRollSampleValid && fabsf(rollDeg - lastTiltRollDeg) > 0.001f) {
@@ -1112,11 +1130,20 @@ int main(int argc, char** argv) {
     return 0;
   }
 
+#if DOMINO_SERVO_RELAY_ENABLED
+  const bool servoPowerPassed = sawServoPower && !servoPowerViolation && !dominoSilServoPowerOn();
+  if (!servoPowerPassed) {
+    std::cerr << "FAIL: servo power (seen=" << sawServoPower << " violation="
+              << servoPowerViolation << " still on at end=" << dominoSilServoPowerOn() << ")\n";
+  }
+#else
+  constexpr bool servoPowerPassed = true;
+#endif
   if (tiltSlewViolation) std::cerr << "FAIL: tilt roll exceeded its commanded slew rate\n";
   const bool passed = calibrationMathPassed && gaitProfilesPassed && smoothingBypassPassed &&
       manualControlPassed &&
       powerMonitorMathPassed && powerFaultGuardPassed && calibrationLeasePassed && crsfBurstPassed && fallbackHipDirectionPassed &&
-      servoWriteReusePassed && !tiltSlewViolation &&
+      servoWriteReusePassed && servoPowerPassed && !tiltSlewViolation &&
       validateOutputs(sawStand, sawTilt, sawGait, sawCareful,
                                       gaitTiltInterlockViolation,
                                       motionInputInterlockViolation,

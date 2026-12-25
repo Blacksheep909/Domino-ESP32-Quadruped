@@ -582,10 +582,10 @@ void moveLeg(const LegConfig &leg, Adafruit_PWMServoDriver &driver, float x, flo
   const float hipAngle =
       kServoCenterDeg + leg.hipTrimDeg +
       static_cast<float>(leg.hipDir) * shoulderDelta;
-  // Physical-drive trial: the owner's roll/pitch/yaw observations fit an
+  // Physical-drive trial: roll, pitch and yaw observed on the robot fit an
   // upper/lower response that is exchanged and reversed about neutral.
   // Apply its inverse to the *deltas* only. Every neutral pulse, including
-  // the owner's saved hip calibration, stays exactly where it was.
+  // the saved hip calibration, stays exactly where it was.
 #if defined(DOMINO_PLANAR_DRIVE_CROSS_REVERSED) && DOMINO_PLANAR_DRIVE_CROSS_REVERSED
   const float upperDriveDelta = -lowerDelta;
   const float lowerDriveDelta = -upperDelta;

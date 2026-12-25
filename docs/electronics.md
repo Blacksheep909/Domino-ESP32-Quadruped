@@ -55,14 +55,13 @@ Bring-up checks:
 
 ### Measured voltage and current-sensor support
 
-Domino PCB V1.1B includes the same common 0-25 V divider module used by the
-SpotMicro-derived board. Gerber connectivity routes the module signal to ESP32
+Domino PCB V1.2B carries a common 0-25 V divider module. Its signal goes to ESP32
 `SENSOR_VP` / GPIO36; its input is connected to switched battery positive and
-ground. Firmware 0.8.2 samples this ADC at 10 Hz, averages 16 calibrated
-millivolt readings, applies the module's nominal 5:1 divider, and publishes
+ground. The firmware samples this ADC at 10 Hz, averages 16 calibrated
+millivolt readings, applies an 8:1 divider, and publishes
 measured battery voltage to LIVE by default.
 
-LIVE treats Domino's two packs as one 4S electrical pack and derives an
+Domino runs on one 4S pack. LIVE derives an
 **average** cell voltage by dividing the measured pack voltage by four. It also
 shows an estimated LiPo charge percentage from a conservative voltage curve.
 Neither value is individual-cell telemetry: voltage sag under servo load,
@@ -72,13 +71,16 @@ cell independently requires a balance-tap monitor or battery-management IC.
 The inexpensive divider and ESP32 ADC both have tolerance. Compare LIVE with a
 trusted multimeter under battery power, then adjust
 `DOMINO_VOLTAGE_CALIBRATION_PPM` in `platformio.ini` if required. A value of
-`1000000` is 1.000000x. The 25 V module was designed around a nominal 5 V ADC;
-with a 4S pack, confirm its output never exceeds the ESP32 ADC input limit at
-full charge before relying on the reading.
+`1000000` is 1.000000x. The bare 5:1 module puts 3.36 V on the pin at 16.8 V, above
+the ESP32 limit. Resistor R3 on PCB V1.2B, 10 kOhm from the
+signal to ground, makes it 8:1 (2.10 V at 16.8 V). The default build expects it.
 
-A current sensor is required for the intended build. Current and watts remain
-unavailable unless the appropriate monitor is installed and enabled in firmware;
-firmware does not infer them from servo commands. The INA226 interface supports a
+PCB V1.2B measures the battery current with an ACS712 module, 30 A type. R1 and R2
+bring its signal down for GPIO39 (28.286 mV per ampere, 1071 mV at zero). The sensor
+is coarse, and its zero must be checked on the real board.
+
+The firmware also supports an INA226, which PCB V1.2B does not carry. That interface
+supports a
 high-side monitor and external shunt, not a selected module for this power path. It
 supports the 4S bus-voltage range, while the shunt, PCB copper, connectors, and
 monitor module must all be selected for the robot's real peak and stall current.
@@ -103,16 +105,35 @@ threshold must remain higher than the critical threshold to provide hysteresis.
 The endpoint publishes each field independently: the built-in divider can
 populate voltage while current and watts honestly remain unavailable.
 
-## Domino PCB V1.1B
+### The two converters
 
-Domino now includes a dedicated PCB manufacturing package:
+| Supply | Made by | Feeds |
+| --- | --- | --- |
+| 6.5 V | SZBK07, from the battery | Leg servos through the relay, and the 5 V regulator |
+| 5 V | LM2596 module, from the 6.5 V | ESP32, receiver, relay, power sensors, and through fuse F2 the amplifier and antennas |
+| 3.3 V | Regulator on the ESP32 board | Motion sensor, screens, depth sensor, logic of the servo driver |
 
-- [hardware/pcb/domino-quadruped-pcb-v1.1b](../hardware/pcb/domino-quadruped-pcb-v1.1b)
+There is no third converter. The 5VA IN pads are not joined to the 5 V of the board, so the
+amplifier and antennas get their own fuse. The LM2596 must pass a load test first: its data
+sheet promises 5 V only from 7 V in, and here it gets 6.5 V. The figures are in the
+[board limits](../hardware/pcb/domino-quadruped-pcb-v1.2b/docs/qualification-limits.md). They are
+calculated or from data sheets. Nothing has been measured yet.
 
-This board is closely related to the SpotMicro ESP32 Nitro quadruped PCB concept, but it is cleaner and more targeted for Domino. It keeps the ESP32/PCA9685 controller direction while adding extra headers, improving connector placement and silkscreen readability, and addressing practical issues found while using the older board.
+### Servo power relay
 
-![Domino PCB V1.1B layout view](images/domino-pcb-1.png)
+On PCB V1.2B, GPIO27 is wired to the input of the KY-019 relay that carries the
+6.5 V servo supply. Nothing else may use that pin; the amplifier's DIN is on
+GPIO23. The relay stays open at boot. It closes only when switch SA goes from low
+to high with a live radio link and the robot stowed, or while Studio holds a
+drive or calibration session. Builds with the relay control switched off are
+refused, because the legs would have no power.
 
-![Domino PCB V1.1B render](images/domino-pcb-2.png)
+## Domino PCB V1.2B
 
-The PCB package is included as a prototype manufacturing reference. Before ordering or assembling it, inspect the Gerbers, confirm the connector pinout against the firmware, and bring the board up one subsystem at a time.
+![Domino PCB V1.2B](images/domino-pcb-v1.2b.jpg)
+
+The [board package](../hardware/pcb/domino-quadruped-pcb-v1.2b) has the KiCad project, the Gerber files, the parts list, the connector map and the board limits. [DQ-03](guides/pdf/Domino-DQ-03-Electronics-and-Wiring-PCB-V1.2B.pdf) shows how to build and wire it.
+
+The board has plugs for the head, sound and antennas, and places for the parts that used to be soldered in by hand. The board is design-checked, not yet bench-tested. [DQ-05](guides/pdf/Domino-DQ-05-Calibration-and-First-Power-Up-PCB-V1.2B.pdf) has the first-use checks.
+
+The previous board, V1.1B, is in the [archive](../hardware/pcb/archive/domino-quadruped-pcb-v1.1b).

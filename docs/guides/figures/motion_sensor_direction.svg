@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" font-family="Arial, Helvetica, sans-serif">
+<title>Direction of the motion sensor in the head</title>
+<rect width="1000" height="400" fill="#fff"/>
+<text x="500.0" y="28.0" font-size="16" text-anchor="middle" font-weight="bold" fill="#111" >Robot the right way up, seen from its left. The parts in front are left out.</text>
+<path d="M210.0,70.0 L116.0,70.0" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M110.0,70.0 L120.0,74.5 L120.0,65.5 L110.0,70.0" fill="#111" stroke="#111" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="222.0" y="76.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111" >front</text>
+<rect x="150.0" y="100.0" width="44.0" height="230.0" rx="0" fill="#eee" stroke="#111" stroke-width="1.8" />
+<text x="172.0" y="358.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#111" >face plate</text>
+<rect x="430.0" y="100.0" width="34.0" height="230.0" rx="0" fill="#eee" stroke="#111" stroke-width="1.8" />
+<text x="447.0" y="358.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#111" >front end plate</text>
+<rect x="196.0" y="120.0" width="0.1" height="0.1" rx="0" fill="none" stroke="none" stroke-width="1.6" />
+<rect x="206.0" y="118.0" width="214.0" height="166.0" rx="3" fill="#e8eef6" stroke="#1559a8" stroke-width="2.4" />
+<rect x="274.0" y="172.0" width="58.0" height="58.0" rx="2" fill="#333" stroke="#111" stroke-width="1.6" />
+<text x="303.0" y="254.0" font-size="15" text-anchor="middle" font-weight="normal" fill="#111" >chip</text>
+<circle cx="404.0" cy="131.0" r="5" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="404.0" cy="151.0" r="5" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="404.0" cy="171.0" r="5" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="404.0" cy="191.0" r="5" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="404.0" cy="211.0" r="5" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="404.0" cy="231.0" r="5" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="404.0" cy="251.0" r="5" fill="#fff" stroke="#111" stroke-width="1.4" />
+<circle cx="404.0" cy="271.0" r="5" fill="#fff" stroke="#111" stroke-width="1.4" />
+<path d="M404.0,200.0 L540.0,150.0" fill="none" stroke="#111" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="546.0" y="154.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111" >Row of holes: to the rear</text>
+<path d="M332.0,221.0 L540.0,221.0" fill="none" stroke="#111" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+<text x="546.0" y="226.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111" >Side with the chip: to the robot&#x27;s left</text>
+<rect x="206.0" y="290.0" width="214.0" height="14.0" rx="0" fill="#fff" stroke="#111" stroke-width="1.6" />
+<text x="546.0" y="302.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111" >Keeper, below the board</text>
+<path d="M420.0,297.0 L540.0,297.0" fill="none" stroke="#111" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

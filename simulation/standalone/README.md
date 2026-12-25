@@ -275,12 +275,14 @@ SIL servo outputs through the unassisted closed-chain CAD endpoint regression
 in `cad-endpoint.test.mjs`; that test requires every world-space foot to remain
 within the PWM-quantization tolerance for both roll directions.
 
-The mass proxy currently totals 2.966 kg. It includes two
-[CNHL Black Series 1500 mAh 4S packs](https://chinahobbyline.com/collections/uk-warehouse/products/cnhl-black-series-1500mah-14-8v-4s-100c-lipo-battery-with-xt60-plug-4-packs)
-at 183 g each, positioned independently in the front and rear electronics bays
-using the manufacturer's 75 x 37 x 35 mm envelope.
-Keeping the packs as separate colliders preserves their contribution to body
-pitch inertia instead of folding their weight into one central chassis mass.
+The mass proxy currently totals 2.948 kg (a model; the robot has not been
+weighed). The robot runs on one
+[CNHL Black Series 1500 mAh 4S pack](https://chinahobbyline.com/)
+at 183 g, in the rear holder, using the manufacturer's 75 x 37 x 35 mm
+envelope; the front holder is empty. The body_v7 face adds 0.165 kg, 225 mm
+ahead of the hip centre (same CAD masses as the Isaac model). Keeping the pack
+and the face as separate colliders preserves their contribution to body pitch
+inertia and puts the centre of mass ahead of the hips, as on the robot.
 
 The CAD datum is aligned once against the validated neutral contact pose. It is
 not snapped to the floor every frame.
@@ -303,9 +305,9 @@ pnpm run desktop:make
 
 The build creates two launchable artifacts in `out`:
 
-- `Domino-Quadruped-Studio-<version>-x64.exe` — normal Windows installer with
+- `Domino-Quadruped-Studio-<version>-Windows-x64.exe` — normal Windows installer with
   Start Menu and optional desktop shortcuts.
-- `Domino-Quadruped-Studio-<version>-x64.zip` — portable unpacked application.
+- `Domino-Quadruped-Studio-<version>-Windows-x64.zip` — portable unpacked application.
 
 For a quick unpackaged desktop run during development, use
 `pnpm run desktop:start`. Application logs and mutable runtime data are kept in

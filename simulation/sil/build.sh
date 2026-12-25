@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build the firmware software-in-the-loop simulator on macOS or Linux.
 # Windows uses build.ps1 (MinGW). Usage: simulation/sil/build.sh [output-name]
+# Extra defines: SIL_DEFINES="-DDOMINO_SERVO_RELAY_ENABLED=1 -DDOMINO_IMU_MOUNT_HEAD=1"
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -12,7 +13,7 @@ mkdir -p "$output_dir"
 
 "$compiler" \
   -std=c++11 -O2 -Wall -Wextra \
-  -DDOMINO_SIL=1 \
+  -DDOMINO_SIL=1 ${SIL_DEFINES:-} \
   -I"$script_dir/include" \
   -I"$repo_root/src" \
   -I"$repo_root/lib/Ramp/src" \

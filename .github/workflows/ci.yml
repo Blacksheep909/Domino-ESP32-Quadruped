@@ -44,7 +44,11 @@ jobs:
           pio pkg install --global --tool platformio/toolchain-gccmingw32
 
       - name: Build the ESP32 firmware
-        run: pio run -e esp32dev
+        run: pio run -e esp32dev -e esp32dev-face -e legacy-v11b -e esp32dev-depth
+
+      - name: Relay, wiring, power, light and depth host tests
+        shell: pwsh
+        run: .\test\native-candidate\run.ps1
 
       - name: Calibration storage host test
         shell: pwsh

@@ -88,8 +88,10 @@ int personalityEmoteIndex(const char *name) {
 
 PersonalitySettings defaultPersonalitySettings() { return PersonalitySettings{}; }
 
+bool personalityEmoteChannelUsable(int channel) { return channel == 0 || (channel >= 9 && channel <= 16); }
+
 bool validatePersonalitySettings(const PersonalitySettings &s) {
-  return s.volumePercent <= 100 && static_cast<uint8_t>(s.idleChatter) <= 2 && s.emoteChannel <= 16 &&
+  return s.volumePercent <= 100 && static_cast<uint8_t>(s.idleChatter) <= 2 && personalityEmoteChannelUsable(s.emoteChannel) &&
          s.fixedEmote >= -1 && s.fixedEmote < static_cast<int8_t>(kPersonalityEmoteCount);
 }
 
@@ -122,6 +124,10 @@ bool decodePersonalityRecord(const uint8_t *b, size_t length, PersonalitySetting
   out.volumePercent = b[6];
   out.idleChatter = static_cast<PersonalityChatter>(b[7]);
   out.emoteChannel = b[8];
+  // Records saved by firmware 0.8.31 and earlier defaulted to CH8, which is also the SD tilt
+  // switch: move a stick/SA-SD channel to the new default instead of
+  // dropping the whole record (volume and the rest are kept).
+  if (out.emoteChannel >= 1 && out.emoteChannel <= 8) out.emoteChannel = PersonalitySettings{}.emoteChannel;
   out.fixedEmote = static_cast<int8_t>(b[9]);
   if (!validatePersonalitySettings(out)) return false;
   *s = out;

@@ -55,6 +55,8 @@ Do not change these values unless the physical leg geometry changes.
 
 The PCA9685 channels are assigned as:
 
+The columns are the names in the firmware: the leg part that the servo turns. In the guides and in Studio the servos are named by where they sit, so channel 1 is there the lower drive servo.
+
 | Leg | Hip | Upper | Lower |
 | --- | --- | --- | --- |
 | FL | 0 | 1 | 2 |

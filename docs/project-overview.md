@@ -9,7 +9,7 @@ For physical validation, follow the
 [LIVE hardware bring-up procedure](live-hardware-bring-up.md) before
 enabling physical calibration, motion, wireless control, or power telemetry.
 
-> Work in progress: Domino is an active engineering prototype, not a finished kit. The firmware, CAD exports, PCB package, calibration notes, and simulation files are included as a project record and technical reference. The repo does not yet contain a complete step-by-step build manual, measured BOM, wiring diagram, or validated production assembly process.
+> Work in progress: Domino is an active engineering prototype, not a finished kit. The firmware, CAD exports, PCB package, calibration notes, and simulation files are included as a project record and technical reference. The [build guides](guides/README.md) cover parts, assembly, wiring, software and first use. PCB V1.2B and CAD v9 are design-checked, not yet bench-tested.
 
 ![Domino quadruped robot build](images/domino-master.jpg)
 
@@ -62,7 +62,7 @@ to stand and move the CAD robot in simulation, develop gait profiles, inspect
 joint travel, review calibration, record telemetry and plan routes.
 
 **[Read the Studio guide](quadruped-studio.md)** ·
-**[Open the Studio source](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/tree/codex/desktop-app/simulation/standalone)** ·
+**[Open the Studio source](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/tree/main/simulation/standalone)** ·
 **[Archived Windows release: Studio 0.3.1](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/releases/tag/v0.3.1)**
 
 ![Domino standing on four feet in Quadruped Studio's Simulation workspace](images/studio-simulation-standing.jpg)
@@ -203,7 +203,7 @@ pnpm install
 pnpm run desktop:make
 ```
 
-Run the generated `out\Domino-Quadruped-Studio-<version>-x64.exe` to install it,
+Run the generated `out\Domino-Quadruped-Studio-<version>-Windows-x64.exe` to install it,
 or unpack the matching `.zip` for a portable copy. The installed program embeds the local
 web service, firmware SIL, CAD, and companion adapter, so normal Simulation and
 LIVE use does not depend on an internet connection or a separately opened
@@ -263,7 +263,7 @@ Implemented or documented:
 - STEP exports for assembly, body, and leg inspection.
 - USD/USDZ exports from the Isaac Sim exploration path.
 - Raw Isaac Lab URDF import smoke test documented for the generated CAD export.
-- Domino PCB V1.1B Gerber package and PCB screenshots.
+- Domino PCB V1.2B: KiCad project, Gerber files, parts list and pictures.
 
 Still in progress:
 
@@ -285,7 +285,7 @@ If you are looking to build the project start here:
 5. [CRSF receiver example](../examples/crsf-esp32-reader/README.md) - Bench-test the radio and inspect channel values.
 6. [docs/cad-design.md](cad-design.md) - mechanical structure, STEP exports, composite cage, and simulation limitations.
 7. [docs/electronics.md](electronics.md) - electronics architecture, PCB evolution, and power/control notes.
-8. [hardware/pcb/domino-quadruped-pcb-v1.1b](../hardware/pcb/domino-quadruped-pcb-v1.1b) - Domino PCB V1.1B Gerber package.
+8. [hardware/pcb/domino-quadruped-pcb-v1.2b](../hardware/pcb/domino-quadruped-pcb-v1.2b) - Domino PCB V1.2B package.
 
 ## Mechanical Design
 
@@ -311,11 +311,9 @@ Domino began by reusing the electronics architecture from my SpotMicro ESP32 Nit
 
 The first Domino prototype reused the older PCB directly. Moving to CRSF/ExpressLRS did not require a full board redesign: the receiver needed suitable power, common ground, and its TX signal routed into the ESP32 serial input used by the firmware.
 
-The newer Domino PCB V1.1B is a dedicated board package for this platform. It follows the same ESP32/PCA9685 quadruped-control concept, but adds extra headers, improves connector layout and silkscreen presentation, and addresses practical issues found while using the older board.
+Domino PCB V1.2B is the dedicated board for this platform. It follows the same ESP32/PCA9685 quadruped-control concept, but adds extra headers, improves connector layout and silkscreen presentation, and addresses practical issues found while using the older board.
 
-![Domino PCB V1.1B layout view](images/domino-pcb-1.png)
-
-![Domino PCB V1.1B render](images/domino-pcb-2.png)
+![Domino PCB V1.2B](images/domino-pcb-v1.2b.jpg)
 
 More detail is in [docs/electronics.md](electronics.md).
 
@@ -371,7 +369,7 @@ The robot repo includes the integrated parser in `src/crsf.*` and a small exampl
 
 The repo includes:
 
-- STEP files under [cad/step](../cad/step).
+- STEP files under [cad/step](../cad/step) and STL print files under [cad/print](../cad/print).
 - USD/USDZ exports under [simulation/usd](../simulation/usd).
 - URDF reference export, Isaac topology report, and simulation bring-up notes under [simulation/isaac](../simulation/isaac).
 - CAD and simulation notes in [docs/cad-design.md](cad-design.md) and the [Isaac Lab setup](../simulation/isaac_lab/README.md).
@@ -415,9 +413,11 @@ Hardware bring-up should be done in layers: receiver first, then one servo, then
 ```text
 .
 |-- cad/
+|   |-- print/               STL files of the printed parts
+|   |-- source/              Scripts that make and check the CAD files
 |   `-- step/                STEP exports for assembly, body, and leg modules
 |-- hardware/
-|   `-- pcb/                 Domino PCB Gerber package and notes
+|   `-- pcb/                 Domino PCB V1.2B, and the previous board in archive/
 |-- simulation/
 |   |-- isaac/               Isaac Sim / Isaac Lab bring-up notes and URDF topology tooling
 |   |-- standalone/          Domino Virtual Lab 3D firmware/CAD testing app

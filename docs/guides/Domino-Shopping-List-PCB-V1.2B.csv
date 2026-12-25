@@ -1,0 +1,79 @@
+﻿Group,Part,Quantity for one robot,Unit,Where to look,Search for,Variant,Check before you buy,Cost for one robot in USD,Price basis
+Servos,Hip servo,4,pcs,AliExpress; Amazon,DSServo DS3240 270,"DS3240, 270 degree, about 40 kg",Not the 180 degree version,62.36,"Seen in a shop, 24 December 2026"
+Servos,Leg drive servo,8,pcs,AliExpress; Amazon,DSServo DS3230 PRO 270 or DS3230MG 270,"270 degree, 30 kg","Not the 180 degree version, and not RDS3230, which has a different case",114.84,"Seen in a shop, 24 December 2026"
+Servos,Metal servo horn,12,pcs,AliExpress; Amazon,25T metal servo arm M3 DS3218,"25 teeth, threaded M3 hole 24 mm from the centre",Measure the 24 mm on the drawing of the listing. Some servos come with this horn,9.68,Estimate
+Servos,Antenna servo,2,pcs,AliExpress; Amazon,MG90S metal gear servo 180,180 degree,Not the 360 degree version. Must come with its plastic horns and screws,6.45,Estimate
+Electronics,Domino PCB V1.2B,1,pcs,PCB maker such as JLCPCB or PCBWay,Upload Domino-PCB-V1.2B-Gerbers.zip from hardware/pcb,"2 layers, 1.6 mm, 2 oz copper",Makers usually sell five at least,6.45,"Estimate, for 1 oz copper. 2 oz costs more"
+Electronics,ESP32 board,1,pcs,Mouser; DigiKey,ESP32-DevKitC-32E,"Made by Espressif, WROOM-32E module",Copies often have a smaller 3.3 V regulator. It must be rated for 800 mA or more,13.44,Estimate
+Electronics,Servo driver,1,pcs,AliExpress; Amazon,PCA9685 16 channel servo driver,"Single board, not a Raspberry Pi shield",,3.23,Estimate
+Electronics,20 A buck converter,1,pcs,AliExpress; Amazon,SZBK07 300W 20A buck converter,"Input 6-40 V, output 1.2-36 V",About 60 x 53 mm. Compare it with the PCB,6.98,"Seen in a shop, 24 December 2026"
+Electronics,"Nylon standoffs and nuts, M3",1,set,AliExpress; Amazon,M3 nylon standoff assortment,4 standoffs 8 mm long and 8 nuts,,4.30,Estimate
+Electronics,M3 x 18 button-head screw,4,pcs,AliExpress; fastener shop,ISO 7380 M3x18,M3 x 18,Hold the buck converter,0.43,Estimate
+Electronics,5 V step-down module,1,pcs,AliExpress; Amazon,LM2596 adjustable step down module,Adjustable,"Makes all the 5 V, from 6.5 V. Must pass the load test in DQ-03",1.61,Estimate
+Electronics,Voltage sensor module,1,pcs,AliExpress; Amazon,DC 0-25V voltage sensor module,30 kilohm and 7.5 kilohm,"Pins S, + and -",1.61,Estimate
+Electronics,"Resistor 10 kilohm, 1 %",1,pcs,AliExpress; element14; electronics shop,10K 1/4W 1% metal film resistor,10 kilohm,,0.01,Estimate
+Electronics,"Resistor 6.8 kilohm, 1 %",1,pcs,AliExpress; element14; electronics shop,6.8K 1/4W 1% metal film resistor,6.8 kilohm,,0.01,Estimate
+Electronics,"Resistor 5.1 kilohm, 1 %",1,pcs,AliExpress; element14; electronics shop,5.1K 1/4W 1% metal film resistor,5.1 kilohm,,0.01,Estimate
+Electronics,"Resistor 1 kilohm, 1 %",4,pcs,AliExpress; element14; electronics shop,1K 1/4W 1% metal film resistor,1 kilohm,,0.06,Estimate
+Electronics,"Resistor 2 kilohm, 1 %",2,pcs,AliExpress; element14; electronics shop,2K 1/4W 1% metal film resistor,2 kilohm,,0.03,Estimate
+Electronics,"Ceramic capacitor, 100 nF",2,pcs,AliExpress; element14; electronics shop,100nF 50V ceramic capacitor,"100 nF, 5 mm lead pitch",,0.04,Estimate
+Electronics,Power switch,1,pcs,AliExpress; Amazon,19mm latching push button switch high current 12V 24V DC 20A,"19 mm, latching, 15 A or more at 16.8 V DC","Your choice of model. Check that the contacts are rated for 15 A or more at 16.8 V DC, not only for AC. Without a light, leave LED+ and LED- on the PCB empty. A light needs its own resistor and 12 mA or less at 3.3 V",17.35,Estimate. Depends on the switch you choose
+Electronics,Current sensor module,1,pcs,AliExpress; Amazon,ACS712 30A module,30 A,Not 5 A or 20 A,2.10,"Seen in a shop, 24 December 2026"
+Electronics,"Electrolytic capacitor 1500 uF, 16 V",1,pcs,element14; Mouser; AliExpress,1500uF 16V 105C low ESR,"105 degree C, low ESR, 12.5 mm wide, 5 mm lead pitch",,0.43,Estimate
+Electronics,Relay module,1,pcs,AliExpress; Amazon,KY-019 5V relay module,"5 V, one relay",,1.34,Estimate
+Electronics,Motion sensor,1,pcs,AliExpress; Amazon,GY-521 MPU6050,"21 x 16 mm, pins not soldered on",,2.69,Estimate
+Electronics,Battery connector for the PCB,1,pcs,AliExpress; Amazon,XT60PW-M,Male,Must mate with the plug of your battery,1.34,Estimate
+Electronics,Radio receiver,1,pcs,AliExpress; FPV drone shop,SpeedyBee Nano 2.4G ExpressLRS receiver,2.4 GHz,,15.10,"Seen in a shop, 24 December 2026"
+Electronics,"Pin headers and sockets, 14, 18, 22 and 26 AWG wire",1,set,AliExpress; Amazon; electronics shop,2.54mm header kit; 14AWG silicone wire; 18AWG silicone wire; 22AWG silicone wire; 26AWG silicone wire,"2.54 mm. Sockets: two 19-way, two 6-way. Headers: one 40-way strip","14 AWG must be copper, not copper-clad aluminium",27.96,Estimate
+Electronics,"Plug housings, 2.54 mm, with contacts",1,set,AliExpress; Amazon,Dupont connector kit 2.54mm housing crimp,"Five 4-way, one 5-way, one 6-way","Needs a crimp tool, or buy ready-made leads",6.45,Estimate
+Electronics,Servo extension lead,8,pcs,AliExpress; Amazon; RC hobby shop,servo extension cable 150mm JR male female 22AWG,"150 mm, 22 AWG, 3 wires, JR or Futaba plug",Six for the right legs and two for the antennas,6.03,"Seen in a shop, 24 December 2026"
+Electronics,Braided cable sleeve,1.3,m,AliExpress; Amazon; electronics shop,8mm PET expandable braided cable sleeve black 5m,"8 mm, PET, for bundles of 5 to 12 mm",Sellers state the range in different ways. It must open to 12 mm to pass a servo plug,1.86,"Seen in a shop, 24 December 2026"
+Electronics,Heat-shrink tube,1,set,AliExpress; Amazon; electronics shop,heat shrink tube set 2:1,"2:1, sizes from 2 to 12 mm",The 12 mm size covers the ends of the braided sleeve: 14 pieces of 25 mm,4.30,Estimate
+Power,4S LiPo battery,1,pcs,FPV drone or hobby shop in your country,CNHL Black Series 1500mAh 4S XT60,"1500 mAh, 4S, XT60",76 x 37 x 37 mm at most. Batteries are hard to post overseas,22.58,"Seen in a shop, 24 December 2026"
+Power,XT60 plug and socket,1,pair,AliExpress; FPV drone shop,XT60 connector pair,Male and female,One more pair and 14 AWG wire if the battery sits in the front,1.50,Estimate
+Power,In-line blade fuse holder,2,pcs,Car parts shop; AliExpress,in-line blade fuse holder,"14 AWG or thicker for F1, 16 to 18 AWG for F2",,10.76,Estimate
+Power,"Blade fuse, 15 A",1,pcs,Car parts shop,15A blade fuse,Same size as the holder,"F1, in the battery lead",0.54,Estimate
+Power,"Blade fuse, 3 A",1,pcs,Car parts shop,3A blade fuse,Same size as the holder,"F2, for the amplifier and the antennas",0.54,Estimate
+"Face, sound and depth sensor",Eye screen,2,pcs,AliExpress; Amazon,2.42 inch OLED SSD1309 I2C 4 pin white,"128 x 64, white, 4-pin I2C",Board 72 x 43.5 mm or smaller. Many are 70 x 48 mm and do not fit,13.97,"Seen in a shop, 24 December 2026"
+"Face, sound and depth sensor",Amplifier module,1,pcs,AliExpress; Amazon,MAX98357A I2S amplifier,5 V,,3.23,Estimate
+"Face, sound and depth sensor",Speaker,1,pcs,AliExpress; Amazon,2831 speaker 4 ohm 3W 1.25,"4 ohm, 3 W, 1.25 mm plug",,2.69,Estimate
+"Face, sound and depth sensor",Depth sensor module,1,pcs,AliExpress; Amazon,VL53L5X V2 VL53L5CX module,"13 x 26 mm, two holes 20 mm apart, pins VIN GND SCL SDA INT LPn",Must take 3.3 V at VIN,15.70,"Seen in a shop, 24 December 2026"
+"Face, sound and depth sensor",Resistor 47 kilohm,2,pcs,AliExpress; element14; electronics shop,47K 1/4W metal film resistor,47 kilohm,Only if the depth sensor has no pull-ups at INT and LPn,0.03,Estimate
+Carbon tube,"Carbon tube, 500 mm",9,pcs,AliExpress; Amazon; RC hobby shop,carbon fiber tube 8x6x500mm,"8 mm outside, 6 mm inside",Measure the outside when it arrives,45.43,"Seen in a shop, 24 December 2026"
+"Screws, nuts and bearings",M3 x 8 countersunk screw,4,pcs,AliExpress; fastener shop,DIN 7991 M3x8,2 mm hex,,0.32,Estimate
+"Screws, nuts and bearings",M3 x 10 socket-head screw,4,pcs,AliExpress; fastener shop,DIN 912 M3x10,,,0.32,Estimate
+"Screws, nuts and bearings",M3 x 14 socket-head screw,4,pcs,AliExpress; fastener shop,DIN 912 M3x14,,,0.32,Estimate
+"Screws, nuts and bearings",M3 x 18 socket-head screw,50,pcs,AliExpress; fastener shop,DIN 912 M3x18 12.9,Grade 12.9,Not stainless,6.74,Estimate
+"Screws, nuts and bearings",M3 x 20 socket-head screw,14,pcs,AliExpress; fastener shop,DIN 912 M3x20 12.9,Grade 12.9,Not stainless,1.87,Estimate
+"Screws, nuts and bearings",M3 x 20 countersunk screw,6,pcs,AliExpress; fastener shop,DIN 7991 M3x20,,,0.97,Estimate
+"Screws, nuts and bearings",M3 x 30 socket-head screw,44,pcs,AliExpress; fastener shop,DIN 912 M3x30,,,4.74,Estimate
+"Screws, nuts and bearings",M3 x 40 socket-head screw,8,pcs,AliExpress; fastener shop,DIN 912 M3x40 12.9,Grade 12.9,Not stainless,2.16,Estimate
+"Screws, nuts and bearings",M2.5 x 6 button-head screw,6,pcs,AliExpress; fastener shop,ISO 7380 M2.5x6,,,0.48,Estimate
+"Screws, nuts and bearings",M2 x 5 pan-head screw,2,pcs,AliExpress; fastener shop,M2x5 pan head screw,,,0.16,Estimate
+"Screws, nuts and bearings",M3 nyloc nut,92,pcs,AliExpress; fastener shop,DIN 985 M3,,,2.96,Estimate
+"Screws, nuts and bearings",Flat washer,210,pcs,AliExpress; fastener shop,washer 3.5x8x0.5,3.5 x 8 x 0.5 mm,,6.80,Estimate
+"Screws, nuts and bearings","Aluminium spacer, M3",32,pcs,AliExpress; fastener shop,M3 aluminium round spacer 3mm no thread,"3 mm long, 5.7 mm outside at most",Many are 6 mm outside or more and do not fit,5.17,Estimate
+"Screws, nuts and bearings",M3 tube bushing,4,pcs,AliExpress; RC hobby shop,M3 bushing 5.5mm OD 5mm,"5.6 mm outside, 5 mm long at most",Hard to find in this size. Measure before you order,1.08,Estimate
+"Screws, nuts and bearings",Ball bearing,4,pcs,AliExpress; bearing shop,MR63ZZ,3 x 6 x 2.5 mm,,1.72,Estimate
+"Screws, nuts and bearings",Threadlocker,1,pcs,Hardware shop,Loctite 242,Medium strength,,9.68,Estimate
+"Screws, nuts and bearings",Hook-and-loop strap,1,pcs,Hobby shop,LiPo battery strap,,,3.23,Estimate
+"Screws, nuts and bearings",Cable ties,1,bag,Hardware shop,cable ties 2.5mm,2.5 mm wide at most,,2.69,Estimate
+3D printing,PLA+ filament,742,g,3D printing shop,PLA+ 1.75mm 1kg,1 kg,Also does for the PLA parts,13.97,Estimate
+3D printing,PETG filament,228,g,3D printing shop,PETG 1.75mm 1kg,1 kg,,2.80,"Seen in a shop, 24 December 2026"
+3D printing,Flexible filament,57,g,3D printing shop,TPU or TPE 1.75mm,"TPE for the feet, TPU for the antennas",The estimate has one roll of TPU for both,1.55,"Seen in a shop, 24 December 2026"
+"Transmitter, charger and tools",Radio transmitter,1,pcs,FPV drone shop,RadioMaster Boxer ELRS,"2.4 GHz ExpressLRS, mode 2",Any transmitter that meets the list in DQ-01 will do,166.63,"Seen in a shop, 24 December 2026"
+"Transmitter, charger and tools",LiPo balance charger,1,pcs,FPV drone or hobby shop,ToolkitRC M6DAC,"4S balance charging, runs from the wall",Any 4S balance charger will do,134.37,"Seen in a shop, 24 December 2026"
+"Transmitter, charger and tools",USB data cable,1,pcs,Any electronics shop,micro USB data cable,To fit your ESP32 board,Must carry data,4.30,Estimate
+"Transmitter, charger and tools",Soldering iron and solder,1,pcs,Electronics or hardware shop,soldering iron kit,,,32.26,Estimate
+"Transmitter, charger and tools",Multimeter,1,pcs,Electronics or hardware shop,digital multimeter,,,21.51,Estimate
+"Transmitter, charger and tools",Servo tester,1,pcs,Electronics or hardware shop,servo tester with microsecond display,Shows the pulse width in microseconds,,13.44,Estimate
+"Transmitter, charger and tools",Bench power supply,1,pcs,Electronics or hardware shop,30V bench power supply current limit,"Adjustable voltage and current limit, with a lead to an XT60 plug",,80.65,Estimate
+"Transmitter, charger and tools",Power resistors for the 5 V load test,1,set,Electronics shop; AliExpress,"5 ohm 25W, 3.3 ohm 25W, 2.2 ohm 25W aluminium resistor","5, 3.3 and 2.2 ohm, 25 W each",Or an electronic load,8.00,Estimate
+"Transmitter, charger and tools","Hex keys, 5.5 mm nut driver, screwdriver",1,pcs,Electronics or hardware shop,hex key set 1.5 2 2.5mm ball end,"2.5 mm long with ball end, 2 mm and 1.5 mm",,21.51,Estimate
+"Transmitter, charger and tools",Calipers,1,pcs,Electronics or hardware shop,digital calipers 150mm,,,13.44,Estimate
+"Transmitter, charger and tools","Side cutters, wire strippers, small flat screwdriver",1,pcs,Electronics or hardware shop,side cutters wire stripper set,Strips 14 to 26 AWG,,16.13,Estimate
+"Transmitter, charger and tools",Heat gun,1,pcs,Electronics or hardware shop,small heat gun heat shrink,For heat-shrink tube,,13.44,Estimate
+"Transmitter, charger and tools",Crimp tool for 2.54 mm contacts,1,pcs,AliExpress; Amazon,dupont crimping tool SN-28B,"For 2.54 mm contacts, 28 to 18 AWG",Not needed with ready-made leads,20.00,Estimate
+"Transmitter, charger and tools",Infrared thermometer,1,pcs,AliExpress; Amazon; hardware shop,infrared thermometer,Reads up to 150 degree C or more,Or a multimeter with a temperature probe,13.00,Estimate
+"Transmitter, charger and tools","Saw, sandpaper, dust mask, gloves, safety glasses",1,pcs,Electronics or hardware shop,junior hacksaw fine tooth; dust mask P2,"Fine teeth, for cutting the carbon tube",,18.82,Estimate
+"Transmitter, charger and tools","Foam tape, masking tape, labels, marker",1,pcs,Electronics or hardware shop,double sided foam tape 1mm,Foam tape about 1 mm thick,,6.45,Estimate

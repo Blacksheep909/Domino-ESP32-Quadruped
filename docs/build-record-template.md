@@ -8,7 +8,7 @@ Template for recording the actual parts, firmware and checks on one robot. The d
 | --- | --- |
 | Robot | Domino, ESP32 composite quadruped |
 | Builder | Blacksheep909 |
-| Controller board | Domino PCB V1.1B ([Gerbers](../hardware/pcb/domino-quadruped-pcb-v1.1b)) |
+| Controller board | Domino PCB V1.2B ([files](../hardware/pcb/domino-quadruped-pcb-v1.2b)), or the board you fitted |
 | Firmware | Record the flashed version and build flags |
 | Software | Record the installed Quadruped Studio version |
 | Repository | [Blacksheep909/Domino-ESP32-Quadruped](https://github.com/Blacksheep909/Domino-ESP32-Quadruped) |

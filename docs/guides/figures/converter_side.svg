@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 250" width="1000" height="250" font-family="Arial, Helvetica, sans-serif">
+<title>How the 6.5 V converter stands on the PCB, from the side</title>
+<rect width="1000" height="250" fill="#fff"/>
+<rect x="170.0" y="170.0" width="640.0" height="12.0" rx="0" fill="#cfe3cf" stroke="#111" stroke-width="1.8" />
+<rect x="220.0" y="110.0" width="540.0" height="10.0" rx="0" fill="#c9d6c9" stroke="#111" stroke-width="1.8" />
+<rect x="270.0" y="52.0" width="120.0" height="58.0" rx="0" fill="#555b63" stroke="#111" stroke-width="1.4" />
+<path d="M283.3,52.0 L283.3,110.0" fill="none" stroke="#a9aeb5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M296.6,52.0 L296.6,110.0" fill="none" stroke="#a9aeb5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M309.9,52.0 L309.9,110.0" fill="none" stroke="#a9aeb5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M323.2,52.0 L323.2,110.0" fill="none" stroke="#a9aeb5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M336.5,52.0 L336.5,110.0" fill="none" stroke="#a9aeb5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M349.8,52.0 L349.8,110.0" fill="none" stroke="#a9aeb5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M363.1,52.0 L363.1,110.0" fill="none" stroke="#a9aeb5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M376.4,52.0 L376.4,110.0" fill="none" stroke="#a9aeb5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+<rect x="420.0" y="60.0" width="100.0" height="50.0" rx="8" fill="#b9783d" stroke="#111" stroke-width="1.4" />
+<rect x="545.0" y="46.0" width="46.0" height="64.0" rx="4" fill="#ececec" stroke="#111" stroke-width="1.4" />
+<rect x="612.0" y="74.0" width="70.0" height="36.0" rx="0" fill="#2d6cd2" stroke="#111" stroke-width="1.4" />
+<rect x="241.0" y="96.0" width="10.0" height="100.0" rx="0" fill="#eee" stroke="#111" stroke-width="1.2" />
+<rect x="233.0" y="120.0" width="26.0" height="50.0" rx="0" fill="#fff" stroke="#111" stroke-width="1.6" />
+<rect x="233.0" y="98.0" width="26.0" height="12.0" rx="0" fill="#fff" stroke="#111" stroke-width="1.6" />
+<rect x="232.0" y="182.0" width="28.0" height="13.0" rx="0" fill="#fff" stroke="#111" stroke-width="1.6" />
+<rect x="729.0" y="96.0" width="10.0" height="100.0" rx="0" fill="#eee" stroke="#111" stroke-width="1.2" />
+<rect x="721.0" y="120.0" width="26.0" height="50.0" rx="0" fill="#fff" stroke="#111" stroke-width="1.6" />
+<rect x="721.0" y="98.0" width="26.0" height="12.0" rx="0" fill="#fff" stroke="#111" stroke-width="1.6" />
+<rect x="720.0" y="182.0" width="28.0" height="13.0" rx="0" fill="#fff" stroke="#111" stroke-width="1.6" />
+<path d="M310.0,116.0 L310.0,176.0" fill="none" stroke="#b3261e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M345.0,116.0 L345.0,176.0" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M640.0,116.0 L640.0,176.0" fill="none" stroke="#d86a00" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M675.0,116.0 L675.0,176.0" fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" />
+<path d="M734.0,104.0 L825.0,92.0" fill="none" stroke="#111" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="734.0" cy="104.0" r="2.6" fill="#111" stroke="#111" stroke-width="1.6" />
+<text x="830.0" y="97.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >Nylon nut</text>
+<path d="M734.0,145.0 L825.0,140.0" fill="none" stroke="#111" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="734.0" cy="145.0" r="2.6" fill="#111" stroke="#111" stroke-width="1.6" />
+<text x="830.0" y="145.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >Standoff, 8 mm</text>
+<path d="M734.0,190.0 L825.0,196.0" fill="none" stroke="#111" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="734.0" cy="190.0" r="2.6" fill="#111" stroke="#111" stroke-width="1.6" />
+<text x="830.0" y="201.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >M3 x 18 screw</text>
+<path d="M225.0,115.0 L155.0,100.0" fill="none" stroke="#111" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="225.0" cy="115.0" r="2.6" fill="#111" stroke="#111" stroke-width="1.6" />
+<text x="150.0" y="105.0" font-size="16" text-anchor="end" font-weight="normal" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >6.5 V converter</text>
+<path d="M190.0,176.0 L155.0,176.0" fill="none" stroke="#111" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="190.0" cy="176.0" r="2.6" fill="#111" stroke="#111" stroke-width="1.6" />
+<text x="150.0" y="181.0" font-size="16" text-anchor="end" font-weight="normal" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >PCB</text>
+<path d="M345.0,150.0 L415.0,226.0" fill="none" stroke="#111" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" />
+<circle cx="345.0" cy="150.0" r="2.6" fill="#111" stroke="#111" stroke-width="1.6" />
+<text x="420.0" y="231.0" font-size="16" text-anchor="start" font-weight="normal" fill="#111" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round" >Short 14 AWG wires from the PCB pads to the converter</text>
+</svg>

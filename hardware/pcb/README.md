@@ -1,6 +1,6 @@
 # Domino PCB files
 
-| Board | Status |
+| Board | Use |
 | --- | --- |
-| [V1.1B](domino-quadruped-pcb-v1.1b) | The board used in the [build guide](../../docs/build-guide.md). |
-| [V1.2B layout 2](prototype-candidates/domino-quadruped-pcb-v1.2b-layout2) | **UNBUILT PROTOTYPE, for review only.** Not a replacement for V1.1B and not ready to order. No board has been made or tested, and firmware 0.8.31 and earlier does not run it. |
+| [V1.2B](domino-quadruped-pcb-v1.2b) | The Domino board. The [build guides](../../docs/guides) and firmware 0.8.32 are made for it. |
+| [V1.1B](archive/domino-quadruped-pcb-v1.1b) | The previous board, kept for robots that have it. |

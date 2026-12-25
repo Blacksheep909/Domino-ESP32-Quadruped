@@ -315,7 +315,7 @@ Stand, normalized pose axes are bounded again on the ESP32 to ±8° pitch/yaw,
 time, frame age, override state, and deadman state without exposing the token.
 
 Power fields are published independently when their physical source has a fresh
-verified sample. Domino PCB V1.1B supplies `power.timestampMs` and `voltageV`
+verified sample. Domino PCB V1.2B supplies `power.timestampMs` and `voltageV`
 from its GPIO36 divider by default. `currentA` and `powerW` remain absent unless
 the optional current monitor is configured and valid; an absent sensor must not
 look like a zero-current robot. The browser derives average 4S cell voltage and

@@ -152,29 +152,25 @@ npm run desktop:start
 
 > **Status:** PCB V1.2B, CAD v9 and firmware 0.8.32 are design-checked, not yet bench-tested. Do the first-use checks in DQ-05 from a current-limited bench supply before you connect a battery.
 
-## Documentation
+## Technical reference
 
-| | |
+For building, use the PDF guides above. These are additional engineering and developer references.
+
+| Reference | Contents |
 | --- | --- |
-| [Engineering overview](docs/engineering-overview.md) | Architecture, data flow, code tour and current boundaries |
-| [Project overview](docs/project-overview.md) | Full tour: tracks, mechanics, electronics, firmware, repository layout and credits |
-| [Bill of materials](docs/bill-of-materials.md) | The parts on the robot: electronics, servos, power, mechanics and the servo channel map |
-| [Fastener guide](docs/fasteners.md) | Screw sizes, quantities and exploded views of where they go |
-| [Build guide](docs/build-guide.md) | Build sequence, wiring architecture and commissioning gates |
-| [As-built record](docs/build-record-template.md) | Identity, servo routing and wiring for this robot, and what is still to record |
-| [Calibration guide](docs/calibration-guide.md) | Servo centring, the LIVE wizard and how the profile is stored |
-| [Quadruped Studio](docs/quadruped-studio.md) | Desktop app guide |
-| [Isaac Lab policy](simulation/isaac_lab/README.md) | Train the learned walking policy in Isaac Sim, the ESP32 budget, and SB-down simulation mode |
-| [Virtual Lab](docs/virtual-lab.md) | Simulation, the seven LIVE views, connection safety and manual control |
-| [LIVE bring-up](docs/live-hardware-bring-up.md) | Safe procedure before physical calibration or motion |
-| [Control notes](docs/control-notes.md) | Coordinate frames, IK constants, servo mapping and mode flow |
-| [CRSF receiver example](examples/crsf-esp32-reader/README.md) | Bench-check a receiver and inspect decoded channels |
-| [Electronics](docs/electronics.md) | Power, PCB evolution and control notes |
-| [Troubleshooting](docs/troubleshooting.md) | Common faults and fixes |
+| [Engineering overview](docs/engineering-overview.md) | Architecture, data flow and code tour |
+| [Quadruped Studio](docs/quadruped-studio.md) | Desktop installation, development and updates |
+| [Isaac Lab](simulation/isaac_lab/README.md) | Walking policy research and simulation |
+| [Virtual Lab](docs/virtual-lab.md) | Advanced Studio controls and LIVE views |
+| [Control notes](docs/control-notes.md) | Coordinate frames, kinematics and mode flow |
+| [Electronics](docs/electronics.md) | Board and firmware reference |
+| [Calibration reference](docs/calibration-guide.md) | Profile storage and developer behavior |
+| [Troubleshooting](docs/troubleshooting.md) | Faults and recovery |
+| [Build record](docs/build-record-template.md) | Record your actual hardware and calibration |
 
 ## License
 
-New original code: [PolyForm Noncommercial 1.0.0](LICENSE). New original CAD and manuals: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). [Earlier material](https://github.com/Blacksheep909/Domino-ESP32-Quadruped/blob/672660543a5529a59bbcc739b03f5002c253722b/LICENSE) keeps its MIT terms where applicable. Third-party terms are unchanged.
+**Noncommercial use.** The current original code is licensed under [PolyForm Noncommercial 1.0.0](LICENSE); current original CAD and manuals are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Commercial use requires separate permission where these licenses apply. Third-party terms and previously granted rights are unchanged.
 
 Required Notice: Copyright (c) 2026 Charlie Frater (https://github.com/Blacksheep909/Domino-ESP32-Quadruped)
 

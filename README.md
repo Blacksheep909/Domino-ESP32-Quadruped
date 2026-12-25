@@ -1,8 +1,8 @@
 <h1 align="center">Domino Quadruped</h1>
 
 <p align="center">
-  <strong>A robot dog I designed and built from scratch.</strong><br>
-  Carbon fibre, 3D printed parts and twelve servos, with a custom board and desktop app.
+  <strong>A quadruped designed and developed by Charlie Frater (FRTR.lab).</strong><br>
+  Carbon fibre, 3D-printed parts and twelve servos, with a custom ESP32 PCB, firmware and cross-platform desktop Studio.
 </p>
 
 <p align="center">

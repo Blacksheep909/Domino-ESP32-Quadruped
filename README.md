@@ -45,7 +45,7 @@ Domino is a robot dog with three powered joints in each leg. I built the frame f
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/cad-v9-front.jpg" alt="CAD model of Domino from the front: frame, four leg linkages, eyes and antennas" width="100%"><br><sub><b>Mechanical design.</b> The full CAD model: frame, leg linkages and servo mounts. STEP, URDF and USD exports are included.</sub></td>
+    <td width="50%"><img src="docs/images/cad-v9-fusion.png" alt="Domino v9 assembly in Autodesk Fusion, with CAD grid and edges" width="100%"><br><sub><b>Mechanical design.</b> The full CAD model: frame, leg linkages and servo mounts. STEP, URDF and USD exports are included.</sub></td>
     <td width="50%"><img src="docs/images/domino-pcb-v1.2b-routing.png" alt="Domino PCB V1.2B in KiCad PCB Editor, showing front and rear copper traces" width="100%"><br><sub><b>Custom PCB V1.2B.</b> ESP32, servo driver, power converters, relay, current sensing and plugs for the head on one board.</sub></td>
   </tr>
 </table>

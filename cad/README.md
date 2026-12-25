@@ -4,7 +4,7 @@ STEP files of the Domino robot, and one STL file for each printed part.
 
 > CAD v9 is the current mechanical release. Print one pivot and one servo hub first to check the fit against your servos, tubes and bearings.
 
-![Domino v9 CAD from the front](../docs/images/cad-v9-front.jpg)
+![Domino v9 assembly in Autodesk Fusion](../docs/images/cad-v9-fusion.png)
 
 ## Download the current CAD (v9)
 
